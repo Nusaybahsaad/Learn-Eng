@@ -605,6 +605,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language => 'اللغة';
 
   @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeSystem => 'حسب الجهاز';
+
+  @override
   String get editDailyGoal => 'الهدف اليومي';
 
   @override
@@ -616,10 +628,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get deleteAccountConfirm =>
       'ستُحذف كل بياناتك (السجلات والإجابات والتسجيلات) نهائيًا. هل تريد المتابعة؟';
-
-  @override
-  String get privacyNote =>
-      'يُرسل نص إجابات الكتابة وحده إلى LanguageTool للتصحيح، دون أي بيانات شخصية.';
 
   @override
   String get adminTitle => 'إدارة المحتوى';

@@ -612,6 +612,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System default';
+
+  @override
   String get editDailyGoal => 'Daily goal';
 
   @override
@@ -623,10 +635,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountConfirm =>
       'All your data (logs, answers, recordings) will be permanently deleted. Continue?';
-
-  @override
-  String get privacyNote =>
-      'Only the text of your writing answers is sent to LanguageTool for correction, without any personal data.';
 
   @override
   String get adminTitle => 'Content management';

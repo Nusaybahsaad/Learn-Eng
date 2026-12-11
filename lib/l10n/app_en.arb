@@ -220,11 +220,14 @@
 
   "settingsTitle": "Settings",
   "language": "Language",
+  "appearance": "Appearance",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System default",
   "editDailyGoal": "Daily goal",
   "logout": "Log out",
   "deleteAccount": "Delete account",
   "deleteAccountConfirm": "All your data (logs, answers, recordings) will be permanently deleted. Continue?",
-  "privacyNote": "Only the text of your writing answers is sent to LanguageTool for correction, without any personal data.",
 
   "adminTitle": "Content management",
   "adminStats": "Usage statistics",

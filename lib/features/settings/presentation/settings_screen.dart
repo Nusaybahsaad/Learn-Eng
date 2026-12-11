@@ -9,6 +9,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../../auth/data/auth_repository.dart';
 import '../application/locale_controller.dart';
+import '../application/theme_mode_controller.dart';
 
 /// FR-1.4 → FR-1.6, FR-2.9, NFR-3.
 class SettingsScreen extends ConsumerWidget {
@@ -78,11 +79,34 @@ class SettingsScreen extends ConsumerWidget {
                   ref.read(localeProvider.notifier).setLocale(Locale(s.first)),
             ),
           ),
-          const Divider(),
           ListTile(
-            leading: const Icon(Icons.privacy_tip_outlined),
-            subtitle: Text(l10n.privacyNote),
+            leading: const Icon(Icons.palette_outlined),
+            title: Text(l10n.appearance),
+            trailing: SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  icon: const Icon(Icons.light_mode_outlined),
+                  tooltip: l10n.themeLight,
+                ),
+                ButtonSegment(
+                  value: ThemeMode.dark,
+                  icon: const Icon(Icons.dark_mode_outlined),
+                  tooltip: l10n.themeDark,
+                ),
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  icon: const Icon(Icons.brightness_auto_outlined),
+                  tooltip: l10n.themeSystem,
+                ),
+              ],
+              selected: {ref.watch(themeModeProvider)},
+              onSelectionChanged: (s) =>
+                  ref.read(themeModeProvider.notifier).setThemeMode(s.first),
+            ),
           ),
+          const Divider(),
           ListTile(
             leading: const Icon(Icons.logout),
             title: Text(l10n.logout),

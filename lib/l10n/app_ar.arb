@@ -203,11 +203,14 @@
 
   "settingsTitle": "الإعدادات",
   "language": "اللغة",
+  "appearance": "المظهر",
+  "themeLight": "فاتح",
+  "themeDark": "داكن",
+  "themeSystem": "حسب الجهاز",
   "editDailyGoal": "الهدف اليومي",
   "logout": "تسجيل الخروج",
   "deleteAccount": "حذف الحساب",
   "deleteAccountConfirm": "ستُحذف كل بياناتك (السجلات والإجابات والتسجيلات) نهائيًا. هل تريد المتابعة؟",
-  "privacyNote": "يُرسل نص إجابات الكتابة وحده إلى LanguageTool للتصحيح، دون أي بيانات شخصية.",
 
   "adminTitle": "إدارة المحتوى",
   "adminStats": "إحصائيات الاستخدام",
