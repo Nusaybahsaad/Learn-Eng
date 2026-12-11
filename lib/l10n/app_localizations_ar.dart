@@ -174,10 +174,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get levelUpdated => 'تم تحديث مستواك';
 
   @override
-  String get dailyGoalTitle => 'هدف المذاكرة اليومي';
+  String get dailyGoalTitle => 'هدف التعلّم اليومي';
 
   @override
-  String get dailyGoalSubtitle => 'كم ساعة تريد أن تذاكر يوميًا؟';
+  String get dailyGoalSubtitle => 'كم ساعة تريد أن تتعلّم يوميًا؟';
 
   @override
   String hoursPerDay(String value) {
@@ -287,10 +287,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifTitle => 'انتهت الجلسة ⏰';
 
   @override
-  String get notifBody => 'أحسنت! انتهت مدة جلسة المذاكرة.';
+  String get notifBody => 'أحسنت! انتهت مدة جلسة التعلّم.';
 
   @override
-  String get notifChannelName => 'جلسات المذاكرة';
+  String get notifChannelName => 'جلسات التعلّم';
 
   @override
   String sessionSaved(int minutes) {
@@ -301,7 +301,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get leaveSessionTitle => 'الخروج من الجلسة؟';
 
   @override
-  String get leaveSessionBody => 'سيُحفظ الوقت الذي ذاكرته حتى الآن.';
+  String get leaveSessionBody => 'سيُحفظ الوقت الذي تعلّمته حتى الآن.';
 
   @override
   String get leave => 'خروج';
@@ -639,7 +639,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get totalUsers => 'عدد المستخدمين';
 
   @override
-  String get sessionsByCategory => 'جلسات المذاكرة حسب الفئة';
+  String get sessionsByCategory => 'جلسات التعلّم حسب الفئة';
 
   @override
   String get adminReadingTexts => 'نصوص القراءة';
