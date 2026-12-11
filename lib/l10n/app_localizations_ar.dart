@@ -1,0 +1,786 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'تعلّم الإنجليزية';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get search => 'بحث...';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get submit => 'إرسال';
+
+  @override
+  String get errorGeneric => 'حدث خطأ ما، حاول مرة أخرى.';
+
+  @override
+  String get emptyList => 'لا يوجد محتوى بعد';
+
+  @override
+  String get deleteConfirm => 'هل أنت متأكد من الحذف؟';
+
+  @override
+  String minutesShort(int count) {
+    return '$count د';
+  }
+
+  @override
+  String hoursMinutes(int hours, int minutes) {
+    return '$hoursس $minutesد';
+  }
+
+  @override
+  String get loginSubtitle => 'تعلّم الإنجليزية خطوة بخطوة، وبحسب مستواك.';
+
+  @override
+  String get signInWithGoogle => 'تسجيل الدخول بحساب Google';
+
+  @override
+  String get signInFailed => 'تعذر تسجيل الدخول، حاول مرة أخرى.';
+
+  @override
+  String get levelSetupTitle => 'حدد مستواك';
+
+  @override
+  String get levelSetupSubtitle =>
+      'اختر الطريقة التي تناسبك لتحديد مستواك في الإنجليزية.';
+
+  @override
+  String get takePlacementTest => 'إجراء اختبار تحديد المستوى (EF SET)';
+
+  @override
+  String get takePlacementTestDesc =>
+      'اختبار مجاني وفق إطار CEFR يقيس القراءة والاستماع، وتظهر نتيجته فورًا.';
+
+  @override
+  String get chooseManually => 'اختيار مستواي يدويًا';
+
+  @override
+  String get chooseManuallyDesc => 'اختر المستوى المناسب لك من المبتدئ إلى C1.';
+
+  @override
+  String get placementTestTitle => 'اختبار تحديد المستوى';
+
+  @override
+  String get placementTestInstructions =>
+      'اضغط \"ابدأ الاختبار\" لفتح موقع efset.org في المتصفح. وبعد الانتهاء ارجع إلى التطبيق واختر المستوى (CEFR) الذي حصلت عليه.';
+
+  @override
+  String get startTest => 'ابدأ الاختبار';
+
+  @override
+  String get testResultQuestion => 'ما المستوى الذي حصلت عليه؟';
+
+  @override
+  String get belowA1 => 'دون A1';
+
+  @override
+  String get suggestedLevel => 'المستوى المقترح';
+
+  @override
+  String suggestedLevelMsg(String level) {
+    return 'بناءً على نتيجتك نقترح لك: $level. يمكنك تأكيده أو تعديله.';
+  }
+
+  @override
+  String get confirmLevel => 'تأكيد المستوى';
+
+  @override
+  String get changeLevel => 'تغيير المستوى';
+
+  @override
+  String get manualLevelTitle => 'اختر مستواك';
+
+  @override
+  String get levelBeginner => 'مبتدئ';
+
+  @override
+  String get levelBeginnerDesc => 'الحروف والأرقام والكلمات الأساسية (قبل A1)';
+
+  @override
+  String get levelA1Desc => 'عبارات يومية أساسية';
+
+  @override
+  String get levelA2Desc => 'محادثات بسيطة ومألوفة';
+
+  @override
+  String get levelB1Desc => 'التعامل مع أغلب المواقف اليومية';
+
+  @override
+  String get levelB2Desc => 'التحدث والكتابة بثقة';
+
+  @override
+  String get levelC1Desc => 'إنجليزية طليقة ودقيقة';
+
+  @override
+  String get currentLevel => 'المستوى الحالي';
+
+  @override
+  String get placementHistory => 'سجل الاختبارات';
+
+  @override
+  String get retakeTest => 'إعادة اختبار تحديد المستوى';
+
+  @override
+  String get retakeHint =>
+      'صار مستواك سهلًا؟ أعد الاختبار لتنتقل إلى مستوى أعلى.';
+
+  @override
+  String resultLevel(String result, String approved) {
+    return 'النتيجة: $result ← المعتمد: $approved';
+  }
+
+  @override
+  String get levelUpdated => 'تم تحديث مستواك';
+
+  @override
+  String get dailyGoalTitle => 'هدف المذاكرة اليومي';
+
+  @override
+  String get dailyGoalSubtitle => 'كم ساعة تريد أن تذاكر يوميًا؟';
+
+  @override
+  String hoursPerDay(String value) {
+    return '$value ساعة / يوميًا';
+  }
+
+  @override
+  String homeGreeting(String name) {
+    return 'مرحبًا $name 👋';
+  }
+
+  @override
+  String get todayGoal => 'هدف اليوم';
+
+  @override
+  String doneToday(String value) {
+    return 'المنجز: $value';
+  }
+
+  @override
+  String remaining(String value) {
+    return 'المتبقي: $value';
+  }
+
+  @override
+  String get goalReached => 'حققت هدف اليوم 🎉';
+
+  @override
+  String get categoriesTitle => 'ماذا تريد أن تتدرب عليه؟';
+
+  @override
+  String get beginnerPath => 'مسار المبتدئ';
+
+  @override
+  String get beginnerPathDesc => 'الحروف ← الأرقام ← الكلمات الأساسية';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navGuide => 'الدليل';
+
+  @override
+  String get navArticles => 'المقالات';
+
+  @override
+  String get navStats => 'الإحصائيات';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
+  String get catReading => 'القراءة';
+
+  @override
+  String get catWriting => 'الكتابة';
+
+  @override
+  String get catListening => 'الاستماع';
+
+  @override
+  String get catSpeaking => 'التحدث';
+
+  @override
+  String get catGrammar => 'القواعد';
+
+  @override
+  String get catVocabulary => 'المفردات';
+
+  @override
+  String get sessionDurationTitle => 'مدة الجلسة';
+
+  @override
+  String get sessionDurationSubtitle => 'كم دقيقة تريد أن تتدرب؟';
+
+  @override
+  String get customMinutes => 'مدة مخصصة (بالدقائق)';
+
+  @override
+  String get startSession => 'ابدأ';
+
+  @override
+  String timeRemaining(String time) {
+    return 'المتبقي $time';
+  }
+
+  @override
+  String get pause => 'إيقاف مؤقت';
+
+  @override
+  String get resume => 'استئناف';
+
+  @override
+  String get endSession => 'إنهاء الجلسة';
+
+  @override
+  String get sessionEndedTitle => 'انتهت الجلسة ⏰';
+
+  @override
+  String get sessionEndedBody =>
+      'أكملت مدة جلستك. هل تريد إنهاءها أم تمديدها بجلسة جديدة؟';
+
+  @override
+  String get extendSession => 'تمديد';
+
+  @override
+  String get notifTitle => 'انتهت الجلسة ⏰';
+
+  @override
+  String get notifBody => 'أحسنت! انتهت مدة جلسة المذاكرة.';
+
+  @override
+  String get notifChannelName => 'جلسات المذاكرة';
+
+  @override
+  String sessionSaved(int minutes) {
+    return 'تم حفظ الجلسة: $minutes دقيقة';
+  }
+
+  @override
+  String get leaveSessionTitle => 'الخروج من الجلسة؟';
+
+  @override
+  String get leaveSessionBody => 'سيُحفظ الوقت الذي ذاكرته حتى الآن.';
+
+  @override
+  String get leave => 'خروج';
+
+  @override
+  String get readingTexts => 'نصوص القراءة';
+
+  @override
+  String get readingHistory => 'سجل القراءة';
+
+  @override
+  String get newWords => 'الكلمات الجديدة';
+
+  @override
+  String get addWord => 'إضافة كلمة';
+
+  @override
+  String get editWord => 'تعديل الكلمة';
+
+  @override
+  String get word => 'الكلمة';
+
+  @override
+  String get meaning => 'المعنى';
+
+  @override
+  String get shortDescription => 'وصف قصير (جملة مثال أو ملاحظة)';
+
+  @override
+  String get noWordsYet => 'لم تسجل كلمات بعد';
+
+  @override
+  String get tapWordHint => 'تلميح: اضغط مطولًا على كلمة في النص لإضافتها.';
+
+  @override
+  String wordsCount(int count) {
+    return '$count كلمة';
+  }
+
+  @override
+  String get listeningOptionA => 'مشاهدة فيديو من التطبيق';
+
+  @override
+  String get listeningOptionADesc => 'فيديوهات مختارة لمستواك';
+
+  @override
+  String get listeningOptionB => 'تسجيل فيديو خارجي';
+
+  @override
+  String get listeningOptionBDesc => 'سجّل فيديو شاهدته خارج التطبيق';
+
+  @override
+  String get listeningHistory => 'سجل الاستماع';
+
+  @override
+  String get videoTitle => 'عنوان الفيديو';
+
+  @override
+  String get channelOrSource => 'القناة / المصدر';
+
+  @override
+  String get linkOptional => 'الرابط (اختياري)';
+
+  @override
+  String get watchDurationMinutes => 'مدة المشاهدة (بالدقائق)';
+
+  @override
+  String get inAppVideo => 'فيديو التطبيق';
+
+  @override
+  String get externalVideo => 'فيديو خارجي';
+
+  @override
+  String get listenTimeHint => 'يُحتسب وقت الاستماع أثناء تشغيل الفيديو فقط.';
+
+  @override
+  String get writingTopics => 'مواضيع الكتابة';
+
+  @override
+  String get writingHistory => 'سجل الكتابة';
+
+  @override
+  String get writeYourAnswer => 'اكتب إجابتك هنا...';
+
+  @override
+  String get templates => 'القوالب';
+
+  @override
+  String get hideTemplates => 'إخفاء القوالب';
+
+  @override
+  String get showTemplates => 'إظهار القوالب';
+
+  @override
+  String get challengeTitle => 'تحدي «استخدم القالب»';
+
+  @override
+  String challengeBody(int count) {
+    return 'حاول تستخدم $count قوالب في إجابتك اليوم!';
+  }
+
+  @override
+  String get acceptChallenge => 'قبول';
+
+  @override
+  String get submitAnswer => 'إرسال للتصحيح';
+
+  @override
+  String get correcting => 'جارٍ التصحيح...';
+
+  @override
+  String get correctionResult => 'نتيجة التصحيح';
+
+  @override
+  String errorsCount(int count) {
+    return '$count أخطاء';
+  }
+
+  @override
+  String get spelling => 'إملائي';
+
+  @override
+  String get grammar => 'نحوي';
+
+  @override
+  String get style => 'أسلوبي';
+
+  @override
+  String get score => 'الدرجة';
+
+  @override
+  String templatesUsed(int used, int target) {
+    return 'القوالب المستخدمة: $used من $target';
+  }
+
+  @override
+  String get pendingCorrection =>
+      'لا يوجد اتصال. حُفظت إجابتك وسيُعاد تصحيحها تلقائيًا عند عودة الاتصال.';
+
+  @override
+  String get noErrors => 'لا توجد أخطاء 👏';
+
+  @override
+  String get suggestion => 'الاقتراح';
+
+  @override
+  String get statusDraft => 'مسودة';
+
+  @override
+  String get statusPending => 'بانتظار التصحيح';
+
+  @override
+  String get statusCorrected => 'مصححة';
+
+  @override
+  String get writeSomethingFirst => 'اكتب إجابتك أولًا';
+
+  @override
+  String get speakingTopics => 'مواضيع التحدث';
+
+  @override
+  String get startRecording => 'ابدأ التسجيل';
+
+  @override
+  String get stopRecording => 'إيقاف';
+
+  @override
+  String get helpPhrases => 'عبارات مساعدة للرد';
+
+  @override
+  String get myRecordings => 'تسجيلاتي';
+
+  @override
+  String get micPermissionDenied => 'يلزم إذن الميكروفون للتسجيل.';
+
+  @override
+  String get recordingSaved => 'تم حفظ التسجيل';
+
+  @override
+  String get selfAssessHint => 'استمع إلى تسجيلك وقيّم نفسك.';
+
+  @override
+  String get recording => 'جارٍ التسجيل...';
+
+  @override
+  String get lessons => 'الدروس';
+
+  @override
+  String get startExercises => 'ابدأ التمارين';
+
+  @override
+  String get check => 'تحقق';
+
+  @override
+  String get correctAnswer => 'إجابة صحيحة ✅';
+
+  @override
+  String wrongAnswer(String answer) {
+    return 'الإجابة الصحيحة: $answer';
+  }
+
+  @override
+  String get resultTitle => 'النتيجة';
+
+  @override
+  String resultScore(int correct, int total) {
+    return '$correct من $total صحيحة';
+  }
+
+  @override
+  String get noExercises => 'لا توجد تمارين لهذا الدرس بعد';
+
+  @override
+  String get flashcards => 'البطاقات';
+
+  @override
+  String get myWords => 'كلماتي';
+
+  @override
+  String get reviewMyWords => 'مراجعة كبطاقات';
+
+  @override
+  String get tapToFlip => 'اضغط للقلب';
+
+  @override
+  String get iKnewIt => 'عرفتها';
+
+  @override
+  String get reviewAgain => 'مرة أخرى';
+
+  @override
+  String get typeAnswer => 'اكتب إجابتك';
+
+  @override
+  String get tapWordsToBuild => 'اضغط على الكلمات بالترتيب الصحيح';
+
+  @override
+  String get playAudio => 'تشغيل النطق';
+
+  @override
+  String get stageLetters => 'الحروف';
+
+  @override
+  String get stageNumbers => 'الأرقام';
+
+  @override
+  String get stageWords => 'الكلمات الأساسية';
+
+  @override
+  String get stageLocked => 'أنهِ المرحلة السابقة أولًا';
+
+  @override
+  String get markComplete => 'تحديد كمكتمل';
+
+  @override
+  String get completed => 'مكتمل';
+
+  @override
+  String get beginnerFinished =>
+      'أنهيت المستوى المبتدئ! أعد الاختبار أو انتقل إلى A1.';
+
+  @override
+  String get moveToA1 => 'الانتقال إلى A1';
+
+  @override
+  String get guideTitle => 'الدليل التعليمي';
+
+  @override
+  String get allFilter => 'الكل';
+
+  @override
+  String get guideTips => 'نصائح';
+
+  @override
+  String get guideMethods => 'طرق التعلم';
+
+  @override
+  String get articlesTitle => 'المقالات';
+
+  @override
+  String get myLevelOnly => 'مستواي فقط';
+
+  @override
+  String get statsTitle => 'الإحصائيات';
+
+  @override
+  String get thisWeek => 'هذا الأسبوع';
+
+  @override
+  String totalThisWeek(String value) {
+    return 'مجموع الأسبوع: $value';
+  }
+
+  @override
+  String get byCategory => 'حسب الفئة (هذا الأسبوع)';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get editDailyGoal => 'الهدف اليومي';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get deleteAccount => 'حذف الحساب';
+
+  @override
+  String get deleteAccountConfirm =>
+      'ستُحذف كل بياناتك (السجلات والإجابات والتسجيلات) نهائيًا. هل تريد المتابعة؟';
+
+  @override
+  String get privacyNote =>
+      'يُرسل نص إجابات الكتابة وحده إلى LanguageTool للتصحيح، دون أي بيانات شخصية.';
+
+  @override
+  String get adminTitle => 'إدارة المحتوى';
+
+  @override
+  String get adminStats => 'إحصائيات الاستخدام';
+
+  @override
+  String get totalUsers => 'عدد المستخدمين';
+
+  @override
+  String get sessionsByCategory => 'جلسات المذاكرة حسب الفئة';
+
+  @override
+  String get adminReadingTexts => 'نصوص القراءة';
+
+  @override
+  String get adminVideos => 'فيديوهات الاستماع';
+
+  @override
+  String get adminTopics => 'مواضيع الكتابة والتحدث';
+
+  @override
+  String get adminTemplates => 'القوالب العامة';
+
+  @override
+  String get adminLessons => 'الدروس (القواعد، المفردات، المبتدئ…)';
+
+  @override
+  String get adminExercises => 'التمارين';
+
+  @override
+  String get adminGuideTips => 'نصائح الدليل';
+
+  @override
+  String get adminArticles => 'المقالات';
+
+  @override
+  String get fieldRequired => 'مطلوب';
+
+  @override
+  String get uploadAudio => 'رفع ملف صوتي';
+
+  @override
+  String get audioUploaded => 'تم رفع الملف الصوتي';
+
+  @override
+  String get invalidYoutube => 'رابط يوتيوب غير صالح';
+
+  @override
+  String get published => 'منشور';
+
+  @override
+  String get draft => 'مسودة';
+
+  @override
+  String get newItem => 'عنصر جديد';
+
+  @override
+  String get filterByLevel => 'المستوى';
+
+  @override
+  String get any => 'الكل';
+
+  @override
+  String get fieldTitle => 'العنوان';
+
+  @override
+  String get fieldBody => 'النص';
+
+  @override
+  String get fieldLevel => 'المستوى';
+
+  @override
+  String get fieldCategory => 'الفئة';
+
+  @override
+  String get fieldDescription => 'الوصف';
+
+  @override
+  String get fieldYoutubeUrl => 'رابط يوتيوب';
+
+  @override
+  String get fieldQuestionType => 'نوع السؤال';
+
+  @override
+  String get fieldTopicText => 'الموضوع / السؤال';
+
+  @override
+  String get fieldTemplateText => 'نص القالب';
+
+  @override
+  String get fieldStarters =>
+      'بادئات الجمل / العبارات المساعدة (كل عبارة في سطر)';
+
+  @override
+  String get fieldStage => 'مرحلة المبتدئ';
+
+  @override
+  String get fieldContent => 'المحتوى';
+
+  @override
+  String get fieldAudio => 'ملف النطق';
+
+  @override
+  String get fieldType => 'النوع';
+
+  @override
+  String get fieldQuestion => 'السؤال';
+
+  @override
+  String get fieldOptions => 'الخيارات / الكلمات (كل عنصر في سطر)';
+
+  @override
+  String get fieldAnswer => 'الإجابة';
+
+  @override
+  String get fieldStatus => 'الحالة';
+
+  @override
+  String get fieldOrder => 'الترتيب';
+
+  @override
+  String get fieldTipCategory => 'التصنيف';
+
+  @override
+  String get fieldLesson => 'الدرس';
+
+  @override
+  String get kindWriting => 'كتابة';
+
+  @override
+  String get kindSpeaking => 'تحدث';
+
+  @override
+  String get qtOpinion => 'رأي';
+
+  @override
+  String get qtDescription => 'وصف';
+
+  @override
+  String get qtComparison => 'مقارنة';
+
+  @override
+  String get qtChoice => 'اختيار';
+
+  @override
+  String get qtNarrative => 'سرد';
+
+  @override
+  String get qtGeneral => 'عام';
+
+  @override
+  String get exMultipleChoice => 'اختيار من متعدد';
+
+  @override
+  String get exFillBlank => 'ملء الفراغ';
+
+  @override
+  String get exReorder => 'ترتيب الجملة';
+
+  @override
+  String get exFlashcard => 'بطاقة';
+}

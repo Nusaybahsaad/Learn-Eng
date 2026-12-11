@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// NFR-4: users only access their own data; content is read-only for
+// learners and writable only by accounts whose users/{uid}.role == "admin".
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // ---------------- Users & private data ----------------
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      // New accounts are always learners (no self-promotion).
+      allow create: if isOwner(uid) && request.resource.data.role == 'learner';
+      allow update: if isOwner(uid) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']);
+      allow delete: if isOwner(uid);
+
+      // logs, sessions, progress, vocab, answers, recordings… (NFR-5)
+      match /{collection}/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Admin usage statistics (FR-11.7) – collection group count.
+    match /{path=**}/studySessions/{sessionId} {
+      allow read: if isAdmin();
+    }
+
+    // ---------------- Content managed by the Admin ----------------
+    match /readingTexts/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /listeningVideos/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /topics/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /templates/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /lessons/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /exercises/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    match /guideTips/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+    // FR-14.3: learners only read published articles.
+    match /articles/{id} {
+      allow read: if signedIn() && (resource.data.status == 'published' || isAdmin());
+      allow write: if isAdmin();
+    }
+  }
+}

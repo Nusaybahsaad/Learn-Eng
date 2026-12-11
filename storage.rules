@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null &&
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Speaking recordings – private to their owner (NFR-5), max 20 MB.
+    match /users/{uid}/recordings/{file} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 20 * 1024 * 1024
+        && request.resource.contentType.matches('audio/.*');
+    }
+
+    // Pronunciation audio uploaded by the Admin (FR-11.10).
+    match /content/audio/{file} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+  }
+}
