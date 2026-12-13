@@ -636,6 +636,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminStats => 'إحصائيات الاستخدام';
 
   @override
+  String get seedDataTitle => 'بيانات تجريبية';
+
+  @override
+  String get seedDataSubtitle =>
+      'يضيف محتوى تجريبيًا لكل المستويات (نصوص، فيديوهات، مواضيع، قوالب، دروس وتمارين، نصائح ومقالات) إلى قاعدة البيانات لاختبار التطبيق.';
+
+  @override
+  String get seedDataAdd => 'إضافة البيانات';
+
+  @override
+  String get seedDataDelete => 'حذف البيانات';
+
+  @override
+  String seedDataAdded(int count) {
+    return 'تمت إضافة $count عنصرًا تجريبيًا';
+  }
+
+  @override
+  String get seedDataDeleted => 'تم حذف البيانات التجريبية';
+
+  @override
+  String get seedDataDeleteConfirm =>
+      'سيتم حذف المحتوى التجريبي فقط، ولن يتأثر المحتوى الذي أضفته بنفسك. هل تريد المتابعة؟';
+
+  @override
   String get totalUsers => 'عدد المستخدمين';
 
   @override

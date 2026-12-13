@@ -1268,6 +1268,48 @@ abstract class AppLocalizations {
   /// **'Usage statistics'**
   String get adminStats;
 
+  /// No description provided for @seedDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test data'**
+  String get seedDataTitle;
+
+  /// No description provided for @seedDataSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds sample content for every level (texts, videos, topics, templates, lessons & exercises, tips and articles) to the database for testing the app.'**
+  String get seedDataSubtitle;
+
+  /// No description provided for @seedDataAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data'**
+  String get seedDataAdd;
+
+  /// No description provided for @seedDataDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete data'**
+  String get seedDataDelete;
+
+  /// No description provided for @seedDataAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} test items'**
+  String seedDataAdded(int count);
+
+  /// No description provided for @seedDataDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Test data deleted'**
+  String get seedDataDeleted;
+
+  /// No description provided for @seedDataDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the test content will be deleted; content you added yourself is not affected. Continue?'**
+  String get seedDataDeleteConfirm;
+
   /// No description provided for @totalUsers.
   ///
   /// In en, this message translates to:

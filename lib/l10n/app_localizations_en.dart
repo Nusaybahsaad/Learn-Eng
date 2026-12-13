@@ -643,6 +643,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminStats => 'Usage statistics';
 
   @override
+  String get seedDataTitle => 'Test data';
+
+  @override
+  String get seedDataSubtitle =>
+      'Adds sample content for every level (texts, videos, topics, templates, lessons & exercises, tips and articles) to the database for testing the app.';
+
+  @override
+  String get seedDataAdd => 'Add data';
+
+  @override
+  String get seedDataDelete => 'Delete data';
+
+  @override
+  String seedDataAdded(int count) {
+    return 'Added $count test items';
+  }
+
+  @override
+  String get seedDataDeleted => 'Test data deleted';
+
+  @override
+  String get seedDataDeleteConfirm =>
+      'Only the test content will be deleted; content you added yourself is not affected. Continue?';
+
+  @override
   String get totalUsers => 'Total users';
 
   @override
