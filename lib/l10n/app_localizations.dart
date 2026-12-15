@@ -1621,6 +1621,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flashcard'**
   String get exFlashcard;
+
+  /// No description provided for @howToLearnButton.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I learn?'**
+  String get howToLearnButton;
+
+  /// No description provided for @howToLearnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to learn'**
+  String get howToLearnTitle;
+
+  /// No description provided for @howToLearnGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it, let\'s start'**
+  String get howToLearnGotIt;
+
+  /// No description provided for @howToLearnFullGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'View the full guide'**
+  String get howToLearnFullGuide;
+
+  /// No description provided for @htlListeningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get htlListeningTitle;
+
+  /// No description provided for @htlListeningIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The most important skill and the first one: through it we get to know sounds, letters, pronunciation, words and how sentences are built. We repeat the difficult words we hear, and even the familiar ones, because this improves speaking. Effective listening has four steps:'**
+  String get htlListeningIntro;
+
+  /// No description provided for @htlListeningStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen without subtitles to get the general idea.'**
+  String get htlListeningStep1;
+
+  /// No description provided for @htlListeningStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen with English subtitles, pick out the words you don\'t understand and write each new word down with its meaning and a sentence.'**
+  String get htlListeningStep2;
+
+  /// No description provided for @htlListeningStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'If needed, listen with Arabic subtitles.'**
+  String get htlListeningStep3;
+
+  /// No description provided for @htlListeningStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen one last time without subtitles, just like the first time.'**
+  String get htlListeningStep4;
+
+  /// No description provided for @htlListeningOutro1.
+  ///
+  /// In en, this message translates to:
+  /// **'With repetition, understanding grows no matter how fast the speaker is.'**
+  String get htlListeningOutro1;
+
+  /// No description provided for @htlListeningOutro2.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up gradually: start with content made for learners with a transcript, then do intensive listening to a very short clip repeated several times (3 to 4 times a week), and extensive listening to long content just for enjoyment. You can lower the speed to 0.75 at first, and learn connected speech such as \"Whaddya do\".'**
+  String get htlListeningOutro2;
+
+  /// No description provided for @htlReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get htlReadingTitle;
+
+  /// No description provided for @htlReadingStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the text without translating and without stopping, to get the general idea.'**
+  String get htlReadingStep1;
+
+  /// No description provided for @htlReadingStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Read again, pick out the words you don\'t understand and write each new word down with a sentence.'**
+  String get htlReadingStep2;
+
+  /// No description provided for @htlReadingStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'If needed, translate the text into Arabic.'**
+  String get htlReadingStep3;
+
+  /// No description provided for @htlReadingStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Read one last time like the first, and you will understand more because you now know what the words mean.'**
+  String get htlReadingStep4;
+
+  /// No description provided for @htlReadingOutro.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with texts that suit your level, then move gradually to harder ones. Don\'t translate every word: guess the meaning from the context first, and only look up words that repeat or are essential.'**
+  String get htlReadingOutro;
+
+  /// No description provided for @htlSpeakingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking'**
+  String get htlSpeakingTitle;
+
+  /// No description provided for @htlSpeakingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Learners need to listen more, vary their speaking topics every day and try to imitate what they hear; this builds up sentences and expressions and makes replies come naturally. Thinking in English, daily repetition and trying to talk to people every day improve communication and response speed. Use the words you learn when you speak.'**
+  String get htlSpeakingBody;
+
+  /// No description provided for @htlWritingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing'**
+  String get htlWritingTitle;
+
+  /// No description provided for @htlWritingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the words you learn in your writing. Write every day, even short sentences. Start simple, then write about your day or a topic you like, and review your mistakes and correct them.'**
+  String get htlWritingBody;
+
+  /// No description provided for @htlVocabGrammarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary & grammar'**
+  String get htlVocabGrammarTitle;
+
+  /// No description provided for @htlVocabGrammarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a word inside a sentence, not on its own: write down its meaning and a sentence of your own, then review it with spaced repetition. As for grammar, learn one rule at a time, then apply it in sentences from your own life instead of memorising it in theory. What matters is that the rule serves your speaking and writing.'**
+  String get htlVocabGrammarBody;
 }
 
 class _AppLocalizationsDelegate

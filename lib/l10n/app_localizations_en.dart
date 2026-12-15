@@ -823,4 +823,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exFlashcard => 'Flashcard';
+
+  @override
+  String get howToLearnButton => 'How do I learn?';
+
+  @override
+  String get howToLearnTitle => 'How to learn';
+
+  @override
+  String get howToLearnGotIt => 'Got it, let\'s start';
+
+  @override
+  String get howToLearnFullGuide => 'View the full guide';
+
+  @override
+  String get htlListeningTitle => 'Listening';
+
+  @override
+  String get htlListeningIntro =>
+      'The most important skill and the first one: through it we get to know sounds, letters, pronunciation, words and how sentences are built. We repeat the difficult words we hear, and even the familiar ones, because this improves speaking. Effective listening has four steps:';
+
+  @override
+  String get htlListeningStep1 =>
+      'Listen without subtitles to get the general idea.';
+
+  @override
+  String get htlListeningStep2 =>
+      'Listen with English subtitles, pick out the words you don\'t understand and write each new word down with its meaning and a sentence.';
+
+  @override
+  String get htlListeningStep3 => 'If needed, listen with Arabic subtitles.';
+
+  @override
+  String get htlListeningStep4 =>
+      'Listen one last time without subtitles, just like the first time.';
+
+  @override
+  String get htlListeningOutro1 =>
+      'With repetition, understanding grows no matter how fast the speaker is.';
+
+  @override
+  String get htlListeningOutro2 =>
+      'Move up gradually: start with content made for learners with a transcript, then do intensive listening to a very short clip repeated several times (3 to 4 times a week), and extensive listening to long content just for enjoyment. You can lower the speed to 0.75 at first, and learn connected speech such as \"Whaddya do\".';
+
+  @override
+  String get htlReadingTitle => 'Reading';
+
+  @override
+  String get htlReadingStep1 =>
+      'Read the text without translating and without stopping, to get the general idea.';
+
+  @override
+  String get htlReadingStep2 =>
+      'Read again, pick out the words you don\'t understand and write each new word down with a sentence.';
+
+  @override
+  String get htlReadingStep3 => 'If needed, translate the text into Arabic.';
+
+  @override
+  String get htlReadingStep4 =>
+      'Read one last time like the first, and you will understand more because you now know what the words mean.';
+
+  @override
+  String get htlReadingOutro =>
+      'Start with texts that suit your level, then move gradually to harder ones. Don\'t translate every word: guess the meaning from the context first, and only look up words that repeat or are essential.';
+
+  @override
+  String get htlSpeakingTitle => 'Speaking';
+
+  @override
+  String get htlSpeakingBody =>
+      'Learners need to listen more, vary their speaking topics every day and try to imitate what they hear; this builds up sentences and expressions and makes replies come naturally. Thinking in English, daily repetition and trying to talk to people every day improve communication and response speed. Use the words you learn when you speak.';
+
+  @override
+  String get htlWritingTitle => 'Writing';
+
+  @override
+  String get htlWritingBody =>
+      'Use the words you learn in your writing. Write every day, even short sentences. Start simple, then write about your day or a topic you like, and review your mistakes and correct them.';
+
+  @override
+  String get htlVocabGrammarTitle => 'Vocabulary & grammar';
+
+  @override
+  String get htlVocabGrammarBody =>
+      'Learn a word inside a sentence, not on its own: write down its meaning and a sentence of your own, then review it with spaced repetition. As for grammar, learn one rule at a time, then apply it in sentences from your own life instead of memorising it in theory. What matters is that the rule serves your speaking and writing.';
 }

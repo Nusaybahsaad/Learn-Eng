@@ -8,6 +8,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../how_to_learn/presentation/how_to_learn_widgets.dart';
 import '../../progress/presentation/daily_goal_card.dart';
 
 /// FR-4.1 / FR-4.3: level, daily goal summary and the six category buttons.
@@ -52,6 +53,19 @@ class HomeScreen extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 24),
+          FilledButton.tonalIcon(
+            onPressed: () => context.push(Routes.howToLearn),
+            icon: const Icon(Icons.lightbulb_outline_rounded),
+            label: Text(l10n.howToLearnButton),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              textStyle: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
           Text(
             l10n.categoriesTitle,
             style: Theme.of(
@@ -78,20 +92,20 @@ class HomeScreen extends ConsumerWidget {
 }
 
 /// Coloured oval category button (FR-4.1 / FR-4.2).
-class CategoryButton extends StatelessWidget {
+class CategoryButton extends ConsumerWidget {
   const CategoryButton({super.key, required this.category});
 
   final LearningCategory category;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Material(
       color: category.color,
       shape: const StadiumBorder(),
       elevation: 2,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.push(category.route),
+        onTap: () => openCategory(context, ref, category),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(

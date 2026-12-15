@@ -816,4 +816,88 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exFlashcard => 'بطاقة';
+
+  @override
+  String get howToLearnButton => 'كيف أتعلم؟';
+
+  @override
+  String get howToLearnTitle => 'كيف أتعلم؟';
+
+  @override
+  String get howToLearnGotIt => 'فهمت، لنبدأ';
+
+  @override
+  String get howToLearnFullGuide => 'عرض الدليل كاملًا';
+
+  @override
+  String get htlListeningTitle => 'الاستماع';
+
+  @override
+  String get htlListeningIntro =>
+      'أهم مهارة وأولها، فمنها نتعرف على الأصوات والحروف والنطق والكلمات وتكوين الجمل. نكرر الكلمات الصعبة التي نسمعها، وحتى المعروفة، فهذا يطوّر التحدث. وللاستماع الفعّال أربع خطوات:';
+
+  @override
+  String get htlListeningStep1 => 'الاستماع بدون ترجمة لمحاولة الفهم العام.';
+
+  @override
+  String get htlListeningStep2 =>
+      'الاستماع مع ترجمة إنجليزية، وتحديد الكلمات غير المفهومة وكتابتها مع معناها وجملة لكل كلمة جديدة.';
+
+  @override
+  String get htlListeningStep3 => 'عند الحاجة، الاستماع مع ترجمة عربية.';
+
+  @override
+  String get htlListeningStep4 =>
+      'الاستماع مرة أخيرة كالمرة الأولى بدون ترجمة.';
+
+  @override
+  String get htlListeningOutro1 =>
+      'مع التكرار يزيد الفهم مهما كان الشخص سريعا.';
+
+  @override
+  String get htlListeningOutro2 =>
+      'ونتدرج في المستوى: نبدأ بمحتوى موجه للمتعلمين مع النص المكتوب، ثم الاستماع المكثف لمقطع قصير جدا يُكرر عدة مرات (3 إلى 4 مرات أسبوعيا)، والموسّع لمحتوى طويل بقصد الاستمتاع. ويمكن خفض السرعة إلى 0.75 في البداية، وتعلّم الكلام المتصل مثل Whaddya do.';
+
+  @override
+  String get htlReadingTitle => 'القراءة';
+
+  @override
+  String get htlReadingStep1 =>
+      'قراءة النص بدون ترجمة ودون توقف لمحاولة الفهم العام.';
+
+  @override
+  String get htlReadingStep2 =>
+      'القراءة مع تحديد الكلمات غير المفهومة وكتابتها مع جملة لكل كلمة جديدة.';
+
+  @override
+  String get htlReadingStep3 => 'عند الحاجة، ترجمة النص إلى العربية.';
+
+  @override
+  String get htlReadingStep4 =>
+      'القراءة مرة أخيرة كالأولى، فيكون الفهم أعلى لأننا عرفنا معاني الكلمات.';
+
+  @override
+  String get htlReadingOutro =>
+      'ونبدأ بنصوص تناسب المستوى ثم ننتقل تدريجيا إلى الأصعب. ولا نترجم كل كلمة: نخمّن المعنى من السياق أولا، ونبحث فقط عن الكلمة المتكررة أو الأساسية.';
+
+  @override
+  String get htlSpeakingTitle => 'التحدث';
+
+  @override
+  String get htlSpeakingBody =>
+      'يحتاج المتعلم إلى سماع أكثر والتنويع اليومي في مواضيع الحديث، ومحاولة تقليد ما يسمعه، فهذا يزيد الجمل والمصطلحات ويطوّر الرد بشكل طبيعي. والتفكير بالإنجليزية والتكرار اليومي ومحاولة التحدث مع الناس كل يوم تحسّن التواصل وسرعة الاستجابة. ونستخدم في الحديث الكلمات التي نتعلمها.';
+
+  @override
+  String get htlWritingTitle => 'الكتابة';
+
+  @override
+  String get htlWritingBody =>
+      'نستخدم في الكتابة الكلمات التي نتعلمها. نكتب يوميا ولو جملا قصيرة، ونبدأ ببساطة ثم نكتب عن اليوم أو موضوع نحبه، ونراجع أخطاءنا ونصححها.';
+
+  @override
+  String get htlVocabGrammarTitle => 'المفردات والقواعد';
+
+  @override
+  String get htlVocabGrammarBody =>
+      'نتعلم الكلمة داخل جملة وليس وحدها، ونكتب معناها وجملة من عندنا، ثم نراجعها بالتكرار المتباعد. أما القواعد فنتعلم قاعدة واحدة في كل مرة، ثم نطبقها في جمل من حياتنا بدل حفظها نظريا، والمهم أن تخدم القاعدة التحدث والكتابة.';
 }

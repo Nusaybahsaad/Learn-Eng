@@ -13,6 +13,7 @@ import '../../features/guide_articles/presentation/articles_screen.dart';
 import '../../features/guide_articles/presentation/guide_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/home/presentation/home_shell.dart';
+import '../../features/how_to_learn/presentation/how_to_learn_screen.dart';
 import '../../features/lessons/presentation/lesson_screen.dart';
 import '../../features/level/presentation/level_setup_screen.dart';
 import '../../features/level/presentation/manual_level_screen.dart';
@@ -221,6 +222,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: Routes.beginner, builder: (_, _) => const BeginnerScreen()),
+      GoRoute(
+        path: Routes.howToLearn,
+        builder: (_, _) => const HowToLearnScreen(),
+      ),
 
       // ---- Admin module (FR-11.x) ----
       GoRoute(path: Routes.admin, builder: (_, _) => const AdminHomeScreen()),

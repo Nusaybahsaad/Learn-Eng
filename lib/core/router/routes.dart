@@ -50,6 +50,9 @@ abstract final class Routes {
 
   static const beginner = '/beginner';
 
+  /// "How do I learn?" guide.
+  static const howToLearn = '/how-to-learn';
+
   // Admin module (FR-11.x)
   static const admin = '/admin';
   static const adminStats = '/admin/stats';
