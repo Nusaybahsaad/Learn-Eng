@@ -378,6 +378,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get listenTimeHint => 'يُحتسب وقت الاستماع أثناء تشغيل الفيديو فقط.';
 
   @override
+  String noVideosForLevel(String level) {
+    return 'لا توجد فيديوهات لمستواك ($level) بعد.';
+  }
+
+  @override
+  String get openVideoOnYoutube => 'فتح الفيديو في يوتيوب';
+
+  @override
+  String get externalPlayerHint =>
+      'المشغّل داخل التطبيق غير مدعوم على هذا الجهاز. سيُفتح الفيديو في يوتيوب ويبدأ المؤقت — أوقفه مؤقتًا عند توقفك عن المشاهدة.';
+
+  @override
   String get writingTopics => 'مواضيع الكتابة';
 
   @override
@@ -764,10 +776,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fieldQuestion => 'السؤال';
 
   @override
-  String get fieldOptions => 'الخيارات / الكلمات (كل عنصر في سطر)';
+  String get fieldOptions => 'الخيارات / الكلمات / التعبيرات (كل عنصر في سطر)';
 
   @override
   String get fieldAnswer => 'الإجابة';
+
+  @override
+  String get fieldPartOfSpeech => 'نوع الكلمة (للبطاقة)';
+
+  @override
+  String get fieldDefinition => 'التعريف بالإنجليزي (للبطاقة)';
+
+  @override
+  String get fieldExample => 'جملة مثال (للبطاقة)';
+
+  @override
+  String get tapToReveal => 'اضغط لعرض المعنى';
 
   @override
   String get fieldStatus => 'الحالة';

@@ -7,6 +7,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/common_widgets.dart';
+import '../../level/data/level_repository.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../data/listening_repository.dart';
 
@@ -100,7 +101,12 @@ class ListeningVideosScreen extends ConsumerWidget {
       body: AsyncValueView(
         value: ref.watch(listeningVideosProvider),
         data: (videos) => videos.isEmpty
-            ? const EmptyState(icon: Icons.smart_display_outlined)
+            ? EmptyState(
+                icon: Icons.smart_display_outlined,
+                message: context.l10n.noVideosForLevel(
+                  ref.watch(currentLevelProvider).label(context),
+                ),
+              )
             : ListView.separated(
                 padding: const EdgeInsets.all(16),
                 itemCount: videos.length,

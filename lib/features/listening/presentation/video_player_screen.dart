@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 import '../../../core/enums/category.dart';
@@ -16,6 +18,14 @@ import '../data/listening_repository.dart';
 import '../domain/listening.dart';
 
 const _category = LearningCategory.listening;
+
+/// `youtube_player_iframe` relies on `webview_flutter`, which has no Windows /
+/// Linux implementation: there the video is opened in YouTube instead.
+bool get _embeddedPlayerSupported =>
+    kIsWeb ||
+    defaultTargetPlatform == TargetPlatform.android ||
+    defaultTargetPlatform == TargetPlatform.iOS ||
+    defaultTargetPlatform == TargetPlatform.macOS;
 
 /// FR-6.3 → FR-6.5: in-app YouTube player; the timer runs only while the
 /// video is playing.
@@ -60,14 +70,15 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
   late final StudyTimerController _timer = ref.read(
     studyTimerProvider.notifier,
   );
-  late final YoutubePlayerController _controller;
+  YoutubePlayerController? _controller;
   StreamSubscription<YoutubePlayerValue>? _sub;
 
   @override
   void initState() {
     super.initState();
+    if (!_embeddedPlayerSupported) return;
     // FR-6.4: play/pause, seek, speed (YouTube settings menu), fullscreen.
-    _controller = YoutubePlayerController.fromVideoId(
+    final controller = YoutubePlayerController.fromVideoId(
       videoId: widget.video.videoId!,
       params: const YoutubePlayerParams(
         showFullscreenButton: true,
@@ -75,7 +86,8 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
         enableCaption: true,
       ),
     );
-    _sub = _controller.stream.listen((value) {
+    _controller = controller;
+    _sub = controller.stream.listen((value) {
       if (value.playerState == PlayerState.playing) {
         _timer.resume();
       } else if (value.playerState == PlayerState.paused ||
@@ -89,7 +101,7 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
   @override
   void dispose() {
     _sub?.cancel();
-    _controller.close();
+    _controller?.close();
     super.dispose();
   }
 
@@ -99,7 +111,7 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
     final theme = Theme.of(context);
     // When the session time is up, stop the video too.
     ref.listen(studyTimerProvider.select((s) => s.finished), (_, finished) {
-      if (finished) _controller.pauseVideo();
+      if (finished) _controller?.pauseVideo();
     });
 
     return Scaffold(
@@ -111,12 +123,15 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
         onSessionSaved: (s) => _repo.addDuration(_logId, s),
         child: ListView(
           children: [
-            // The player package still uses flutter/material: bridge the
-            // theme & localizations from material_ui.
-            // ignore: deprecated_member_use
-            MaterialUiCompatibilityBridge(
-              child: YoutubePlayer(controller: _controller),
-            ),
+            if (_controller case final controller?)
+              // The player package still uses flutter/material: bridge the
+              // theme & localizations from material_ui.
+              // ignore: deprecated_member_use
+              MaterialUiCompatibilityBridge(
+                child: YoutubePlayer(controller: controller),
+              )
+            else
+              _ExternalPlayer(video: widget.video, onOpened: _timer.resume),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -131,7 +146,12 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
                   const SizedBox(height: 8),
                   Text(widget.video.description),
                   const SizedBox(height: 8),
-                  Text(l10n.listenTimeHint, style: theme.textTheme.bodySmall),
+                  Text(
+                    _controller == null
+                        ? l10n.externalPlayerHint
+                        : l10n.listenTimeHint,
+                    style: theme.textTheme.bodySmall,
+                  ),
                 ],
               ),
             ),
@@ -145,6 +165,66 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Fallback for platforms without an embeddable web view (Windows / Linux).
+class _ExternalPlayer extends StatelessWidget {
+  const _ExternalPlayer({required this.video, required this.onOpened});
+
+  final ListeningVideo video;
+  final VoidCallback onOpened;
+
+  Future<void> _open() async {
+    final url = 'https://www.youtube.com/watch?v=${video.videoId}';
+    final ok = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (ok) onOpened();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AspectRatio(
+          aspectRatio: 16 / 9,
+          child: InkWell(
+            onTap: _open,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (video.thumbnail != null)
+                  Image.network(
+                    video.thumbnail!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => ColoredBox(
+                      color: _category.color.withValues(alpha: 0.2),
+                    ),
+                  ),
+                const Center(
+                  child: Icon(
+                    Icons.play_circle_fill,
+                    size: 72,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: FilledButton.icon(
+            onPressed: _open,
+            icon: const Icon(Icons.open_in_new),
+            label: Text(context.l10n.openVideoOnYoutube),
+          ),
+        ),
+      ],
     );
   }
 }

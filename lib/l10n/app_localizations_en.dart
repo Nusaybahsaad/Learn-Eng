@@ -383,6 +383,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Listening time is counted only while the video is playing.';
 
   @override
+  String noVideosForLevel(String level) {
+    return 'No videos for your level ($level) yet.';
+  }
+
+  @override
+  String get openVideoOnYoutube => 'Open video on YouTube';
+
+  @override
+  String get externalPlayerHint =>
+      'The in-app player is not supported on this device. The video opens in YouTube and the timer starts — pause it when you stop watching.';
+
+  @override
   String get writingTopics => 'Writing topics';
 
   @override
@@ -771,10 +783,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldQuestion => 'Question';
 
   @override
-  String get fieldOptions => 'Options / words (one per line)';
+  String get fieldOptions => 'Options / words / collocations (one per line)';
 
   @override
   String get fieldAnswer => 'Answer';
+
+  @override
+  String get fieldPartOfSpeech => 'Part of speech (flashcard)';
+
+  @override
+  String get fieldDefinition => 'English definition (flashcard)';
+
+  @override
+  String get fieldExample => 'Example sentence (flashcard)';
+
+  @override
+  String get tapToReveal => 'Tap to show the meaning';
 
   @override
   String get fieldStatus => 'Status';

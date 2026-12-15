@@ -341,10 +341,21 @@ class SeedData {
       'options': sentence.split(' '),
       'answer': sentence,
     };
-    Json card(String front, String back) => {
+    Json card(
+      String front,
+      String back, {
+      String partOfSpeech = '',
+      String definition = '',
+      List<String> collocations = const [],
+      String example = '',
+    }) => {
       'type': 'flashcard',
       'question': front,
       'answer': back,
+      'options': collocations,
+      'partOfSpeech': partOfSpeech,
+      'definition': definition,
+      'example': example,
     };
 
     // ---- Beginner stages ----
@@ -391,8 +402,22 @@ class SeedData {
           'apple – تفاحة\nbook – كتاب\nhouse – بيت\nwater – ماء\n'
           'cat – قطة\nsun – شمس',
       exercises: [
-        card('book', 'كتاب'),
-        card('water', 'ماء'),
+        card(
+          'book',
+          'كتاب',
+          partOfSpeech: 'Noun',
+          definition: 'a set of printed pages that you read',
+          collocations: ['read a book', 'a good book'],
+          example: 'This is my English book.',
+        ),
+        card(
+          'water',
+          'ماء',
+          partOfSpeech: 'Noun',
+          definition: 'the clear liquid that we drink',
+          collocations: ['a glass of water', 'drink water'],
+          example: 'Can I have some water, please?',
+        ),
         mc('"قطة" in English is:', ['dog', 'cat', 'cow'], 'cat'),
       ],
     );
@@ -494,8 +519,22 @@ class SeedData {
           'bread – خبز\nrice – أرز\nchicken – دجاج\nmilk – حليب\n'
           'juice – عصير\negg – بيضة',
       exercises: [
-        card('rice', 'أرز'),
-        card('egg', 'بيضة'),
+        card(
+          'rice',
+          'أرز',
+          partOfSpeech: 'Noun',
+          definition: 'small white or brown grains cooked and eaten as food',
+          collocations: ['boiled rice', 'fried rice', 'a bowl of rice'],
+          example: 'We eat rice with chicken every Friday.',
+        ),
+        card(
+          'egg',
+          'بيضة',
+          partOfSpeech: 'Noun',
+          definition: 'an oval object laid by a bird, often eaten as food',
+          collocations: ['boiled egg', 'fried egg', 'scrambled eggs'],
+          example: 'I have an egg for breakfast.',
+        ),
         mc('Which one is a drink?', ['bread', 'juice', 'chicken'], 'juice'),
       ],
     );
@@ -508,7 +547,19 @@ class SeedData {
           'airport – مطار\nticket – تذكرة\nluggage – أمتعة\n'
           'passport – جواز سفر\nhotel – فندق',
       exercises: [
-        card('luggage', 'أمتعة'),
+        card(
+          'luggage',
+          'أمتعة / حقائب السفر',
+          partOfSpeech: 'Noun',
+          definition: 'the bags and cases you take with you when you travel',
+          collocations: [
+            'carry-on luggage',
+            'check in your luggage',
+            'lost luggage',
+            'pack your luggage',
+          ],
+          example: 'Please keep your luggage with you at all times.',
+        ),
         blank('You need a ___ to travel to another country.', 'passport'),
       ],
     );
@@ -521,7 +572,19 @@ class SeedData {
           'colleague – زميل عمل\nsalary – راتب\ndeadline – موعد نهائي\n'
           'promotion – ترقية\ninterview – مقابلة',
       exercises: [
-        card('deadline', 'موعد نهائي'),
+        card(
+          'deadline',
+          'موعد نهائي',
+          partOfSpeech: 'Noun',
+          definition: 'a time or day by which something must be done',
+          collocations: [
+            'meet a deadline',
+            'miss a deadline',
+            'a tight deadline',
+            'extend the deadline',
+          ],
+          example: 'We worked late to meet the deadline.',
+        ),
         mc('A rise to a higher job is a ___.', [
           'salary',
           'promotion',

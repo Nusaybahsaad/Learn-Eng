@@ -89,6 +89,7 @@ class _ExercisePlayerState extends State<ExercisePlayer> {
                     onAnswer: _answered,
                   ),
                   ExerciseType.flashcard => _FlashcardExercise(
+                    number: _index + 1,
                     exercise: ex,
                     locked: _lastCorrect != null,
                     onAnswer: _answered,
@@ -338,11 +339,13 @@ class _ReorderState extends State<_Reorder> {
 
 class _FlashcardExercise extends StatefulWidget {
   const _FlashcardExercise({
+    required this.number,
     required this.exercise,
     required this.locked,
     required this.onAnswer,
   });
 
+  final int number;
   final Exercise exercise;
   final bool locked;
   final ValueChanged<bool> onAnswer;
@@ -361,12 +364,11 @@ class _FlashcardExerciseState extends State<_FlashcardExercise> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FlipCard(
-          front: ex.question,
-          back: ex.answer,
-          flipped: _flipped,
-          onTap: () => setState(() => _flipped = !_flipped),
-          audioUrl: ex.mediaUrl,
+        WordCard(
+          number: widget.number,
+          exercise: ex,
+          revealed: _flipped,
+          onTap: () => setState(() => _flipped = true),
         ),
         const SizedBox(height: 16),
         if (_flipped && !widget.locked)
@@ -387,6 +389,174 @@ class _FlashcardExerciseState extends State<_FlashcardExercise> {
               ),
             ],
           ),
+      ],
+    );
+  }
+}
+
+/// Dictionary-style vocabulary card: the English word first, then (after a
+/// tap) its Arabic translation, part of speech, definition, collocations and
+/// an example sentence.
+class WordCard extends StatelessWidget {
+  const WordCard({
+    super.key,
+    required this.number,
+    required this.exercise,
+    required this.revealed,
+    required this.onTap,
+  });
+
+  final int number;
+  final Exercise exercise;
+  final bool revealed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final ex = exercise;
+    final accent = scheme.tertiary;
+    final hasAudio = ex.mediaUrl != null && ex.mediaUrl!.isNotEmpty;
+
+    return GestureDetector(
+      onTap: revealed ? null : onTap,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+        decoration: BoxDecoration(
+          color: scheme.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: scheme.primary.withValues(alpha: 0.3)),
+        ),
+        // English content: keep the layout left-to-right even in Arabic UI.
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '$number',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: scheme.outline,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: Text(
+                      ex.question,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: scheme.onSurface,
+                      ),
+                    ),
+                  ),
+                  if (hasAudio) AudioPlayButton(source: ex.mediaUrl!),
+                  const Spacer(),
+                  if (revealed)
+                    Flexible(
+                      flex: 2,
+                      child: Text(
+                        ex.answer,
+                        textDirection: TextDirection.rtl,
+                        textAlign: TextAlign.end,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: accent,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              if (ex.partOfSpeech.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 3,
+                  ),
+                  decoration: BoxDecoration(
+                    color: scheme.primary,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    ex.partOfSpeech,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: scheme.onPrimary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+              AnimatedSize(
+                duration: const Duration(milliseconds: 250),
+                alignment: Alignment.topCenter,
+                child: revealed
+                    ? _details(context)
+                    : Padding(
+                        padding: const EdgeInsets.only(top: 16),
+                        child: Center(
+                          child: Text(
+                            context.l10n.tapToReveal,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: scheme.outline,
+                            ),
+                          ),
+                        ),
+                      ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _details(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final ex = exercise;
+    final collocations = ex.options.where((o) => o.trim().isNotEmpty);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (ex.definition.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
+              border: Border(left: BorderSide(color: scheme.primary, width: 4)),
+            ),
+            child: Text(ex.definition, style: theme.textTheme.bodyLarge),
+          ),
+        ],
+        if (collocations.isNotEmpty) const SizedBox(height: 6),
+        for (final c in collocations)
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+            ),
+            child: Text(
+              c,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        if (ex.example.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(
+            '“${ex.example}”',
+            style: theme.textTheme.bodyLarge?.copyWith(
+              fontStyle: FontStyle.italic,
+              color: Colors.green.shade700,
+            ),
+          ),
+        ],
       ],
     );
   }

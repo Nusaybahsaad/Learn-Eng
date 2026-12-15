@@ -782,6 +782,24 @@ abstract class AppLocalizations {
   /// **'Listening time is counted only while the video is playing.'**
   String get listenTimeHint;
 
+  /// No description provided for @noVideosForLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'No videos for your level ({level}) yet.'**
+  String noVideosForLevel(String level);
+
+  /// No description provided for @openVideoOnYoutube.
+  ///
+  /// In en, this message translates to:
+  /// **'Open video on YouTube'**
+  String get openVideoOnYoutube;
+
+  /// No description provided for @externalPlayerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The in-app player is not supported on this device. The video opens in YouTube and the timer starts — pause it when you stop watching.'**
+  String get externalPlayerHint;
+
   /// No description provided for @writingTopics.
   ///
   /// In en, this message translates to:
@@ -1517,7 +1535,7 @@ abstract class AppLocalizations {
   /// No description provided for @fieldOptions.
   ///
   /// In en, this message translates to:
-  /// **'Options / words (one per line)'**
+  /// **'Options / words / collocations (one per line)'**
   String get fieldOptions;
 
   /// No description provided for @fieldAnswer.
@@ -1525,6 +1543,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Answer'**
   String get fieldAnswer;
+
+  /// No description provided for @fieldPartOfSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of speech (flashcard)'**
+  String get fieldPartOfSpeech;
+
+  /// No description provided for @fieldDefinition.
+  ///
+  /// In en, this message translates to:
+  /// **'English definition (flashcard)'**
+  String get fieldDefinition;
+
+  /// No description provided for @fieldExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example sentence (flashcard)'**
+  String get fieldExample;
+
+  /// No description provided for @tapToReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to show the meaning'**
+  String get tapToReveal;
 
   /// No description provided for @fieldStatus.
   ///

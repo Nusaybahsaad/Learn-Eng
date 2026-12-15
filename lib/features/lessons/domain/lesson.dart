@@ -56,6 +56,9 @@ class Exercise {
     this.answer = '',
     this.mediaUrl,
     this.order = 0,
+    this.partOfSpeech = '',
+    this.definition = '',
+    this.example = '',
   });
 
   final String id;
@@ -68,6 +71,12 @@ class Exercise {
   final String answer;
   final String? mediaUrl;
   final int order;
+
+  /// Flashcard extras: e.g. "Noun", an English definition and an example.
+  /// For flashcards, [options] holds the word's collocations.
+  final String partOfSpeech;
+  final String definition;
+  final String example;
 
   bool isCorrect(String input) => _normalize(input) == _normalize(answer);
 
@@ -86,5 +95,8 @@ class Exercise {
     answer: m['answer'] as String? ?? '',
     mediaUrl: m['mediaUrl'] as String?,
     order: (m['order'] as num?)?.toInt() ?? 0,
+    partOfSpeech: m['partOfSpeech'] as String? ?? '',
+    definition: m['definition'] as String? ?? '',
+    example: m['example'] as String? ?? '',
   );
 }
