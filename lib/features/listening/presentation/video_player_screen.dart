@@ -115,7 +115,19 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
     });
 
     return Scaffold(
-      appBar: CategoryAppBar(category: _category, title: widget.video.title),
+      appBar: CategoryAppBar(
+        category: _category,
+        title: widget.video.title,
+        // Escape hatch: some videos refuse to play inside an embedded
+        // player, so the original is always one tap away.
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.open_in_new),
+            tooltip: l10n.openInYoutube,
+            onPressed: () => _openOnYoutube(context, widget.video),
+          ),
+        ],
+      ),
       body: StudySessionScope(
         category: _category,
         minutes: widget.minutes,
@@ -167,6 +179,19 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
       ),
     );
   }
+}
+
+Future<void> _openOnYoutube(BuildContext context, ListeningVideo video) async {
+  var ok = false;
+  try {
+    ok = await launchUrl(
+      Uri.parse('https://www.youtube.com/watch?v=${video.videoId}'),
+      mode: LaunchMode.externalApplication,
+    );
+  } catch (_) {
+    ok = false;
+  }
+  if (!ok && context.mounted) showSnack(context, context.l10n.errorGeneric);
 }
 
 /// Fallback for platforms without an embeddable web view (Windows / Linux).

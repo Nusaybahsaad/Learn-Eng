@@ -964,4 +964,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String grammarRuleOf(int number, int total) {
     return 'Rule $number of $total';
   }
+
+  @override
+  String get loadingTooLong => 'This is taking longer than usual.';
+
+  @override
+  String get checkConnection => 'Check your internet connection and try again.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get contactSupport => 'Contact support';
+
+  @override
+  String get openInYoutube => 'Open on YouTube';
 }

@@ -31,4 +31,16 @@ abstract final class AppConstants {
   static const Duration draftDebounce = Duration(seconds: 2);
 
   static const int sessionEndNotificationId = 1001;
+
+  // -------------------------------------------------------------- Legal
+  // App Store review (and the store listing itself) expects a reachable
+  // privacy policy and a way to contact support. Both entries are hidden in
+  // Settings while the value is empty, so an unpublished page is never
+  // shipped as a dead link.
+
+  /// Published privacy-policy page, e.g. 'https://example.com/privacy'.
+  static const String privacyPolicyUrl = '';
+
+  /// Support page or contact address, e.g. 'mailto:support@example.com'.
+  static const String supportUrl = '';
 }

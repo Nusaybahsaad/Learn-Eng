@@ -122,9 +122,31 @@ class SeedData {
 
   // -------------------------------------------------------------- Listening
 
-  /// Public TED talks (embeddable on YouTube).
+  /// Public BBC Learning English clips (beginner levels) and TED talks
+  /// (upper levels). All are public and embeddable on YouTube.
   Map<String, Json> _videos() {
     const videos = [
+      (
+        'beginner',
+        'https://www.youtube.com/watch?v=EbE5Yk0IGW8',
+        'Fun vs Funny - English In A Minute',
+        'A one-minute BBC lesson on the difference between "fun" and '
+            '"funny", with clear and slow pronunciation.',
+      ),
+      (
+        'a1',
+        'https://www.youtube.com/watch?v=tFirN40-6mY',
+        "Mustn't vs Don't have to - English In A Minute",
+        'A short BBC lesson explaining the difference between '
+            "'mustn't' and 'don't have to' with everyday examples.",
+      ),
+      (
+        'a2',
+        'https://www.youtube.com/watch?v=W3d9SfPdS48',
+        "5 ways to use 'set' - English In A Minute",
+        'A short BBC lesson showing five common uses of the verb "set" '
+            'in daily English.',
+      ),
       (
         'b1',
         'https://www.youtube.com/watch?v=arj7oStGLkU',

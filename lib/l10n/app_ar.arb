@@ -323,5 +323,10 @@
       "number": { "type": "int" },
       "total": { "type": "int" }
     }
-  }
+  },
+  "loadingTooLong": "التحميل يستغرق وقتًا أطول من المعتاد.",
+  "checkConnection": "تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.",
+  "privacyPolicy": "سياسة الخصوصية",
+  "contactSupport": "تواصل مع الدعم",
+  "openInYoutube": "فتح في يوتيوب"
 }

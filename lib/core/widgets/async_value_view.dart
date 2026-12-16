@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,7 +44,8 @@ class ErrorView extends StatelessWidget {
             const Icon(Icons.error_outline, size: 48),
             const SizedBox(height: 12),
             Text(context.l10n.errorGeneric, textAlign: TextAlign.center),
-            if (message != null) ...[
+            // Raw exception text is for developers, not for learners.
+            if (message != null && kDebugMode) ...[
               const SizedBox(height: 8),
               Text(
                 message!,

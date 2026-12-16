@@ -1867,6 +1867,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rule {number} of {total}'**
   String grammarRuleOf(int number, int total);
+
+  /// No description provided for @loadingTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking longer than usual.'**
+  String get loadingTooLong;
+
+  /// No description provided for @checkConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get checkConnection;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @contactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get contactSupport;
+
+  /// No description provided for @openInYoutube.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on YouTube'**
+  String get openInYoutube;
 }
 
 class _AppLocalizationsDelegate

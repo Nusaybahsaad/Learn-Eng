@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/enums/level.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
@@ -106,6 +108,24 @@ class SettingsScreen extends ConsumerWidget {
                   ref.read(themeModeProvider.notifier).setThemeMode(s.first),
             ),
           ),
+          if (AppConstants.privacyPolicyUrl.isNotEmpty ||
+              AppConstants.supportUrl.isNotEmpty) ...[
+            const Divider(),
+            if (AppConstants.privacyPolicyUrl.isNotEmpty)
+              ListTile(
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: Text(l10n.privacyPolicy),
+                trailing: const Icon(Icons.open_in_new, size: 18),
+                onTap: () => _openUrl(context, AppConstants.privacyPolicyUrl),
+              ),
+            if (AppConstants.supportUrl.isNotEmpty)
+              ListTile(
+                leading: const Icon(Icons.support_agent_outlined),
+                title: Text(l10n.contactSupport),
+                trailing: const Icon(Icons.open_in_new, size: 18),
+                onTap: () => _openUrl(context, AppConstants.supportUrl),
+              ),
+          ],
           const Divider(),
           ListTile(
             leading: const Icon(Icons.logout),
@@ -141,5 +161,18 @@ class SettingsScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _openUrl(BuildContext context, String url) async {
+    var ok = false;
+    try {
+      ok = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      ok = false;
+    }
+    if (!ok && context.mounted) showSnack(context, context.l10n.errorGeneric);
   }
 }

@@ -956,4 +956,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String grammarRuleOf(int number, int total) {
     return 'القاعدة $number من $total';
   }
+
+  @override
+  String get loadingTooLong => 'التحميل يستغرق وقتًا أطول من المعتاد.';
+
+  @override
+  String get checkConnection => 'تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get contactSupport => 'تواصل مع الدعم';
+
+  @override
+  String get openInYoutube => 'فتح في يوتيوب';
 }
