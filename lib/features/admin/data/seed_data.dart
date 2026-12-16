@@ -335,12 +335,6 @@ class SeedData {
       'question': q,
       'answer': answer,
     };
-    Json reorder(String q, String sentence) => {
-      'type': 'reorder',
-      'question': q,
-      'options': sentence.split(' '),
-      'answer': sentence,
-    };
     Json card(
       String front,
       String back, {
@@ -419,93 +413,6 @@ class SeedData {
           example: 'Can I have some water, please?',
         ),
         mc('"قطة" in English is:', ['dog', 'cat', 'cow'], 'cat'),
-      ],
-    );
-
-    // ---- Grammar ----
-    lesson(
-      'a1_grammar_to_be',
-      level: 'a1',
-      category: 'grammar',
-      title: 'The verb "to be"',
-      content:
-          'I am\nYou are\nHe / She / It is\nWe / They are\n\n'
-          'Examples:\nI am a student.\nShe is happy.\nThey are at home.',
-      exercises: [
-        mc('She ___ a doctor.', ['am', 'is', 'are'], 'is'),
-        blank('They ___ my friends.', 'are'),
-        reorder('Put the words in order.', 'I am from Saudi Arabia'),
-      ],
-    );
-    lesson(
-      'a2_grammar_past_simple',
-      level: 'a2',
-      category: 'grammar',
-      title: 'Past simple',
-      content:
-          'Regular verbs add -ed: play → played, watch → watched.\n'
-          'Some verbs are irregular: go → went, eat → ate, see → saw.\n\n'
-          'Negative: I did not (didn\'t) go.\nQuestion: Did you go?',
-      exercises: [
-        mc('Yesterday I ___ to the park.', ['go', 'went', 'goes'], 'went'),
-        blank('She ___ (watch) a film last night.', 'watched'),
-        reorder('Make a question.', 'Did you see the match'),
-      ],
-    );
-    lesson(
-      'b1_grammar_present_perfect',
-      level: 'b1',
-      category: 'grammar',
-      title: 'Present perfect vs past simple',
-      content:
-          'Present perfect (have/has + past participle) connects the past '
-          'to now:\nI have lived here for five years.\n\n'
-          'Past simple is for finished time:\nI lived in Jeddah in 2015.',
-      exercises: [
-        mc('I ___ this film twice.', ['have seen', 'saw', 'see'], 'have seen'),
-        blank('She ___ (finish) her homework yesterday.', 'finished'),
-        reorder('Put the words in order.', 'Have you ever been to London'),
-      ],
-    );
-    lesson(
-      'b2_grammar_conditionals',
-      level: 'b2',
-      category: 'grammar',
-      title: 'Second and third conditionals',
-      content:
-          'Second conditional (unreal present):\n'
-          'If I had more time, I would travel more.\n\n'
-          'Third conditional (unreal past):\n'
-          'If I had studied, I would have passed.',
-      exercises: [
-        mc('If I ___ rich, I would buy a boat.', [
-          'am',
-          'were',
-          'will be',
-        ], 'were'),
-        blank(
-          'If she had left earlier, she would ___ caught the train.',
-          'have',
-        ),
-      ],
-    );
-    lesson(
-      'c1_grammar_inversion',
-      level: 'c1',
-      category: 'grammar',
-      title: 'Inversion for emphasis',
-      content:
-          'After negative adverbials, the subject and auxiliary swap:\n'
-          'Never have I seen such a view.\n'
-          'Not only did he arrive late, but he also forgot the tickets.\n'
-          'Rarely do we get a chance like this.',
-      exercises: [
-        mc('Never ___ such a beautiful sunset.', [
-          'I have seen',
-          'have I seen',
-          'I saw',
-        ], 'have I seen'),
-        reorder('Put the words in order.', 'Rarely do we meet such people'),
       ],
     );
 

@@ -325,5 +325,21 @@
   "htlWritingTitle": "Writing",
   "htlWritingBody": "Use the words you learn in your writing. Write every day, even short sentences. Start simple, then write about your day or a topic you like, and review your mistakes and correct them.",
   "htlVocabGrammarTitle": "Vocabulary & grammar",
-  "htlVocabGrammarBody": "Learn a word inside a sentence, not on its own: write down its meaning and a sentence of your own, then review it with spaced repetition. As for grammar, learn one rule at a time, then apply it in sentences from your own life instead of memorising it in theory. What matters is that the rule serves your speaking and writing."
+  "htlVocabGrammarBody": "Learn a word inside a sentence, not on its own: write down its meaning and a sentence of your own, then review it with spaced repetition. As for grammar, learn one rule at a time, then apply it in sentences from your own life instead of memorising it in theory. What matters is that the rule serves your speaking and writing.",
+  "grammarRules": "Rules for your level",
+  "grammarWhatIsIt": "What is the rule?",
+  "grammarWhen": "When do we use it?",
+  "grammarHow": "How do we form it?",
+  "grammarNotes": "Notes",
+  "grammarExamples": "Examples",
+  "grammarWarning": "Watch out",
+  "grammarPractice": "Practice",
+  "grammarExtraLessons": "Extra lessons",
+  "grammarRuleOf": "Rule {number} of {total}",
+  "@grammarRuleOf": {
+    "placeholders": {
+      "number": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  }
 }

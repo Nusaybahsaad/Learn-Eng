@@ -932,4 +932,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get htlVocabGrammarBody =>
       'Learn a word inside a sentence, not on its own: write down its meaning and a sentence of your own, then review it with spaced repetition. As for grammar, learn one rule at a time, then apply it in sentences from your own life instead of memorising it in theory. What matters is that the rule serves your speaking and writing.';
+
+  @override
+  String get grammarRules => 'Rules for your level';
+
+  @override
+  String get grammarWhatIsIt => 'What is the rule?';
+
+  @override
+  String get grammarWhen => 'When do we use it?';
+
+  @override
+  String get grammarHow => 'How do we form it?';
+
+  @override
+  String get grammarNotes => 'Notes';
+
+  @override
+  String get grammarExamples => 'Examples';
+
+  @override
+  String get grammarWarning => 'Watch out';
+
+  @override
+  String get grammarPractice => 'Practice';
+
+  @override
+  String get grammarExtraLessons => 'Extra lessons';
+
+  @override
+  String grammarRuleOf(int number, int total) {
+    return 'Rule $number of $total';
+  }
 }

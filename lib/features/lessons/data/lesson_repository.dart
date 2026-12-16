@@ -50,6 +50,20 @@ class LessonRepository {
       .watchCollection(FirestorePaths.lessonProgress(uid), (id, _) => id)
       .map((ids) => ids.toSet());
 
+  /// Marks a built-in item (e.g. a grammar rule shipped with the app) as done.
+  Future<void> markItemCompleted(
+    String uid,
+    String itemId, {
+    required Level level,
+    required LearningCategory category,
+    int? score,
+  }) => _data.set('${FirestorePaths.lessonProgress(uid)}/$itemId', {
+    'levelId': level.id,
+    'categoryId': category.id,
+    'score': score,
+    'completedAt': FieldValue.serverTimestamp(),
+  });
+
   Future<void> markCompleted(String uid, Lesson lesson, {int? score}) =>
       _data.set('${FirestorePaths.lessonProgress(uid)}/${lesson.id}', {
         'levelId': lesson.level.id,

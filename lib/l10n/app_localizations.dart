@@ -1807,6 +1807,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Learn a word inside a sentence, not on its own: write down its meaning and a sentence of your own, then review it with spaced repetition. As for grammar, learn one rule at a time, then apply it in sentences from your own life instead of memorising it in theory. What matters is that the rule serves your speaking and writing.'**
   String get htlVocabGrammarBody;
+
+  /// No description provided for @grammarRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules for your level'**
+  String get grammarRules;
+
+  /// No description provided for @grammarWhatIsIt.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the rule?'**
+  String get grammarWhatIsIt;
+
+  /// No description provided for @grammarWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When do we use it?'**
+  String get grammarWhen;
+
+  /// No description provided for @grammarHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How do we form it?'**
+  String get grammarHow;
+
+  /// No description provided for @grammarNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get grammarNotes;
+
+  /// No description provided for @grammarExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples'**
+  String get grammarExamples;
+
+  /// No description provided for @grammarWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch out'**
+  String get grammarWarning;
+
+  /// No description provided for @grammarPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice'**
+  String get grammarPractice;
+
+  /// No description provided for @grammarExtraLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra lessons'**
+  String get grammarExtraLessons;
+
+  /// No description provided for @grammarRuleOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule {number} of {total}'**
+  String grammarRuleOf(int number, int total);
 }
 
 class _AppLocalizationsDelegate

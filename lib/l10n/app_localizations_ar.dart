@@ -924,4 +924,36 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get htlVocabGrammarBody =>
       'نتعلم الكلمة داخل جملة وليس وحدها، ونكتب معناها وجملة من عندنا، ثم نراجعها بالتكرار المتباعد. أما القواعد فنتعلم قاعدة واحدة في كل مرة، ثم نطبقها في جمل من حياتنا بدل حفظها نظريا، والمهم أن تخدم القاعدة التحدث والكتابة.';
+
+  @override
+  String get grammarRules => 'قواعد المستوى';
+
+  @override
+  String get grammarWhatIsIt => 'ما هي القاعدة؟';
+
+  @override
+  String get grammarWhen => 'متى نستخدمها؟';
+
+  @override
+  String get grammarHow => 'كيف نكوّنها؟';
+
+  @override
+  String get grammarNotes => 'ملاحظات';
+
+  @override
+  String get grammarExamples => 'أمثلة';
+
+  @override
+  String get grammarWarning => 'تنبيه';
+
+  @override
+  String get grammarPractice => 'للتدريب';
+
+  @override
+  String get grammarExtraLessons => 'دروس إضافية';
+
+  @override
+  String grammarRuleOf(int number, int total) {
+    return 'القاعدة $number من $total';
+  }
 }

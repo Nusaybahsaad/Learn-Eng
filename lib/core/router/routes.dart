@@ -44,6 +44,8 @@ abstract final class Routes {
       '/speaking/topic/$topicId?m=$minutes';
 
   static const grammar = '/grammar';
+  static String grammarRule(String id, int minutes) =>
+      '/grammar/rule/$id?m=$minutes';
   static const vocabulary = '/vocabulary';
   static const myWordsReview = '/vocabulary/review';
   static String lesson(String id, int minutes) => '/lesson/$id?m=$minutes';
