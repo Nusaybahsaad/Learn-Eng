@@ -1088,4 +1088,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startersAllForLevel => 'All sentence starters';
+
+  @override
+  String get startersChooseTitle => 'Choose your helper sentences';
+
+  @override
+  String get startersChooseHint =>
+      'Pick the categories that fit your topic, then two sentences from each.';
+
+  @override
+  String get startersChosen => 'My helper sentences';
+
+  @override
+  String get startersChoose => 'Choose sentences';
+
+  @override
+  String get startersEdit => 'Edit';
+
+  @override
+  String startersDone(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get startersTapToInsert =>
+      'Tap a sentence to insert it into your text.';
+
+  @override
+  String get startersMarkUsedHint =>
+      'After listening, tap the sentences you used to mark them ✓.';
+
+  @override
+  String get practiceSteps => 'How to practise';
 }

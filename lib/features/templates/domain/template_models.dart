@@ -13,17 +13,12 @@ class Topic {
     required this.text,
     required this.level,
     this.starters = const [],
-    this.subtitle,
   });
 
   final String id;
   final TopicKind kind;
   final QuestionType questionType;
   final String text;
-
-  /// Shown under the topic in lists instead of the question type (the
-  /// Arabic title of a built-in guide topic).
-  final String? subtitle;
   final Level level;
   final List<String> starters;
 

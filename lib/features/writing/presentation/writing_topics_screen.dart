@@ -53,9 +53,7 @@ class WritingTopicsScreen extends ConsumerWidget {
                       child: ListTile(
                         leading: Icon(_category.icon, color: _category.color),
                         title: Text(t.text, textDirection: TextDirection.ltr),
-                        subtitle: Text(
-                          t.subtitle ?? t.questionType.label(context),
-                        ),
+                        subtitle: Text(t.questionType.label(context)),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () async {
                           final m = await showSessionDurationSheet(

@@ -361,5 +361,15 @@
   "startersWhenToUse": "متى تستخدمه؟",
   "startersHowToApply": "كيف تطبقه؟",
   "startersMeaning": "المعنى",
-  "startersAllForLevel": "كل جمل البداية"
+  "startersAllForLevel": "كل جمل البداية",
+
+  "startersChooseTitle": "اختر جملك المساعدة",
+  "startersChooseHint": "اختر التصنيفات المناسبة لموضوعك، ثم جملتين من كل تصنيف.",
+  "startersChosen": "جملي المساعدة",
+  "startersChoose": "اختر الجمل",
+  "startersEdit": "تعديل",
+  "startersDone": "تم ({count})",
+  "startersTapToInsert": "اضغط على الجملة لإدراجها في نصك.",
+  "startersMarkUsedHint": "بعد الاستماع، اضغط على الجمل التي استخدمتها لتضع عليها ✓.",
+  "practiceSteps": "كيف تتدرب؟"
 }

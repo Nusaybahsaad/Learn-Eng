@@ -13,10 +13,13 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/audio_play_button.dart';
 import '../../../core/widgets/common_widgets.dart';
+import '../../sentence_starters/application/topic_starters_controller.dart';
 import '../../sentence_starters/application/used_starters_controller.dart';
 import '../../sentence_starters/data/sentence_starters.dart';
+import '../../sentence_starters/data/starter_how_to.dart';
 import '../../sentence_starters/domain/sentence_starter.dart';
 import '../../sentence_starters/presentation/starter_widgets.dart';
+import '../../sentence_starters/presentation/topic_starters_card.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
 import '../../templates/data/template_repository.dart';
@@ -59,9 +62,7 @@ class SpeakingTopicsScreen extends ConsumerWidget {
                       child: ListTile(
                         leading: Icon(_category.icon, color: _category.color),
                         title: Text(t.text, textDirection: TextDirection.ltr),
-                        subtitle: Text(
-                          t.subtitle ?? t.questionType.label(context),
-                        ),
+                        subtitle: Text(t.questionType.label(context)),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () async {
                           final m = await showSessionDurationSheet(
@@ -173,7 +174,7 @@ class _RecorderState extends ConsumerState<_Recorder> {
   }
 
   /// FR-8.3 / FR-8.4: draggable, non-modal sheet with 3–4 phrases.
-  void _showHelp(List<TemplateItem> phrases) {
+  void _showHelp(List<String> phrases) {
     if (_sheet != null) {
       _sheet!.close();
       return;
@@ -216,12 +217,12 @@ class _RecorderState extends ConsumerState<_Recorder> {
                 ),
               ],
             ),
-            for (final p in phrases.take(4))
+            for (final p in phrases)
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Text(
-                    p.text,
+                    p,
                     textDirection: TextDirection.ltr,
                     style: Theme.of(ctx).textTheme.bodyLarge,
                   ),
@@ -276,6 +277,12 @@ class _RecorderState extends ConsumerState<_Recorder> {
     final phrases =
         ref.watch(templateSuggestionsProvider(widget.topic.id)).value ??
         const [];
+    // The learner's chosen starters first, then up to 4 other phrases.
+    final helpPhrases = [
+      for (final k in ref.watch(chosenStartersProvider(widget.topic.id)))
+        starterTextOf(k),
+      for (final p in phrases.take(4)) p.text,
+    ];
     final recordings = ref.watch(topicRecordingsProvider(widget.topic.id));
     final elapsed = _startedAt == null || !_recording
         ? Duration.zero
@@ -297,7 +304,36 @@ class _RecorderState extends ConsumerState<_Recorder> {
             ),
           ),
         ),
-        const SizedBox(height: 32),
+        // The guide's 5 steps: topic → categories → 2 starters each →
+        // speak & record → listen and ✓ the starters used.
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: ExpansionTile(
+            shape: const Border(),
+            leading: Icon(Icons.route_outlined, color: _category.color),
+            title: Text(l10n.practiceSteps),
+            children: [
+              for (var i = 0; i < speakingSteps.length; i++)
+                ListTile(
+                  dense: true,
+                  leading: CircleAvatar(
+                    radius: 12,
+                    backgroundColor: _category.color,
+                    foregroundColor: Colors.white,
+                    child: Text('${i + 1}'),
+                  ),
+                  title: Text(speakingSteps[i].title),
+                  subtitle: Text(speakingSteps[i].body),
+                ),
+            ],
+          ),
+        ),
+        TopicStartersCard(
+          topicId: widget.topic.id,
+          color: _category.color,
+          hint: l10n.startersMarkUsedHint,
+        ),
+        const SizedBox(height: 24),
         Center(
           child: Column(
             children: [
@@ -340,7 +376,7 @@ class _RecorderState extends ConsumerState<_Recorder> {
               const SizedBox(height: 8),
               // FR-8.2: small help / hint button.
               OutlinedButton.icon(
-                onPressed: () => _showHelp(phrases),
+                onPressed: () => _showHelp(helpPhrases),
                 icon: const Icon(Icons.tips_and_updates_outlined),
                 label: Text(l10n.helpPhrases),
               ),

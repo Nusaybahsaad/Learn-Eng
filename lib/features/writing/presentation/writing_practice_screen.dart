@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +11,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/common_widgets.dart';
+import '../../sentence_starters/application/topic_starters_controller.dart';
 import '../../sentence_starters/application/used_starters_controller.dart';
 import '../../sentence_starters/presentation/starter_widgets.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
@@ -120,6 +122,10 @@ class _EditorState extends ConsumerState<_Editor> {
     if (mounted) {
       setState(() => _challengeTarget = accepted == true ? target : null);
     }
+    // After picking the topic, the learner picks the starters that suit it.
+    if (mounted && ref.read(chosenStartersProvider(widget.topic.id)).isEmpty) {
+      _openStarters();
+    }
   }
 
   void _onChanged(String text) {
@@ -151,16 +157,24 @@ class _EditorState extends ConsumerState<_Editor> {
 
   /// Inserts a starter from the sentence starters guide.
   void _insertStarter(String text, String key) {
-    final item = TemplateItem(id: 'starter:$key', text: text);
+    final item = TemplateItem(id: '$_starterPrefix$key', text: text);
     if (!_picked.any((t) => t.id == item.id)) _picked.add(item);
     ref.read(usedStartersProvider.notifier).markUsed(key);
     _insert(item);
   }
 
-  void _openStarters() => showStarterPickerSheet(
+  /// Chosen starters are shown first in the strip; tapping one inserts it.
+  void _pick(TemplateItem t) => t.id.startsWith(_starterPrefix)
+      ? _insertStarter(t.text, t.id.substring(_starterPrefix.length))
+      : _insert(t);
+
+  static const _starterPrefix = 'starter:';
+
+  /// Choose / change the starters of this topic.
+  void _openStarters() => showTopicStartersSheet(
     context,
+    topicId: widget.topic.id,
     initialLevel: ref.read(currentStarterLevelProvider),
-    onPick: _insertStarter,
   );
 
   List<TemplateItem> _used(List<TemplateItem> all) {
@@ -217,7 +231,16 @@ class _EditorState extends ConsumerState<_Editor> {
     final suggestions =
         ref.watch(templateSuggestionsProvider(widget.topic.id)).value ??
         const <TemplateItem>[];
-    final templates = [...suggestions, ..._picked];
+    final chosen = [
+      for (final k in ref.watch(chosenStartersProvider(widget.topic.id)))
+        TemplateItem(id: '$_starterPrefix$k', text: starterTextOf(k)),
+    ];
+    final strip = [...chosen, ...suggestions];
+    final seen = <String>{};
+    final templates = [
+      for (final t in [...strip, ..._picked])
+        if (seen.add(t.id)) t,
+    ];
     final used = _used(templates);
     final target = _challengeTarget;
 
@@ -288,9 +311,9 @@ class _EditorState extends ConsumerState<_Editor> {
                   _showStrip ? l10n.hideTemplates : l10n.showTemplates,
                 ),
               ),
-              // Every sentence starter of the guide, by level & topic.
+              // Choose the guide's starters for this topic.
               IconButton(
-                tooltip: l10n.sentenceStarters,
+                tooltip: l10n.startersChooseTitle,
                 onPressed: _openStarters,
                 color: _category.color,
                 icon: const Icon(Icons.format_quote_rounded),
@@ -313,10 +336,11 @@ class _EditorState extends ConsumerState<_Editor> {
             ],
           ),
         ),
-        if (_showStrip && suggestions.isNotEmpty)
+        if (_showStrip && strip.isNotEmpty)
           TemplateStrip(
-            templates: suggestions,
-            onPick: _insert,
+            templates: strip,
+            onPick: _pick,
+            count: max(AppConstants.templateStripCount, chosen.length),
             color: _category.color,
             usedIds: {for (final t in used) t.id},
           ),

@@ -2095,6 +2095,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All sentence starters'**
   String get startersAllForLevel;
+
+  /// No description provided for @startersChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your helper sentences'**
+  String get startersChooseTitle;
+
+  /// No description provided for @startersChooseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the categories that fit your topic, then two sentences from each.'**
+  String get startersChooseHint;
+
+  /// No description provided for @startersChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'My helper sentences'**
+  String get startersChosen;
+
+  /// No description provided for @startersChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose sentences'**
+  String get startersChoose;
+
+  /// No description provided for @startersEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get startersEdit;
+
+  /// No description provided for @startersDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count})'**
+  String startersDone(int count);
+
+  /// No description provided for @startersTapToInsert.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a sentence to insert it into your text.'**
+  String get startersTapToInsert;
+
+  /// No description provided for @startersMarkUsedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After listening, tap the sentences you used to mark them ✓.'**
+  String get startersMarkUsedHint;
+
+  /// No description provided for @practiceSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'How to practise'**
+  String get practiceSteps;
 }
 
 class _AppLocalizationsDelegate

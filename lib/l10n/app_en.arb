@@ -386,5 +386,16 @@
   "startersWhenToUse": "When to use it?",
   "startersHowToApply": "How to apply it?",
   "startersMeaning": "Meaning",
-  "startersAllForLevel": "All sentence starters"
+  "startersAllForLevel": "All sentence starters",
+
+  "startersChooseTitle": "Choose your helper sentences",
+  "startersChooseHint": "Pick the categories that fit your topic, then two sentences from each.",
+  "startersChosen": "My helper sentences",
+  "startersChoose": "Choose sentences",
+  "startersEdit": "Edit",
+  "startersDone": "Done ({count})",
+  "@startersDone": { "placeholders": { "count": { "type": "int" } } },
+  "startersTapToInsert": "Tap a sentence to insert it into your text.",
+  "startersMarkUsedHint": "After listening, tap the sentences you used to mark them ✓.",
+  "practiceSteps": "How to practise"
 }

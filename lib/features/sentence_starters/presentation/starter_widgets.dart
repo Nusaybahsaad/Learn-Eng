@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
+import '../application/topic_starters_controller.dart';
 import '../application/used_starters_controller.dart';
 import '../data/sentence_starters.dart';
 import '../domain/sentence_starter.dart';
@@ -68,12 +69,17 @@ class StarterTopicTile extends ConsumerWidget {
     required this.topic,
     this.onPick,
     this.initiallyExpanded = false,
+    this.chosen,
   });
 
   final StarterLevel level;
   final StarterTopic topic;
   final StarterPick? onPick;
   final bool initiallyExpanded;
+
+  /// Keys already chosen for a writing / speaking topic; when given, each
+  /// row shows whether it is chosen.
+  final Set<String>? chosen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -113,6 +119,7 @@ class StarterTopicTile extends ConsumerWidget {
               starterKey: keys[i],
               used: used.contains(keys[i]),
               onPick: onPick,
+              chosen: chosen?.contains(keys[i]),
             ),
         ],
       ),
@@ -126,12 +133,14 @@ class _StarterRow extends ConsumerWidget {
     required this.starterKey,
     required this.used,
     this.onPick,
+    this.chosen,
   });
 
   final String text;
   final String starterKey;
   final bool used;
   final StarterPick? onPick;
+  final bool? chosen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -144,6 +153,12 @@ class _StarterRow extends ConsumerWidget {
         title: Text(text, style: Theme.of(context).textTheme.bodyLarge),
         trailing: onPick == null
             ? null
+            : chosen == true
+            ? Icon(
+                Icons.check_circle,
+                size: 22,
+                color: Theme.of(context).colorScheme.primary,
+              )
             : const Icon(Icons.add_circle_outline, size: 20),
         onTap: onPick == null ? toggle : () => onPick!(text, starterKey),
       ),
@@ -399,38 +414,46 @@ class ModelAnswerCard extends StatelessWidget {
   }
 }
 
-/// Bottom sheet with every starter of a level; tapping one calls [onPick].
-/// Used by the writing editor.
-Future<void> showStarterPickerSheet(
+/// Bottom sheet where the learner chooses the starters for a writing /
+/// speaking topic: tapping a starter adds it to the topic (or removes it).
+Future<void> showTopicStartersSheet(
   BuildContext context, {
+  required String topicId,
   required StarterLevel initialLevel,
-  required StarterPick onPick,
 }) {
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
-    builder: (ctx) => _StarterPicker(
-      initialLevel: initialLevel,
-      onPick: (text, key) {
-        Navigator.pop(ctx);
-        onPick(text, key);
-      },
+    builder: (ctx) => Consumer(
+      builder: (ctx, ref, _) => _StarterPicker(
+        initialLevel: initialLevel,
+        topicId: topicId,
+        onPick: (_, key) =>
+            ref.read(topicStartersProvider.notifier).toggle(topicId, key),
+      ),
     ),
   );
 }
 
-class _StarterPicker extends StatefulWidget {
-  const _StarterPicker({required this.initialLevel, required this.onPick});
+class _StarterPicker extends ConsumerStatefulWidget {
+  const _StarterPicker({
+    required this.initialLevel,
+    required this.onPick,
+    this.topicId,
+  });
 
   final StarterLevel initialLevel;
   final StarterPick onPick;
 
+  /// Set when choosing the starters of a topic.
+  final String? topicId;
+
   @override
-  State<_StarterPicker> createState() => _StarterPickerState();
+  ConsumerState<_StarterPicker> createState() => _StarterPickerState();
 }
 
-class _StarterPickerState extends State<_StarterPicker> {
+class _StarterPickerState extends ConsumerState<_StarterPicker> {
   late StarterLevel _level = widget.initialLevel;
   String _query = '';
 
@@ -438,6 +461,10 @@ class _StarterPickerState extends State<_StarterPicker> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final topics = filterTopics(starterGuideFor(_level), _query);
+    final topicId = widget.topicId;
+    final chosen = topicId == null
+        ? null
+        : ref.watch(chosenStartersProvider(topicId)).toSet();
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.75,
@@ -445,9 +472,18 @@ class _StarterPickerState extends State<_StarterPicker> {
       builder: (ctx, scroll) => Column(
         children: [
           Text(
-            l10n.sentenceStarters,
+            chosen == null ? l10n.sentenceStarters : l10n.startersChooseTitle,
             style: Theme.of(context).textTheme.titleLarge,
           ),
+          if (chosen != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+              child: Text(
+                l10n.startersChooseHint,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: StarterLevelSelector(
@@ -478,10 +514,26 @@ class _StarterPickerState extends State<_StarterPicker> {
                     topic: t,
                     onPick: widget.onPick,
                     initiallyExpanded: _query.trim().isNotEmpty,
+                    chosen: chosen,
                   ),
               ],
             ),
           ),
+          if (chosen != null)
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.check),
+                    label: Text(l10n.startersDone(chosen.length)),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

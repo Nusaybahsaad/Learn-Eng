@@ -13,6 +13,7 @@ class TemplateStrip extends StatelessWidget {
     required this.onPick,
     required this.color,
     this.usedIds = const {},
+    this.count = AppConstants.templateStripCount,
   });
 
   final List<TemplateItem> templates;
@@ -20,9 +21,12 @@ class TemplateStrip extends StatelessWidget {
   final Color color;
   final Set<String> usedIds;
 
+  /// How many templates the strip shows (the rest are in the sheet).
+  final int count;
+
   @override
   Widget build(BuildContext context) {
-    final strip = templates.take(AppConstants.templateStripCount).toList();
+    final strip = templates.take(count).toList();
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainerHigh,
       child: SizedBox(

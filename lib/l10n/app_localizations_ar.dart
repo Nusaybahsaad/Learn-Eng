@@ -1079,4 +1079,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get startersAllForLevel => 'كل جمل البداية';
+
+  @override
+  String get startersChooseTitle => 'اختر جملك المساعدة';
+
+  @override
+  String get startersChooseHint =>
+      'اختر التصنيفات المناسبة لموضوعك، ثم جملتين من كل تصنيف.';
+
+  @override
+  String get startersChosen => 'جملي المساعدة';
+
+  @override
+  String get startersChoose => 'اختر الجمل';
+
+  @override
+  String get startersEdit => 'تعديل';
+
+  @override
+  String startersDone(int count) {
+    return 'تم ($count)';
+  }
+
+  @override
+  String get startersTapToInsert => 'اضغط على الجملة لإدراجها في نصك.';
+
+  @override
+  String get startersMarkUsedHint =>
+      'بعد الاستماع، اضغط على الجمل التي استخدمتها لتضع عليها ✓.';
+
+  @override
+  String get practiceSteps => 'كيف تتدرب؟';
 }
