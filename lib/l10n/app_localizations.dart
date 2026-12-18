@@ -1910,6 +1910,24 @@ abstract class AppLocalizations {
   /// **'Practice'**
   String get grammarPractice;
 
+  /// No description provided for @grammarWritingSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing space'**
+  String get grammarWritingSpace;
+
+  /// No description provided for @grammarWritingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your sentences here using this rule…'**
+  String get grammarWritingHint;
+
+  /// No description provided for @grammarWritingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your writing is saved automatically on this device'**
+  String get grammarWritingSaved;
+
   /// No description provided for @grammarExtraLessons.
   ///
   /// In en, this message translates to:

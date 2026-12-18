@@ -325,6 +325,9 @@
   "grammarExamples": "أمثلة",
   "grammarWarning": "تنبيه",
   "grammarPractice": "للتدريب",
+  "grammarWritingSpace": "مساحة الكتابة",
+  "grammarWritingHint": "اكتب جملك هنا باستخدام القاعدة…",
+  "grammarWritingSaved": "تُحفظ كتابتك تلقائيًا على جهازك",
   "grammarExtraLessons": "دروس إضافية",
   "grammarRuleOf": "القاعدة {number} من {total}",
   "@grammarRuleOf": {

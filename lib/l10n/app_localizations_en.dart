@@ -987,6 +987,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get grammarPractice => 'Practice';
 
   @override
+  String get grammarWritingSpace => 'Writing space';
+
+  @override
+  String get grammarWritingHint => 'Write your sentences here using this rule…';
+
+  @override
+  String get grammarWritingSaved =>
+      'Your writing is saved automatically on this device';
+
+  @override
   String get grammarExtraLessons => 'Extra lessons';
 
   @override

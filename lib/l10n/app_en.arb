@@ -344,6 +344,9 @@
   "grammarExamples": "Examples",
   "grammarWarning": "Watch out",
   "grammarPractice": "Practice",
+  "grammarWritingSpace": "Writing space",
+  "grammarWritingHint": "Write your sentences here using this rule…",
+  "grammarWritingSaved": "Your writing is saved automatically on this device",
   "grammarExtraLessons": "Extra lessons",
   "grammarRuleOf": "Rule {number} of {total}",
   "@grammarRuleOf": {

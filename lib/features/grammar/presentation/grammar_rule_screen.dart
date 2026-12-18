@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/constants/app_constants.dart';
 import '../../../core/enums/category.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/async_value_view.dart';
@@ -8,6 +11,7 @@ import '../../../core/widgets/common_widgets.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../lessons/data/lesson_repository.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
+import '../application/grammar_notes_controller.dart';
 import '../data/grammar_rules.dart';
 import '../domain/grammar_rule.dart';
 import '../../../core/widgets/responsive.dart';
@@ -148,6 +152,12 @@ class _RuleBody extends ConsumerWidget {
           icon: Icons.edit_outlined,
           color: color,
           children: [Text(rule.practice, style: _bodyStyle(theme))],
+        ),
+        _Section(
+          title: l10n.grammarWritingSpace,
+          icon: Icons.draw_outlined,
+          color: color,
+          children: [_WritingSpace(key: ValueKey(rule.id), ruleId: rule.id)],
         ),
         const SizedBox(height: 8),
         if (done)
@@ -303,6 +313,80 @@ class _Example extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Free writing area at the end of the lesson; autosaved on the device.
+class _WritingSpace extends ConsumerStatefulWidget {
+  const _WritingSpace({super.key, required this.ruleId});
+
+  final String ruleId;
+
+  @override
+  ConsumerState<_WritingSpace> createState() => _WritingSpaceState();
+}
+
+class _WritingSpaceState extends ConsumerState<_WritingSpace> {
+  late final GrammarNotesRepository _repo = ref.read(
+    grammarNotesRepositoryProvider,
+  );
+  late final TextEditingController _ctrl = TextEditingController(
+    text: _repo.load(widget.ruleId),
+  );
+  Timer? _debounce;
+
+  void _onChanged(String text) {
+    _debounce?.cancel();
+    _debounce = Timer(
+      AppConstants.draftDebounce,
+      () => _repo.save(widget.ruleId, text),
+    );
+  }
+
+  @override
+  void dispose() {
+    if (_debounce?.isActive ?? false) {
+      _debounce!.cancel();
+      _repo.save(widget.ruleId, _ctrl.text);
+    }
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: TextField(
+            controller: _ctrl,
+            onChanged: _onChanged,
+            minLines: 5,
+            maxLines: null,
+            keyboardType: TextInputType.multiline,
+            textCapitalization: TextCapitalization.sentences,
+            style: _bodyStyle(theme),
+            decoration: InputDecoration(
+              hintText: l10n.grammarWritingHint,
+              hintTextDirection: Directionality.of(context),
+              border: const OutlineInputBorder(),
+              alignLabelWithHint: true,
+            ),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          l10n.grammarWritingSaved,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.outline,
+          ),
+        ),
+      ],
     );
   }
 }

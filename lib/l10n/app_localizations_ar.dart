@@ -979,6 +979,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get grammarPractice => 'للتدريب';
 
   @override
+  String get grammarWritingSpace => 'مساحة الكتابة';
+
+  @override
+  String get grammarWritingHint => 'اكتب جملك هنا باستخدام القاعدة…';
+
+  @override
+  String get grammarWritingSaved => 'تُحفظ كتابتك تلقائيًا على جهازك';
+
+  @override
   String get grammarExtraLessons => 'دروس إضافية';
 
   @override
