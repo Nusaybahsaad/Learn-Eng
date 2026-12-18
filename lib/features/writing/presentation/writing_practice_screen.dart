@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,15 +16,14 @@ import '../../sentence_starters/presentation/starter_widgets.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
 import '../../templates/data/template_repository.dart';
 import '../../templates/domain/template_models.dart';
-import '../../templates/presentation/template_widgets.dart';
 import '../application/writing_correction_controller.dart';
 import '../data/writing_repository.dart';
 import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.writing;
 
-/// FR-7.x / FR-9.x: write with the template bank, autosave the draft,
-/// accept the "use the template" challenge and submit for correction.
+/// FR-7.x: write about the topic with the chosen sentence starters, autosave
+/// the draft and submit for correction.
 class WritingPracticeScreen extends ConsumerWidget {
   const WritingPracticeScreen({
     super.key,
@@ -71,18 +69,21 @@ class _EditorState extends ConsumerState<_Editor> {
   final _focus = FocusNode();
   late final WritingRepository _repo = ref.read(writingRepositoryProvider);
   Timer? _debounce;
-  bool _showStrip = true;
   bool _submitting = false;
-  int? _challengeTarget;
 
-  /// Guide starters inserted in this session; counted like templates.
-  final _picked = <TemplateItem>[];
+  static const _starterPrefix = 'starter:';
 
   @override
   void initState() {
     super.initState();
     _loadDraft();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _showChallenge());
+    // After picking the topic, the learner picks the starters that suit it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          ref.read(chosenStartersProvider(widget.topic.id)).isEmpty) {
+        _openStarters();
+      }
+    });
   }
 
   Future<void> _loadDraft() async {
@@ -92,52 +93,19 @@ class _EditorState extends ConsumerState<_Editor> {
     }
   }
 
-  /// FR-9.1 / FR-9.4: optional challenge before writing.
-  Future<void> _showChallenge() async {
-    if (!mounted) return;
-    final l10n = context.l10n;
-    const target = AppConstants.templateChallengeTarget;
-    final accepted = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        icon: const Icon(
-          Icons.emoji_events_rounded,
-          color: Colors.amber,
-          size: 40,
-        ),
-        title: Text(l10n.challengeTitle),
-        content: Text(l10n.challengeBody(target), textAlign: TextAlign.center),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(l10n.skip),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: Text(l10n.acceptChallenge),
-          ),
-        ],
-      ),
-    );
-    if (mounted) {
-      setState(() => _challengeTarget = accepted == true ? target : null);
-    }
-    // After picking the topic, the learner picks the starters that suit it.
-    if (mounted && ref.read(chosenStartersProvider(widget.topic.id)).isEmpty) {
-      _openStarters();
-    }
-  }
-
   void _onChanged(String text) {
-    setState(() {}); // refresh used-template marks
+    setState(() {}); // refresh the ✓ of the starters used in the text
     _debounce?.cancel();
     _debounce = Timer(AppConstants.draftDebounce, () {
       _repo.saveDraft(widget.topic.id, widget.topic.text, text);
     });
   }
 
-  /// FR-7.4: insert template text and move the cursor to its end.
-  void _insert(TemplateItem t) {
+  /// Inserts a chosen starter at the cursor and moves the cursor to its end.
+  void _insertStarter(TemplateItem t) {
+    ref
+        .read(usedStartersProvider.notifier)
+        .markUsed(t.id.substring(_starterPrefix.length));
     final text = _ctrl.text;
     final sel = _ctrl.selection;
     final start = sel.isValid ? sel.start : text.length;
@@ -155,21 +123,6 @@ class _EditorState extends ConsumerState<_Editor> {
     _onChanged(newText);
   }
 
-  /// Inserts a starter from the sentence starters guide.
-  void _insertStarter(String text, String key) {
-    final item = TemplateItem(id: '$_starterPrefix$key', text: text);
-    if (!_picked.any((t) => t.id == item.id)) _picked.add(item);
-    ref.read(usedStartersProvider.notifier).markUsed(key);
-    _insert(item);
-  }
-
-  /// Chosen starters are shown first in the strip; tapping one inserts it.
-  void _pick(TemplateItem t) => t.id.startsWith(_starterPrefix)
-      ? _insertStarter(t.text, t.id.substring(_starterPrefix.length))
-      : _insert(t);
-
-  static const _starterPrefix = 'starter:';
-
   /// Choose / change the starters of this topic.
   void _openStarters() => showTopicStartersSheet(
     context,
@@ -177,19 +130,16 @@ class _EditorState extends ConsumerState<_Editor> {
     initialLevel: ref.read(currentStarterLevelProvider),
   );
 
-  List<TemplateItem> _used(List<TemplateItem> all) {
+  /// Chosen starters that appear in the text.
+  List<TemplateItem> _used(List<TemplateItem> chosen) {
     final lower = _ctrl.text.toLowerCase();
-    final seen = <String>{};
     return [
-      for (final t in all)
-        if (t.detectKey.isNotEmpty &&
-            lower.contains(t.detectKey) &&
-            seen.add(t.detectKey))
-          t,
+      for (final t in chosen)
+        if (t.detectKey.isNotEmpty && lower.contains(t.detectKey)) t,
     ];
   }
 
-  Future<void> _submit(List<TemplateItem> templates) async {
+  Future<void> _submit(List<TemplateItem> chosen) async {
     final l10n = context.l10n;
     final text = _ctrl.text.trim();
     if (text.isEmpty) {
@@ -202,8 +152,8 @@ class _EditorState extends ConsumerState<_Editor> {
       topicId: widget.topic.id,
       topicText: widget.topic.text,
       text: text,
-      usedTemplates: _used(templates),
-      challengeTarget: _challengeTarget,
+      usedTemplates: _used(chosen),
+      challengeTarget: null,
     );
     final ok = await ref
         .read(writingCorrectionControllerProvider)
@@ -228,21 +178,11 @@ class _EditorState extends ConsumerState<_Editor> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final suggestions =
-        ref.watch(templateSuggestionsProvider(widget.topic.id)).value ??
-        const <TemplateItem>[];
     final chosen = [
       for (final k in ref.watch(chosenStartersProvider(widget.topic.id)))
         TemplateItem(id: '$_starterPrefix$k', text: starterTextOf(k)),
     ];
-    final strip = [...chosen, ...suggestions];
-    final seen = <String>{};
-    final templates = [
-      for (final t in [...strip, ..._picked])
-        if (seen.add(t.id)) t,
-    ];
-    final used = _used(templates);
-    final target = _challengeTarget;
+    final usedIds = {for (final t in _used(chosen)) t.id};
 
     return Column(
       children: [
@@ -251,33 +191,12 @@ class _EditorState extends ConsumerState<_Editor> {
           color: _category.color.withValues(alpha: 0.1),
           child: Padding(
             padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  widget.topic.text,
-                  textDirection: TextDirection.ltr,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                if (target != null) ...[
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.emoji_events_rounded,
-                        size: 18,
-                        color: used.length >= target
-                            ? Colors.green
-                            : Colors.amber,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(l10n.templatesUsed(used.length, target)),
-                    ],
-                  ),
-                ],
-              ],
+            child: Text(
+              widget.topic.text,
+              textDirection: TextDirection.ltr,
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
         ),
@@ -301,22 +220,13 @@ class _EditorState extends ConsumerState<_Editor> {
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
           child: Row(
             children: [
-              // FR-7.6: hide the strip to practise without help.
+              // Choose / change the guide's starters for this topic.
               TextButton.icon(
-                onPressed: () => setState(() => _showStrip = !_showStrip),
-                icon: Icon(
-                  _showStrip ? Icons.visibility_off : Icons.lightbulb_outline,
-                ),
-                label: Text(
-                  _showStrip ? l10n.hideTemplates : l10n.showTemplates,
-                ),
-              ),
-              // Choose the guide's starters for this topic.
-              IconButton(
-                tooltip: l10n.startersChooseTitle,
                 onPressed: _openStarters,
-                color: _category.color,
-                icon: const Icon(Icons.format_quote_rounded),
+                icon: Icon(Icons.format_quote_rounded, color: _category.color),
+                label: Text(
+                  chosen.isEmpty ? l10n.startersChoose : l10n.startersEdit,
+                ),
               ),
               const Spacer(),
               FilledButton.icon(
@@ -324,7 +234,7 @@ class _EditorState extends ConsumerState<_Editor> {
                   backgroundColor: _category.color,
                   foregroundColor: _category.onColor,
                 ),
-                onPressed: _submitting ? null : () => _submit(templates),
+                onPressed: _submitting ? null : () => _submit(chosen),
                 icon: _submitting
                     ? const SizedBox.square(
                         dimension: 18,
@@ -336,13 +246,36 @@ class _EditorState extends ConsumerState<_Editor> {
             ],
           ),
         ),
-        if (_showStrip && strip.isNotEmpty)
-          TemplateStrip(
-            templates: strip,
-            onPick: _pick,
-            count: max(AppConstants.templateStripCount, chosen.length),
-            color: _category.color,
-            usedIds: {for (final t in used) t.id},
+        // The learner's helper sentences; tapping one inserts it.
+        if (chosen.isNotEmpty)
+          Material(
+            color: Theme.of(context).colorScheme.surfaceContainerHigh,
+            child: SizedBox(
+              height: 52,
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 8,
+                  ),
+                  itemCount: chosen.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 6),
+                  itemBuilder: (_, i) => ActionChip(
+                    avatar: usedIds.contains(chosen[i].id)
+                        ? const Icon(
+                            Icons.check_circle,
+                            color: Colors.green,
+                            size: 18,
+                          )
+                        : null,
+                    label: Text(chosen[i].text),
+                    onPressed: () => _insertStarter(chosen[i]),
+                  ),
+                ),
+              ),
+            ),
           ),
       ],
     );

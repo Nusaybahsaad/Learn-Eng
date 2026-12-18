@@ -13,12 +13,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/audio_play_button.dart';
 import '../../../core/widgets/common_widgets.dart';
-import '../../sentence_starters/application/topic_starters_controller.dart';
-import '../../sentence_starters/application/used_starters_controller.dart';
-import '../../sentence_starters/data/sentence_starters.dart';
 import '../../sentence_starters/data/starter_how_to.dart';
-import '../../sentence_starters/domain/sentence_starter.dart';
-import '../../sentence_starters/presentation/starter_widgets.dart';
 import '../../sentence_starters/presentation/topic_starters_card.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
@@ -83,7 +78,7 @@ class SpeakingTopicsScreen extends ConsumerWidget {
   }
 }
 
-/// FR-8.1 → FR-8.6: record an answer with optional helper phrases and
+/// FR-8.1 → FR-8.6: record an answer with the chosen sentence starters and
 /// listen back (self-assessment, no automatic correction).
 class SpeakingPracticeScreen extends ConsumerWidget {
   const SpeakingPracticeScreen({
@@ -130,7 +125,6 @@ class _RecorderState extends ConsumerState<_Recorder> {
   bool _saving = false;
   DateTime? _startedAt;
   Timer? _ticker;
-  PersistentBottomSheetController? _sheet;
 
   Future<void> _toggle() async {
     final l10n = context.l10n;
@@ -142,7 +136,6 @@ class _RecorderState extends ConsumerState<_Recorder> {
         _recording = false;
         _saving = file != null;
       });
-      _sheet?.close();
       if (file == null) return;
       try {
         await ref
@@ -173,96 +166,6 @@ class _RecorderState extends ConsumerState<_Recorder> {
     }
   }
 
-  /// FR-8.3 / FR-8.4: draggable, non-modal sheet with 3–4 phrases.
-  void _showHelp(List<String> phrases) {
-    if (_sheet != null) {
-      _sheet!.close();
-      return;
-    }
-    final l10n = context.l10n;
-    _sheet = Scaffold.of(context).showBottomSheet(
-      (ctx) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.35,
-        minChildSize: 0.2,
-        maxChildSize: 0.7,
-        builder: (ctx, scroll) => ListView(
-          controller: scroll,
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          children: [
-            Center(
-              child: Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Theme.of(ctx).colorScheme.outline,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Icon(Icons.tips_and_updates, color: _category.color),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    l10n.helpPhrases,
-                    style: Theme.of(ctx).textTheme.titleMedium,
-                  ),
-                ),
-                IconButton(
-                  onPressed: () => _sheet?.close(),
-                  icon: const Icon(Icons.close),
-                ),
-              ],
-            ),
-            for (final p in phrases)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(
-                    p,
-                    textDirection: TextDirection.ltr,
-                    style: Theme.of(ctx).textTheme.bodyLarge,
-                  ),
-                ),
-              ),
-            // Sentence starters guide: the 60-second answer map with the
-            // starter of the learner's level for each step.
-            const SizedBox(height: 8),
-            Text(
-              l10n.startersAnswerMap,
-              style: Theme.of(ctx).textTheme.titleSmall,
-            ),
-            const SizedBox(height: 4),
-            for (final step in starterTemplates.first.steps)
-              _AnswerMapStep(step: step, tag: _answerMapTag()),
-            const SizedBox(height: 8),
-            OutlinedButton.icon(
-              onPressed: () {
-                _sheet?.close();
-                context.push(Routes.sentenceStarters(_category.id));
-              },
-              icon: const Icon(Icons.format_quote_rounded),
-              label: Text(l10n.startersAllForLevel),
-            ),
-          ],
-        ),
-      ),
-    );
-    _sheet!.closed.whenComplete(() {
-      if (mounted) setState(() => _sheet = null);
-    });
-    setState(() {});
-  }
-
-  String _answerMapTag() => switch (ref.read(currentStarterLevelProvider)) {
-    StarterLevel.a1a2 => 'A1–A2',
-    StarterLevel.b1 => 'B1',
-    StarterLevel.b2 || StarterLevel.c1 => 'B2–C1',
-  };
-
   @override
   void dispose() {
     _ticker?.cancel();
@@ -274,15 +177,6 @@ class _RecorderState extends ConsumerState<_Recorder> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final phrases =
-        ref.watch(templateSuggestionsProvider(widget.topic.id)).value ??
-        const [];
-    // The learner's chosen starters first, then up to 4 other phrases.
-    final helpPhrases = [
-      for (final k in ref.watch(chosenStartersProvider(widget.topic.id)))
-        starterTextOf(k),
-      for (final p in phrases.take(4)) p.text,
-    ];
     final recordings = ref.watch(topicRecordingsProvider(widget.topic.id));
     final elapsed = _startedAt == null || !_recording
         ? Duration.zero
@@ -374,12 +268,6 @@ class _RecorderState extends ConsumerState<_Recorder> {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 8),
-              // FR-8.2: small help / hint button.
-              OutlinedButton.icon(
-                onPressed: () => _showHelp(helpPhrases),
-                icon: const Icon(Icons.tips_and_updates_outlined),
-                label: Text(l10n.helpPhrases),
-              ),
             ],
           ),
         ),
@@ -418,34 +306,6 @@ class _RecorderState extends ConsumerState<_Recorder> {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// One step of the answer map: its name and the starter for the level.
-class _AnswerMapStep extends StatelessWidget {
-  const _AnswerMapStep({required this.step, required this.tag});
-
-  final TemplateStep step;
-  final String tag;
-
-  @override
-  Widget build(BuildContext context) {
-    final option = step.options.firstWhere(
-      (o) => o.tag == tag,
-      orElse: () => step.options.first,
-    );
-    return Card(
-      child: ListTile(
-        dense: true,
-        leading: StarterTag(option.tag, color: starterTagColor(option.tag)),
-        title: Text(
-          option.text,
-          textDirection: TextDirection.ltr,
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
-        subtitle: Text('${step.titleAr} · ${step.titleEn}'),
-      ),
     );
   }
 }
