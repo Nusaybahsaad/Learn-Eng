@@ -11,6 +11,7 @@ import '../../auth/data/auth_repository.dart';
 import '../../level/data/level_repository.dart';
 import '../../vocabulary/data/vocab_repository.dart';
 import '../domain/reading.dart';
+import 'builtin_reading_texts.dart';
 
 class ReadingRepository {
   ReadingRepository(this._data, this._uid, this._vocab);
@@ -21,14 +22,32 @@ class ReadingRepository {
 
   String get _logs => FirestorePaths.readingLogs(_uid);
 
-  Stream<List<ReadingText>> watchTexts(Level level) => _data.watchCollection(
-    FirestorePaths.readingTexts,
-    ReadingText.fromMap,
-    query: (q) => q.where('levelId', isEqualTo: level.id),
-  );
+  /// Built-in texts of [level] first, then the ones the Admin added. The
+  /// built-in ones are shown at once, even offline or if Firestore fails.
+  Stream<List<ReadingText>> watchTexts(Level level) async* {
+    final builtin = builtinReadingTextsFor(level);
+    yield builtin;
+    try {
+      await for (final remote in _data.watchCollection(
+        FirestorePaths.readingTexts,
+        ReadingText.fromMap,
+        query: (q) => q.where('levelId', isEqualTo: level.id),
+      )) {
+        yield [...builtin, ...remote];
+      }
+    } catch (_) {
+      // Keep showing the built-in texts.
+    }
+  }
 
-  Stream<ReadingText?> watchText(String id) =>
-      _data.watchDoc('${FirestorePaths.readingTexts}/$id', ReadingText.fromMap);
+  Stream<ReadingText?> watchText(String id) {
+    final builtin = builtinReadingTextById(id);
+    if (builtin != null) return Stream.value(builtin);
+    return _data.watchDoc(
+      '${FirestorePaths.readingTexts}/$id',
+      ReadingText.fromMap,
+    );
+  }
 
   Stream<List<ReadingLog>> watchLogs() => _data.watchCollection(
     _logs,

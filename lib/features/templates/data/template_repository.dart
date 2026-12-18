@@ -7,6 +7,7 @@ import '../../../core/enums/content_enums.dart';
 import '../../../core/enums/level.dart';
 import '../../level/data/level_repository.dart';
 import '../domain/template_models.dart';
+import 'builtin_topics.dart';
 
 /// TemplateBank component: topics, sentence starters & general templates.
 class TemplateRepository {
@@ -14,17 +15,32 @@ class TemplateRepository {
 
   final DataRepository _data;
 
-  Stream<List<Topic>> watchTopics(TopicKind kind, Level level) =>
-      _data.watchCollection(
+  /// Built-in topics of [level] first (from the sentence starters guide),
+  /// then the ones the Admin added. The built-in ones are shown at once,
+  /// even offline or if Firestore fails.
+  Stream<List<Topic>> watchTopics(TopicKind kind, Level level) async* {
+    final builtin = builtinTopicsFor(kind, level);
+    yield builtin;
+    try {
+      await for (final remote in _data.watchCollection(
         FirestorePaths.topics,
         Topic.fromMap,
         query: (q) => q
             .where('kind', isEqualTo: kind.name)
             .where('levelId', isEqualTo: level.id),
-      );
+      )) {
+        yield [...builtin, ...remote];
+      }
+    } catch (_) {
+      // Keep showing the built-in topics.
+    }
+  }
 
-  Stream<Topic?> watchTopic(String id) =>
-      _data.watchDoc('${FirestorePaths.topics}/$id', Topic.fromMap);
+  Stream<Topic?> watchTopic(String id) {
+    final builtin = builtinTopicById(id);
+    if (builtin != null) return Stream.value(builtin);
+    return _data.watchDoc('${FirestorePaths.topics}/$id', Topic.fromMap);
+  }
 
   /// FR-7.5: topic starters first, then general templates of the same
   /// question type (plus "general" ones) for the topic's kind & level.
