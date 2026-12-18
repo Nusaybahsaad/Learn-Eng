@@ -10,6 +10,8 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/common_widgets.dart';
+import '../../sentence_starters/application/used_starters_controller.dart';
+import '../../sentence_starters/presentation/starter_widgets.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
 import '../../templates/data/template_repository.dart';
 import '../../templates/domain/template_models.dart';
@@ -70,6 +72,9 @@ class _EditorState extends ConsumerState<_Editor> {
   bool _showStrip = true;
   bool _submitting = false;
   int? _challengeTarget;
+
+  /// Guide starters inserted in this session; counted like templates.
+  final _picked = <TemplateItem>[];
 
   @override
   void initState() {
@@ -144,6 +149,20 @@ class _EditorState extends ConsumerState<_Editor> {
     _onChanged(newText);
   }
 
+  /// Inserts a starter from the sentence starters guide.
+  void _insertStarter(String text, String key) {
+    final item = TemplateItem(id: 'starter:$key', text: text);
+    if (!_picked.any((t) => t.id == item.id)) _picked.add(item);
+    ref.read(usedStartersProvider.notifier).markUsed(key);
+    _insert(item);
+  }
+
+  void _openStarters() => showStarterPickerSheet(
+    context,
+    initialLevel: ref.read(currentStarterLevelProvider),
+    onPick: _insertStarter,
+  );
+
   List<TemplateItem> _used(List<TemplateItem> all) {
     final lower = _ctrl.text.toLowerCase();
     final seen = <String>{};
@@ -195,9 +214,10 @@ class _EditorState extends ConsumerState<_Editor> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final templates =
+    final suggestions =
         ref.watch(templateSuggestionsProvider(widget.topic.id)).value ??
-        const [];
+        const <TemplateItem>[];
+    final templates = [...suggestions, ..._picked];
     final used = _used(templates);
     final target = _challengeTarget;
 
@@ -268,6 +288,13 @@ class _EditorState extends ConsumerState<_Editor> {
                   _showStrip ? l10n.hideTemplates : l10n.showTemplates,
                 ),
               ),
+              // Every sentence starter of the guide, by level & topic.
+              IconButton(
+                tooltip: l10n.sentenceStarters,
+                onPressed: _openStarters,
+                color: _category.color,
+                icon: const Icon(Icons.format_quote_rounded),
+              ),
               const Spacer(),
               FilledButton.icon(
                 style: FilledButton.styleFrom(
@@ -286,9 +313,9 @@ class _EditorState extends ConsumerState<_Editor> {
             ],
           ),
         ),
-        if (_showStrip && templates.isNotEmpty)
+        if (_showStrip && suggestions.isNotEmpty)
           TemplateStrip(
-            templates: templates,
+            templates: suggestions,
             onPick: _insert,
             color: _category.color,
             usedIds: {for (final t in used) t.id},

@@ -1008,4 +1008,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openInYoutube => 'Open on YouTube';
+
+  @override
+  String get sentenceStarters => 'Sentence starters';
+
+  @override
+  String get startersTab => 'Starters';
+
+  @override
+  String get starterTemplates => 'Templates';
+
+  @override
+  String get startersModels => 'Model answers';
+
+  @override
+  String get startersHowToUse => 'How to use';
+
+  @override
+  String get startersSearch => 'Search a starter or topic';
+
+  @override
+  String startersLevelSummary(int topics, int count) {
+    return '$topics topics · $count starters';
+  }
+
+  @override
+  String startersUsedCount(int used, int total) {
+    return 'Used $used of $total ✓';
+  }
+
+  @override
+  String get starterTemplatesIntro =>
+      '10 ready templates that chain starters into one structure for speaking and writing. Each step suggests starters by level. Speaking templates work for writing too, and vice versa.';
+
+  @override
+  String get startersModelsIntro =>
+      'Read the model aloud, then write one like it with your own ideas. Coloured words are sentence starters; try to use at least 5 in a text on another topic.';
+
+  @override
+  String get startersHowSpeaking =>
+      'Using them when speaking (10–15 minutes a day)';
+
+  @override
+  String get startersHowWriting => 'Using them when writing';
+
+  @override
+  String get startersAnswerMap => 'Short answer map';
+
+  @override
+  String get startersParagraphMap => 'Paragraph map';
+
+  @override
+  String get startersTips => 'Practice tips';
+
+  @override
+  String get startersChecklist => 'Quick checklist';
+
+  @override
+  String get startersRememberTitle => 'Remember';
+
+  @override
+  String get startersWhenToUse => 'When to use it?';
+
+  @override
+  String get startersHowToApply => 'How to apply it?';
+
+  @override
+  String get startersMeaning => 'Meaning';
+
+  @override
+  String get startersAllForLevel => 'All sentence starters';
 }

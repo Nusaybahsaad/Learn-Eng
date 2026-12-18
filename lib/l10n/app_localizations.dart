@@ -1951,6 +1951,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open on YouTube'**
   String get openInYoutube;
+
+  /// No description provided for @sentenceStarters.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence starters'**
+  String get sentenceStarters;
+
+  /// No description provided for @startersTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Starters'**
+  String get startersTab;
+
+  /// No description provided for @starterTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get starterTemplates;
+
+  /// No description provided for @startersModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Model answers'**
+  String get startersModels;
+
+  /// No description provided for @startersHowToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use'**
+  String get startersHowToUse;
+
+  /// No description provided for @startersSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a starter or topic'**
+  String get startersSearch;
+
+  /// No description provided for @startersLevelSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{topics} topics · {count} starters'**
+  String startersLevelSummary(int topics, int count);
+
+  /// No description provided for @startersUsedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Used {used} of {total} ✓'**
+  String startersUsedCount(int used, int total);
+
+  /// No description provided for @starterTemplatesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'10 ready templates that chain starters into one structure for speaking and writing. Each step suggests starters by level. Speaking templates work for writing too, and vice versa.'**
+  String get starterTemplatesIntro;
+
+  /// No description provided for @startersModelsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the model aloud, then write one like it with your own ideas. Coloured words are sentence starters; try to use at least 5 in a text on another topic.'**
+  String get startersModelsIntro;
+
+  /// No description provided for @startersHowSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Using them when speaking (10–15 minutes a day)'**
+  String get startersHowSpeaking;
+
+  /// No description provided for @startersHowWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Using them when writing'**
+  String get startersHowWriting;
+
+  /// No description provided for @startersAnswerMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Short answer map'**
+  String get startersAnswerMap;
+
+  /// No description provided for @startersParagraphMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Paragraph map'**
+  String get startersParagraphMap;
+
+  /// No description provided for @startersTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice tips'**
+  String get startersTips;
+
+  /// No description provided for @startersChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick checklist'**
+  String get startersChecklist;
+
+  /// No description provided for @startersRememberTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember'**
+  String get startersRememberTitle;
+
+  /// No description provided for @startersWhenToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'When to use it?'**
+  String get startersWhenToUse;
+
+  /// No description provided for @startersHowToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'How to apply it?'**
+  String get startersHowToApply;
+
+  /// No description provided for @startersMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get startersMeaning;
+
+  /// No description provided for @startersAllForLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'All sentence starters'**
+  String get startersAllForLevel;
 }
 
 class _AppLocalizationsDelegate

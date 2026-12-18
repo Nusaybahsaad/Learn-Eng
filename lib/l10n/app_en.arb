@@ -356,5 +356,32 @@
   "checkConnection": "Check your internet connection and try again.",
   "privacyPolicy": "Privacy policy",
   "contactSupport": "Contact support",
-  "openInYoutube": "Open on YouTube"
+  "openInYoutube": "Open on YouTube",
+  "sentenceStarters": "Sentence starters",
+  "startersTab": "Starters",
+  "starterTemplates": "Templates",
+  "startersModels": "Model answers",
+  "startersHowToUse": "How to use",
+  "startersSearch": "Search a starter or topic",
+  "startersLevelSummary": "{topics} topics · {count} starters",
+  "@startersLevelSummary": {
+    "placeholders": {"topics": {"type": "int"}, "count": {"type": "int"}}
+  },
+  "startersUsedCount": "Used {used} of {total} ✓",
+  "@startersUsedCount": {
+    "placeholders": {"used": {"type": "int"}, "total": {"type": "int"}}
+  },
+  "starterTemplatesIntro": "10 ready templates that chain starters into one structure for speaking and writing. Each step suggests starters by level. Speaking templates work for writing too, and vice versa.",
+  "startersModelsIntro": "Read the model aloud, then write one like it with your own ideas. Coloured words are sentence starters; try to use at least 5 in a text on another topic.",
+  "startersHowSpeaking": "Using them when speaking (10–15 minutes a day)",
+  "startersHowWriting": "Using them when writing",
+  "startersAnswerMap": "Short answer map",
+  "startersParagraphMap": "Paragraph map",
+  "startersTips": "Practice tips",
+  "startersChecklist": "Quick checklist",
+  "startersRememberTitle": "Remember",
+  "startersWhenToUse": "When to use it?",
+  "startersHowToApply": "How to apply it?",
+  "startersMeaning": "Meaning",
+  "startersAllForLevel": "All sentence starters"
 }

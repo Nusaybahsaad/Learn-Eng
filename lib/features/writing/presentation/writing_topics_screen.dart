@@ -26,6 +26,12 @@ class WritingTopicsScreen extends ConsumerWidget {
         category: _category,
         actions: [
           IconButton(
+            tooltip: l10n.sentenceStarters,
+            onPressed: () =>
+                context.push(Routes.sentenceStarters(_category.id)),
+            icon: const Icon(Icons.format_quote_rounded),
+          ),
+          IconButton(
             tooltip: l10n.writingHistory,
             onPressed: () => context.push(Routes.writingHistory),
             icon: const Icon(Icons.history),

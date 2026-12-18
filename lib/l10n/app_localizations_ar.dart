@@ -1000,4 +1000,74 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get openInYoutube => 'فتح في يوتيوب';
+
+  @override
+  String get sentenceStarters => 'جمل البداية';
+
+  @override
+  String get startersTab => 'الجمل';
+
+  @override
+  String get starterTemplates => 'القوالب';
+
+  @override
+  String get startersModels => 'نماذج جاهزة';
+
+  @override
+  String get startersHowToUse => 'طريقة الاستخدام';
+
+  @override
+  String get startersSearch => 'ابحث عن جملة أو موضوع';
+
+  @override
+  String startersLevelSummary(int topics, int count) {
+    return '$topics موضوعا · $count جملة';
+  }
+
+  @override
+  String startersUsedCount(int used, int total) {
+    return 'استخدمت $used من $total ✓';
+  }
+
+  @override
+  String get starterTemplatesIntro =>
+      '10 قوالب جاهزة تجمع جمل البداية في هيكل واحد للتحدث والكتابة. بجانب كل خطوة جمل مقترحة بحسب المستوى. قوالب التحدث تصلح للكتابة أيضا، وبالعكس.';
+
+  @override
+  String get startersModelsIntro =>
+      'اقرأ النموذج بصوت عالٍ، ثم أعد كتابة مثله بأفكارك أنت. الكلمات الملونة هي جمل البداية؛ حاول أن تستخدم 5 جمل على الأقل في نص عن موضوع آخر.';
+
+  @override
+  String get startersHowSpeaking =>
+      'كيف تستخدمها أثناء التحدث (10 إلى 15 دقيقة يوميا)';
+
+  @override
+  String get startersHowWriting => 'كيف تستخدمها أثناء الكتابة';
+
+  @override
+  String get startersAnswerMap => 'خريطة الإجابة القصيرة';
+
+  @override
+  String get startersParagraphMap => 'خريطة الفقرة';
+
+  @override
+  String get startersTips => 'نصائح أثناء التدريب';
+
+  @override
+  String get startersChecklist => 'قائمة مراجعة سريعة';
+
+  @override
+  String get startersRememberTitle => 'تذكر';
+
+  @override
+  String get startersWhenToUse => 'متى تستخدمه؟';
+
+  @override
+  String get startersHowToApply => 'كيف تطبقه؟';
+
+  @override
+  String get startersMeaning => 'المعنى';
+
+  @override
+  String get startersAllForLevel => 'كل جمل البداية';
 }

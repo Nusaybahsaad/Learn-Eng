@@ -13,6 +13,10 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/audio_play_button.dart';
 import '../../../core/widgets/common_widgets.dart';
+import '../../sentence_starters/application/used_starters_controller.dart';
+import '../../sentence_starters/data/sentence_starters.dart';
+import '../../sentence_starters/domain/sentence_starter.dart';
+import '../../sentence_starters/presentation/starter_widgets.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
 import '../../templates/data/template_repository.dart';
@@ -29,7 +33,17 @@ class SpeakingTopicsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: const CategoryAppBar(category: _category),
+      appBar: CategoryAppBar(
+        category: _category,
+        actions: [
+          IconButton(
+            tooltip: context.l10n.sentenceStarters,
+            onPressed: () =>
+                context.push(Routes.sentenceStarters(_category.id)),
+            icon: const Icon(Icons.format_quote_rounded),
+          ),
+        ],
+      ),
       body: ResponsiveBody(
         child: AsyncValueView(
           value: ref.watch(topicsProvider(TopicKind.speaking)),
@@ -211,6 +225,25 @@ class _RecorderState extends ConsumerState<_Recorder> {
                   ),
                 ),
               ),
+            // Sentence starters guide: the 60-second answer map with the
+            // starter of the learner's level for each step.
+            const SizedBox(height: 8),
+            Text(
+              l10n.startersAnswerMap,
+              style: Theme.of(ctx).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 4),
+            for (final step in starterTemplates.first.steps)
+              _AnswerMapStep(step: step, tag: _answerMapTag()),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () {
+                _sheet?.close();
+                context.push(Routes.sentenceStarters(_category.id));
+              },
+              icon: const Icon(Icons.format_quote_rounded),
+              label: Text(l10n.startersAllForLevel),
+            ),
           ],
         ),
       ),
@@ -220,6 +253,12 @@ class _RecorderState extends ConsumerState<_Recorder> {
     });
     setState(() {});
   }
+
+  String _answerMapTag() => switch (ref.read(currentStarterLevelProvider)) {
+    StarterLevel.a1a2 => 'A1–A2',
+    StarterLevel.b1 => 'B1',
+    StarterLevel.b2 || StarterLevel.c1 => 'B2–C1',
+  };
 
   @override
   void dispose() {
@@ -298,12 +337,11 @@ class _RecorderState extends ConsumerState<_Recorder> {
               ),
               const SizedBox(height: 8),
               // FR-8.2: small help / hint button.
-              if (phrases.isNotEmpty)
-                OutlinedButton.icon(
-                  onPressed: () => _showHelp(phrases),
-                  icon: const Icon(Icons.tips_and_updates_outlined),
-                  label: Text(l10n.helpPhrases),
-                ),
+              OutlinedButton.icon(
+                onPressed: () => _showHelp(phrases),
+                icon: const Icon(Icons.tips_and_updates_outlined),
+                label: Text(l10n.helpPhrases),
+              ),
             ],
           ),
         ),
@@ -342,6 +380,34 @@ class _RecorderState extends ConsumerState<_Recorder> {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// One step of the answer map: its name and the starter for the level.
+class _AnswerMapStep extends StatelessWidget {
+  const _AnswerMapStep({required this.step, required this.tag});
+
+  final TemplateStep step;
+  final String tag;
+
+  @override
+  Widget build(BuildContext context) {
+    final option = step.options.firstWhere(
+      (o) => o.tag == tag,
+      orElse: () => step.options.first,
+    );
+    return Card(
+      child: ListTile(
+        dense: true,
+        leading: StarterTag(option.tag, color: starterTagColor(option.tag)),
+        title: Text(
+          option.text,
+          textDirection: TextDirection.ltr,
+          style: Theme.of(context).textTheme.bodyLarge,
+        ),
+        subtitle: Text('${step.titleAr} · ${step.titleEn}'),
+      ),
     );
   }
 }

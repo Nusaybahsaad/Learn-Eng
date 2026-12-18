@@ -29,11 +29,13 @@ import '../../features/reading/presentation/reading_history_screen.dart';
 import '../../features/reading/presentation/reading_list_screen.dart';
 import '../../features/reading/presentation/reading_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/sentence_starters/presentation/sentence_starters_screen.dart';
 import '../../features/speaking/presentation/speaking_screens.dart';
 import '../../features/vocabulary/presentation/vocabulary_screen.dart';
 import '../../features/writing/presentation/writing_answer_screen.dart';
 import '../../features/writing/presentation/writing_practice_screen.dart';
 import '../../features/writing/presentation/writing_topics_screen.dart';
+import '../enums/category.dart';
 import '../enums/level.dart';
 import 'routes.dart';
 
@@ -202,6 +204,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => SpeakingPracticeScreen(
           topicId: s.pathParameters['id']!,
           minutes: _minutes(s),
+        ),
+      ),
+
+      GoRoute(
+        path: Routes.sentenceStartersPath,
+        builder: (_, s) => SentenceStartersScreen(
+          category:
+              LearningCategory.fromId(s.uri.queryParameters['c']) ??
+              LearningCategory.writing,
         ),
       ),
 

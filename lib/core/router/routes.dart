@@ -43,6 +43,11 @@ abstract final class Routes {
   static String speakingPractice(String topicId, int minutes) =>
       '/speaking/topic/$topicId?m=$minutes';
 
+  /// Sentence starters guide; `c` = the category it was opened from.
+  static const sentenceStartersPath = '/starters';
+  static String sentenceStarters(String categoryId) =>
+      '$sentenceStartersPath?c=$categoryId';
+
   static const grammar = '/grammar';
   static String grammarRule(String id, int minutes) =>
       '/grammar/rule/$id?m=$minutes';
