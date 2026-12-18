@@ -13,12 +13,14 @@ import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
 import '../data/vocab_repository.dart';
 import '../domain/vocab_entry.dart';
+import 'level_words_tab.dart';
 import 'new_words_section.dart';
 
 const _category = LearningCategory.vocabulary;
 
-/// Vocabulary component: Admin flashcards per level (FR-10.2) and
-/// "My words" collected from Reading & Listening (FR-10.3).
+/// Vocabulary component: the Oxford word list of the learner's level,
+/// Admin flashcards per level (FR-10.2) and "My words" collected from
+/// Reading & Listening (FR-10.3).
 class VocabularyScreen extends StatelessWidget {
   const VocabularyScreen({super.key});
 
@@ -26,7 +28,7 @@ class VocabularyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: CategoryAppBar(
           category: _category,
@@ -35,6 +37,7 @@ class VocabularyScreen extends StatelessWidget {
             unselectedLabelColor: _category.onColor.withValues(alpha: 0.7),
             indicatorColor: _category.onColor,
             tabs: [
+              Tab(text: l10n.levelWordList),
               Tab(text: l10n.flashcards),
               Tab(text: l10n.myWords),
             ],
@@ -42,6 +45,7 @@ class VocabularyScreen extends StatelessWidget {
         ),
         body: const TabBarView(
           children: [
+            LevelWordsTab(),
             LessonListView(category: _category),
             _MyWordsTab(),
           ],

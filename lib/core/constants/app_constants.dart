@@ -39,8 +39,9 @@ abstract final class AppConstants {
   // shipped as a dead link.
 
   /// Published privacy-policy page, e.g. 'https://example.com/privacy'.
-  static const String privacyPolicyUrl = '';
+  static const String privacyPolicyUrl =
+      'https://learn-en-ed0c6.web.app/privacy/';
 
   /// Support page or contact address, e.g. 'mailto:support@example.com'.
-  static const String supportUrl = '';
+  static const String supportUrl = 'mailto:nusaybahapps@gmail.com';
 }

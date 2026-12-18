@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Learn En</string>
+	<string>Learn English</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -68,6 +68,21 @@
 	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The microphone is used to record your speaking practice answers.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Access to your media library lets admins attach audio files to lessons.</string>
+	<key>GIDClientID</key>
+	<string>1084939946927-ipnufllv3155th6oumhv36t647csgtdn.apps.googleusercontent.com</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.1084939946927-ipnufllv3155th6oumhv36t647csgtdn</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>ar</string>

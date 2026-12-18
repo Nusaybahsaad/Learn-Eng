@@ -76,6 +76,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signInWithGoogle => 'تسجيل الدخول بحساب Google';
 
   @override
+  String get signInWithApple => 'تسجيل الدخول باستخدام Apple';
+
+  @override
   String get signInFailed => 'تعذر تسجيل الدخول، حاول مرة أخرى.';
 
   @override
@@ -534,6 +537,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reviewMyWords => 'مراجعة كبطاقات';
+
+  @override
+  String get levelWordList => 'قائمة الكلمات';
+
+  @override
+  String levelWordsHeader(String level, int count) {
+    return 'كلمات أكسفورد لمستوى $level · $count';
+  }
+
+  @override
+  String get wordDefinition => 'التعريف';
+
+  @override
+  String get wordCollocations => 'المتلازمات اللفظية';
+
+  @override
+  String get wordExample => 'مثال';
+
+  @override
+  String get addToMyWords => 'أضف إلى كلماتي';
+
+  @override
+  String get addedToMyWords => 'تمت الإضافة إلى كلماتي';
+
+  @override
+  String get alreadyInMyWords => 'موجودة في كلماتي';
 
   @override
   String get tapToFlip => 'اضغط للقلب';

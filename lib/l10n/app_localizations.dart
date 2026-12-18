@@ -224,6 +224,12 @@ abstract class AppLocalizations {
   /// **'Sign in with Google'**
   String get signInWithGoogle;
 
+  /// No description provided for @signInWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Apple'**
+  String get signInWithApple;
+
   /// No description provided for @signInFailed.
   ///
   /// In en, this message translates to:
@@ -1069,6 +1075,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review as flashcards'**
   String get reviewMyWords;
+
+  /// No description provided for @levelWordList.
+  ///
+  /// In en, this message translates to:
+  /// **'Word list'**
+  String get levelWordList;
+
+  /// No description provided for @levelWordsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Oxford {level} words · {count}'**
+  String levelWordsHeader(String level, int count);
+
+  /// No description provided for @wordDefinition.
+  ///
+  /// In en, this message translates to:
+  /// **'Definition'**
+  String get wordDefinition;
+
+  /// No description provided for @wordCollocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Collocations'**
+  String get wordCollocations;
+
+  /// No description provided for @wordExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example'**
+  String get wordExample;
+
+  /// No description provided for @addToMyWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to My words'**
+  String get addToMyWords;
+
+  /// No description provided for @addedToMyWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to My words'**
+  String get addedToMyWords;
+
+  /// No description provided for @alreadyInMyWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Already in My words'**
+  String get alreadyInMyWords;
 
   /// No description provided for @tapToFlip.
   ///

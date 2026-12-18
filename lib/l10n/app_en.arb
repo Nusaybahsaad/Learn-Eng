@@ -25,6 +25,7 @@
 
   "loginSubtitle": "Learn English step by step, at your own level.",
   "signInWithGoogle": "Sign in with Google",
+  "signInWithApple": "Sign in with Apple",
   "signInFailed": "Sign-in failed. Please try again.",
 
   "levelSetupTitle": "Determine your level",
@@ -192,6 +193,15 @@
   "flashcards": "Flashcards",
   "myWords": "My words",
   "reviewMyWords": "Review as flashcards",
+  "levelWordList": "Word list",
+  "levelWordsHeader": "Oxford {level} words · {count}",
+  "@levelWordsHeader": { "placeholders": { "level": { "type": "String" }, "count": { "type": "int" } } },
+  "wordDefinition": "Definition",
+  "wordCollocations": "Collocations",
+  "wordExample": "Example",
+  "addToMyWords": "Add to My words",
+  "addedToMyWords": "Added to My words",
+  "alreadyInMyWords": "Already in My words",
   "tapToFlip": "Tap to flip",
   "iKnewIt": "I knew it",
   "reviewAgain": "Again",

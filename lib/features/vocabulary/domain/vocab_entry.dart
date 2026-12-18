@@ -3,7 +3,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/data/data_repository.dart';
 import '../../../core/utils/formatters.dart';
 
-enum VocabSource { reading, listening }
+/// Where a saved word came from: a reading / listening log, or the
+/// built-in Oxford word list of the learner's level (`logId` = word id).
+enum VocabSource { reading, listening, wordList }
 
 /// `VocabEntry` entity – a new word recorded in Reading / Listening
 /// (FR-5.3, FR-6.7). All entries together form "My words" (FR-10.3).
@@ -39,9 +41,11 @@ class VocabEntry {
 
   factory VocabEntry.fromMap(String id, Json m) => VocabEntry(
     id: id,
-    source: m['source'] == 'listening'
-        ? VocabSource.listening
-        : VocabSource.reading,
+    source: switch (m['source']) {
+      'listening' => VocabSource.listening,
+      'wordList' => VocabSource.wordList,
+      _ => VocabSource.reading,
+    },
     logId: m['logId'] as String? ?? '',
     word: m['word'] as String? ?? '',
     meaning: m['meaning'] as String? ?? '',

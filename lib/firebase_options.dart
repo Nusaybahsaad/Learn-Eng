@@ -23,10 +23,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -64,5 +61,16 @@ class DefaultFirebaseOptions {
     authDomain: 'learn-en-ed0c6.firebaseapp.com',
     storageBucket: 'learn-en-ed0c6.firebasestorage.app',
     measurementId: 'G-45YYWD97J8',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyCofzpcHFTNBZxk-X7kUoDO4nHj8LYlKTs',
+    appId: '1:1084939946927:ios:68390089a1a99ca4d2fd5a',
+    messagingSenderId: '1084939946927',
+    projectId: 'learn-en-ed0c6',
+    storageBucket: 'learn-en-ed0c6.firebasestorage.app',
+    androidClientId: '1084939946927-24sf6c9vhv17cm0lgkggl37h5pqv8qsk.apps.googleusercontent.com',
+    iosClientId: '1084939946927-ipnufllv3155th6oumhv36t647csgtdn.apps.googleusercontent.com',
+    iosBundleId: 'com.nusaybah.learnen',
   );
 }

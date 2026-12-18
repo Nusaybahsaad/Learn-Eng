@@ -23,6 +23,7 @@
 
   "loginSubtitle": "تعلّم الإنجليزية خطوة بخطوة، وبحسب مستواك.",
   "signInWithGoogle": "تسجيل الدخول بحساب Google",
+  "signInWithApple": "تسجيل الدخول باستخدام Apple",
   "signInFailed": "تعذر تسجيل الدخول، حاول مرة أخرى.",
 
   "levelSetupTitle": "حدد مستواك",
@@ -175,6 +176,14 @@
   "flashcards": "البطاقات",
   "myWords": "كلماتي",
   "reviewMyWords": "مراجعة كبطاقات",
+  "levelWordList": "قائمة الكلمات",
+  "levelWordsHeader": "كلمات أكسفورد لمستوى {level} · {count}",
+  "wordDefinition": "التعريف",
+  "wordCollocations": "المتلازمات اللفظية",
+  "wordExample": "مثال",
+  "addToMyWords": "أضف إلى كلماتي",
+  "addedToMyWords": "تمت الإضافة إلى كلماتي",
+  "alreadyInMyWords": "موجودة في كلماتي",
   "tapToFlip": "اضغط للقلب",
   "iKnewIt": "عرفتها",
   "reviewAgain": "مرة أخرى",

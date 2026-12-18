@@ -76,6 +76,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInWithGoogle => 'Sign in with Google';
 
   @override
+  String get signInWithApple => 'Sign in with Apple';
+
+  @override
   String get signInFailed => 'Sign-in failed. Please try again.';
 
   @override
@@ -541,6 +544,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewMyWords => 'Review as flashcards';
+
+  @override
+  String get levelWordList => 'Word list';
+
+  @override
+  String levelWordsHeader(String level, int count) {
+    return 'Oxford $level words · $count';
+  }
+
+  @override
+  String get wordDefinition => 'Definition';
+
+  @override
+  String get wordCollocations => 'Collocations';
+
+  @override
+  String get wordExample => 'Example';
+
+  @override
+  String get addToMyWords => 'Add to My words';
+
+  @override
+  String get addedToMyWords => 'Added to My words';
+
+  @override
+  String get alreadyInMyWords => 'Already in My words';
 
   @override
   String get tapToFlip => 'Tap to flip';

@@ -3,7 +3,8 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -12,7 +13,7 @@ import '../../../core/data/firebase_providers.dart';
 import '../../../core/data/firestore_paths.dart';
 import '../domain/app_user.dart';
 
-/// AuthManager component: Google login, session, role, delete account.
+/// AuthManager component: Google / Apple login, session, role, delete account.
 class AuthRepository {
   AuthRepository(this._auth, this._data);
 
@@ -48,6 +49,33 @@ class AuthRepository {
     final user = cred.user;
     if (user != null) await _ensureUserDocument(user);
   }
+
+  /// Sign in with Apple is required by App Store guideline 4.8 because the
+  /// app offers Google sign-in. Shown on Apple platforms only.
+  static bool get appleSignInAvailable =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS);
+
+  static AppleAuthProvider get _appleProvider =>
+      AppleAuthProvider()..addScope('email')..addScope('name');
+
+  Future<void> signInWithApple() async {
+    final cred = await _auth.signInWithProvider(_appleProvider);
+    final user = cred.user;
+    if (user == null) return;
+    // Apple returns the user's name only on the very first authorization and
+    // Firebase does not always copy it to the profile, so save it here.
+    final givenName = cred.additionalUserInfo?.profile?['given_name'];
+    if ((user.displayName ?? '').isEmpty && givenName is String) {
+      await user.updateDisplayName(givenName);
+      await user.reload();
+    }
+    await _ensureUserDocument(_auth.currentUser ?? user);
+  }
+
+  bool _isAppleUser(User user) =>
+      user.providerData.any((p) => p.providerId == 'apple.com');
 
   Future<void> _ensureUserDocument(User user) async {
     final ref = _data.doc(FirestorePaths.user(user.uid));
@@ -89,7 +117,12 @@ class AuthRepository {
 
     // Re-authenticate first so the final `user.delete()` cannot fail after
     // the data is already gone.
-    if (kIsWeb) {
+    final isApple = _isAppleUser(user);
+    String? appleAuthCode;
+    if (isApple) {
+      final cred = await user.reauthenticateWithProvider(_appleProvider);
+      appleAuthCode = cred.additionalUserInfo?.authorizationCode;
+    } else if (kIsWeb) {
       await user.reauthenticateWithPopup(GoogleAuthProvider());
     } else {
       await user.reauthenticateWithCredential(await _googleCredential());
@@ -111,10 +144,19 @@ class AuthRepository {
       await _data.deleteCollection(path);
     }
     await _data.delete(FirestorePaths.user(uid));
+    // Apple requires the Sign in with Apple token to be revoked when the
+    // account is deleted (guideline 5.1.1(v)).
+    if (appleAuthCode != null) {
+      try {
+        await _auth.revokeTokenWithAuthorizationCode(appleAuthCode);
+      } catch (_) {}
+    }
     await user.delete();
-    try {
-      await GoogleSignIn.instance.disconnect();
-    } catch (_) {}
+    if (!isApple) {
+      try {
+        await GoogleSignIn.instance.disconnect();
+      } catch (_) {}
+    }
   }
 }
 

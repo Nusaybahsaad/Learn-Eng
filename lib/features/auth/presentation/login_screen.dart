@@ -21,17 +21,24 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _loading = false;
 
-  Future<void> _signIn() async {
+  Future<void> _signIn(
+    Future<void> Function(AuthRepository repo) signIn,
+  ) async {
     setState(() => _loading = true);
     try {
-      await ref.read(authRepositoryProvider).signInWithGoogle();
+      await signIn(ref.read(authRepositoryProvider));
     } on GoogleSignInException catch (e) {
       if (e.code != GoogleSignInExceptionCode.canceled && mounted) {
         showSnack(context, context.l10n.signInFailed);
       }
     } on FirebaseAuthException catch (e) {
-      // Web popup closed by the user is a cancel, not a failure.
-      const cancelled = {'popup-closed-by-user', 'cancelled-popup-request'};
+      // A closed web popup or Apple sheet is a cancel, not a failure.
+      const cancelled = {
+        'popup-closed-by-user',
+        'cancelled-popup-request',
+        'canceled',
+        'web-context-canceled',
+      };
       if (!cancelled.contains(e.code) && mounted) {
         showSnack(context, context.l10n.signInFailed);
       }
@@ -80,10 +87,30 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 style: theme.textTheme.bodyLarge,
               ),
               const Spacer(),
+              if (AuthRepository.appleSignInAvailable) ...[
+                // Apple's HIG: black button with the Apple logo.
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Colors.black,
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: _loading
+                        ? null
+                        : () => _signIn((repo) => repo.signInWithApple()),
+                    icon: const Icon(Icons.apple),
+                    label: Text(l10n.signInWithApple),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
-                  onPressed: _loading ? null : _signIn,
+                  onPressed: _loading
+                      ? null
+                      : () => _signIn((repo) => repo.signInWithGoogle()),
                   icon: _loading
                       ? const SizedBox.square(
                           dimension: 20,
