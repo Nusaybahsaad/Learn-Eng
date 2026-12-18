@@ -10,6 +10,7 @@ import '../../vocabulary/domain/vocab_entry.dart';
 import '../../vocabulary/presentation/new_words_section.dart';
 import '../data/listening_repository.dart';
 import '../domain/listening.dart';
+import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.listening;
 
@@ -80,78 +81,80 @@ class _ExternalLogScreenState extends ConsumerState<ExternalLogScreen> {
     final saved = _logId != null && widget.existing == null;
     return Scaffold(
       appBar: CategoryAppBar(category: _category, title: l10n.listeningOptionB),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  TextFormField(
-                    controller: _title,
-                    enabled: !saved,
-                    decoration: InputDecoration(labelText: l10n.videoTitle),
-                    validator: (v) => requiredValidator(context, v),
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _info,
-                    enabled: !saved,
-                    decoration: InputDecoration(
-                      labelText: l10n.channelOrSource,
+      body: ResponsiveBody(
+        child: ListView(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    TextFormField(
+                      controller: _title,
+                      enabled: !saved,
+                      decoration: InputDecoration(labelText: l10n.videoTitle),
+                      validator: (v) => requiredValidator(context, v),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _url,
-                    enabled: !saved,
-                    keyboardType: TextInputType.url,
-                    textDirection: TextDirection.ltr,
-                    decoration: InputDecoration(labelText: l10n.linkOptional),
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _minutes,
-                    enabled: !saved,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: InputDecoration(
-                      labelText: l10n.watchDurationMinutes,
-                    ),
-                    validator: (v) {
-                      final n = int.tryParse(v ?? '');
-                      return n == null || n <= 0 ? l10n.fieldRequired : null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  if (!saved)
-                    SizedBox(
-                      width: double.infinity,
-                      child: FilledButton(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: _category.color,
-                          foregroundColor: _category.onColor,
-                        ),
-                        onPressed: _save,
-                        child: Text(l10n.save),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _info,
+                      enabled: !saved,
+                      decoration: InputDecoration(
+                        labelText: l10n.channelOrSource,
                       ),
                     ),
-                ],
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _url,
+                      enabled: !saved,
+                      keyboardType: TextInputType.url,
+                      textDirection: TextDirection.ltr,
+                      decoration: InputDecoration(labelText: l10n.linkOptional),
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _minutes,
+                      enabled: !saved,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: l10n.watchDurationMinutes,
+                      ),
+                      validator: (v) {
+                        final n = int.tryParse(v ?? '');
+                        return n == null || n <= 0 ? l10n.fieldRequired : null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    if (!saved)
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: _category.color,
+                            foregroundColor: _category.onColor,
+                          ),
+                          onPressed: _save,
+                          child: Text(l10n.save),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
-          ),
-          // FR-6.7: new words for the external video too.
-          if (_logId != null) ...[
-            const Divider(height: 32),
-            NewWordsSection(
-              logId: _logId!,
-              source: VocabSource.listening,
-              color: _category.color,
-            ),
+            // FR-6.7: new words for the external video too.
+            if (_logId != null) ...[
+              const Divider(height: 32),
+              NewWordsSection(
+                logId: _logId!,
+                source: VocabSource.listening,
+                color: _category.color,
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

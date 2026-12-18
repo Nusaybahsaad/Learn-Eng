@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// FR-2.2: the user chooses between the placement test and manual selection.
 class LevelSetupScreen extends StatelessWidget {
@@ -19,28 +20,30 @@ class LevelSetupScreen extends StatelessWidget {
         title: Text(l10n.levelSetupTitle),
         automaticallyImplyLeading: fromSettings,
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            l10n.levelSetupSubtitle,
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-          const SizedBox(height: 24),
-          _ChoiceCard(
-            icon: Icons.quiz_rounded,
-            title: l10n.takePlacementTest,
-            subtitle: l10n.takePlacementTestDesc,
-            onTap: () => context.push('${Routes.levelTest}$suffix'),
-          ),
-          const SizedBox(height: 16),
-          _ChoiceCard(
-            icon: Icons.touch_app_rounded,
-            title: l10n.chooseManually,
-            subtitle: l10n.chooseManuallyDesc,
-            onTap: () => context.push('${Routes.levelManual}$suffix'),
-          ),
-        ],
+      body: ResponsiveBody(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            Text(
+              l10n.levelSetupSubtitle,
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 24),
+            _ChoiceCard(
+              icon: Icons.quiz_rounded,
+              title: l10n.takePlacementTest,
+              subtitle: l10n.takePlacementTestDesc,
+              onTap: () => context.push('${Routes.levelTest}$suffix'),
+            ),
+            const SizedBox(height: 16),
+            _ChoiceCard(
+              icon: Icons.touch_app_rounded,
+              title: l10n.chooseManually,
+              subtitle: l10n.chooseManuallyDesc,
+              onTap: () => context.push('${Routes.levelManual}$suffix'),
+            ),
+          ],
+        ),
       ),
     );
   }

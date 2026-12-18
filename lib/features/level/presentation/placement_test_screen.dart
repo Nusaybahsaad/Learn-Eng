@@ -10,6 +10,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../data/level_repository.dart';
 import '../domain/placement_result.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// FR-2.3 → FR-2.6: open EF SET, enter the result, confirm the suggestion.
 class PlacementTestScreen extends ConsumerStatefulWidget {
@@ -71,80 +72,82 @@ class _PlacementTestScreenState extends ConsumerState<PlacementTestScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.placementTestTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            l10n.placementTestInstructions,
-            style: theme.textTheme.bodyLarge,
-          ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: _openTest,
-            icon: const Icon(Icons.open_in_new),
-            label: Text(l10n.startTest),
-          ),
-          const Divider(height: 40),
-          Text(l10n.testResultQuestion, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final o in PlacementOutcome.values)
-                ChoiceChip(
-                  label: Text(
-                    o == PlacementOutcome.belowA1 ? l10n.belowA1 : o.code,
+      body: ResponsiveBody(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            Text(
+              l10n.placementTestInstructions,
+              style: theme.textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _openTest,
+              icon: const Icon(Icons.open_in_new),
+              label: Text(l10n.startTest),
+            ),
+            const Divider(height: 40),
+            Text(l10n.testResultQuestion, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final o in PlacementOutcome.values)
+                  ChoiceChip(
+                    label: Text(
+                      o == PlacementOutcome.belowA1 ? l10n.belowA1 : o.code,
+                    ),
+                    selected: _outcome == o,
+                    onSelected: (_) => setState(() => _outcome = o),
                   ),
-                  selected: _outcome == o,
-                  onSelected: (_) => setState(() => _outcome = o),
-                ),
-            ],
-          ),
-          if (suggested != null) ...[
-            const SizedBox(height: 24),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  children: [
-                    Text(
-                      l10n.suggestedLevel,
-                      style: theme.textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: 8),
-                    LevelBadge(level: suggested),
-                    const SizedBox(height: 12),
-                    Text(
-                      l10n.suggestedLevelMsg(suggested.label(context)),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: _saving ? null : _change,
-                            child: Text(l10n.changeLevel),
+              ],
+            ),
+            if (suggested != null) ...[
+              const SizedBox(height: 24),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      Text(
+                        l10n.suggestedLevel,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                      const SizedBox(height: 8),
+                      LevelBadge(level: suggested),
+                      const SizedBox(height: 12),
+                      Text(
+                        l10n.suggestedLevelMsg(suggested.label(context)),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: _saving ? null : _change,
+                              child: Text(l10n.changeLevel),
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: FilledButton(
-                            onPressed: _saving
-                                ? null
-                                : () => _confirm(suggested),
-                            child: Text(l10n.confirmLevel),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: FilledButton(
+                              onPressed: _saving
+                                  ? null
+                                  : () => _confirm(suggested),
+                              child: Text(l10n.confirmLevel),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

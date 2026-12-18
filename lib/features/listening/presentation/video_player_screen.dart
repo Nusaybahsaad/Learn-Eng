@@ -16,6 +16,7 @@ import '../../vocabulary/domain/vocab_entry.dart';
 import '../../vocabulary/presentation/new_words_section.dart';
 import '../data/listening_repository.dart';
 import '../domain/listening.dart';
+import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.listening;
 
@@ -47,7 +48,9 @@ class VideoPlayerScreen extends ConsumerWidget {
       data: (video) => video == null || video.videoId == null
           ? Scaffold(
               appBar: const CategoryAppBar(category: _category),
-              body: EmptyState(message: context.l10n.invalidYoutube),
+              body: ResponsiveBody(
+                child: EmptyState(message: context.l10n.invalidYoutube),
+              ),
             )
           : _PlayerView(video: video, minutes: minutes),
     );
@@ -128,53 +131,55 @@ class _PlayerViewState extends ConsumerState<_PlayerView> {
           ),
         ],
       ),
-      body: StudySessionScope(
-        category: _category,
-        minutes: widget.minutes,
-        startRunning: false,
-        onSessionSaved: (s) => _repo.addDuration(_logId, s),
-        child: ListView(
-          children: [
-            if (_controller case final controller?)
-              // The player package still uses flutter/material: bridge the
-              // theme & localizations from material_ui.
-              // ignore: deprecated_member_use
-              MaterialUiCompatibilityBridge(
-                child: YoutubePlayer(controller: controller),
-              )
-            else
-              _ExternalPlayer(video: widget.video, onOpened: _timer.resume),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.video.title,
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
+      body: ResponsiveBody(
+        child: StudySessionScope(
+          category: _category,
+          minutes: widget.minutes,
+          startRunning: false,
+          onSessionSaved: (s) => _repo.addDuration(_logId, s),
+          child: ListView(
+            children: [
+              if (_controller case final controller?)
+                // The player package still uses flutter/material: bridge the
+                // theme & localizations from material_ui.
+                // ignore: deprecated_member_use
+                MaterialUiCompatibilityBridge(
+                  child: YoutubePlayer(controller: controller),
+                )
+              else
+                _ExternalPlayer(video: widget.video, onOpened: _timer.resume),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.video.title,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(widget.video.description),
-                  const SizedBox(height: 8),
-                  Text(
-                    _controller == null
-                        ? l10n.externalPlayerHint
-                        : l10n.listenTimeHint,
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
+                    const SizedBox(height: 8),
+                    Text(widget.video.description),
+                    const SizedBox(height: 8),
+                    Text(
+                      _controller == null
+                          ? l10n.externalPlayerHint
+                          : l10n.listenTimeHint,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const Divider(),
-            NewWordsSection(
-              logId: _logId,
-              source: VocabSource.listening,
-              color: _category.color,
-            ),
-            const SizedBox(height: 32),
-          ],
+              const Divider(),
+              NewWordsSection(
+                logId: _logId,
+                source: VocabSource.listening,
+                color: _category.color,
+              ),
+              const SizedBox(height: 32),
+            ],
+          ),
         ),
       ),
     );

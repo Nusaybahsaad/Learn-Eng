@@ -16,6 +16,7 @@ import '../../templates/domain/template_models.dart';
 import '../../templates/presentation/template_widgets.dart';
 import '../application/writing_correction_controller.dart';
 import '../data/writing_repository.dart';
+import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.writing;
 
@@ -36,15 +37,17 @@ class WritingPracticeScreen extends ConsumerWidget {
     final topicAsync = ref.watch(topicProvider(topicId));
     return Scaffold(
       appBar: const CategoryAppBar(category: _category),
-      body: AsyncValueView(
-        value: topicAsync,
-        data: (topic) => topic == null
-            ? const EmptyState()
-            : StudySessionScope(
-                category: _category,
-                minutes: minutes,
-                child: _Editor(topic: topic),
-              ),
+      body: ResponsiveBody(
+        child: AsyncValueView(
+          value: topicAsync,
+          data: (topic) => topic == null
+              ? const EmptyState()
+              : StudySessionScope(
+                  category: _category,
+                  minutes: minutes,
+                  child: _Editor(topic: topic),
+                ),
+        ),
       ),
     );
   }

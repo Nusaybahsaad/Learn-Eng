@@ -9,6 +9,7 @@ import '../../../core/enums/category.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../data/auth_repository.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// Shared login screen for Learners and Admins (FR-1.1 / FR-11.2).
 class LoginScreen extends ConsumerStatefulWidget {
@@ -54,74 +55,76 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            children: [
-              const Spacer(),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                alignment: WrapAlignment.center,
-                children: [
-                  for (final c in LearningCategory.values)
-                    CircleAvatar(
-                      radius: 26,
-                      backgroundColor: c.color,
-                      child: Icon(c.icon, color: c.onColor),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 32),
-              Text(
-                l10n.appTitle,
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
+      body: ResponsiveBody(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                const Spacer(),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final c in LearningCategory.values)
+                      CircleAvatar(
+                        radius: 26,
+                        backgroundColor: c.color,
+                        child: Icon(c.icon, color: c.onColor),
+                      ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                l10n.loginSubtitle,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyLarge,
-              ),
-              const Spacer(),
-              if (AuthRepository.appleSignInAvailable) ...[
-                // Apple's HIG: black button with the Apple logo.
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.black,
-                      foregroundColor: Colors.white,
-                    ),
-                    onPressed: _loading
-                        ? null
-                        : () => _signIn((repo) => repo.signInWithApple()),
-                    icon: const Icon(Icons.apple),
-                    label: Text(l10n.signInWithApple),
+                const SizedBox(height: 32),
+                Text(
+                  l10n.appTitle,
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 12),
-              ],
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: _loading
-                      ? null
-                      : () => _signIn((repo) => repo.signInWithGoogle()),
-                  icon: _loading
-                      ? const SizedBox.square(
-                          dimension: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.login),
-                  label: Text(l10n.signInWithGoogle),
+                Text(
+                  l10n.loginSubtitle,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyLarge,
                 ),
-              ),
-              const SizedBox(height: 24),
-            ],
+                const Spacer(),
+                if (AuthRepository.appleSignInAvailable) ...[
+                  // Apple's HIG: black button with the Apple logo.
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.black,
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: _loading
+                          ? null
+                          : () => _signIn((repo) => repo.signInWithApple()),
+                      icon: const Icon(Icons.apple),
+                      label: Text(l10n.signInWithApple),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: _loading
+                        ? null
+                        : () => _signIn((repo) => repo.signInWithGoogle()),
+                    icon: _loading
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.login),
+                    label: Text(l10n.signInWithGoogle),
+                  ),
+                ),
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),
@@ -191,38 +194,42 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         ref.watch(currentUserProvider).hasError;
 
     if (!failed && !_timedOut) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(
+        body: ResponsiveBody(child: Center(child: CircularProgressIndicator())),
+      );
     }
 
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.wifi_off_outlined, size: 48),
-                const SizedBox(height: 12),
-                Text(
-                  failed ? l10n.errorGeneric : l10n.loadingTooLong,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.checkConnection,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 20),
-                FilledButton.icon(
-                  onPressed: _retry,
-                  icon: const Icon(Icons.refresh),
-                  label: Text(l10n.retry),
-                ),
-                TextButton(onPressed: _signOut, child: Text(l10n.logout)),
-              ],
+      body: ResponsiveBody(
+        child: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.wifi_off_outlined, size: 48),
+                  const SizedBox(height: 12),
+                  Text(
+                    failed ? l10n.errorGeneric : l10n.loadingTooLong,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.checkConnection,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 20),
+                  FilledButton.icon(
+                    onPressed: _retry,
+                    icon: const Icon(Icons.refresh),
+                    label: Text(l10n.retry),
+                  ),
+                  TextButton(onPressed: _signOut, child: Text(l10n.logout)),
+                ],
+              ),
             ),
           ),
         ),

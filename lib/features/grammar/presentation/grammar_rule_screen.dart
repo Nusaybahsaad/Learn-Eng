@@ -10,6 +10,7 @@ import '../../lessons/data/lesson_repository.dart';
 import '../../study_timer/presentation/study_session_scope.dart';
 import '../data/grammar_rules.dart';
 import '../domain/grammar_rule.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// One built-in grammar rule: explanation, form, examples and practice.
 class GrammarRuleScreen extends ConsumerWidget {
@@ -30,13 +31,15 @@ class GrammarRuleScreen extends ConsumerWidget {
         category: LearningCategory.grammar,
         title: rule?.title,
       ),
-      body: rule == null
-          ? const EmptyState()
-          : StudySessionScope(
-              category: LearningCategory.grammar,
-              minutes: minutes,
-              child: _RuleBody(rule: rule),
-            ),
+      body: ResponsiveBody(
+        child: rule == null
+            ? const EmptyState()
+            : StudySessionScope(
+                category: LearningCategory.grammar,
+                minutes: minutes,
+                child: _RuleBody(rule: rule),
+              ),
+      ),
     );
   }
 }

@@ -18,6 +18,7 @@ import '../../study_timer/presentation/study_session_scope.dart';
 import '../../templates/data/template_repository.dart';
 import '../../templates/domain/template_models.dart';
 import '../data/speaking_repository.dart';
+import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.speaking;
 
@@ -29,35 +30,37 @@ class SpeakingTopicsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: const CategoryAppBar(category: _category),
-      body: AsyncValueView(
-        value: ref.watch(topicsProvider(TopicKind.speaking)),
-        data: (topics) => topics.isEmpty
-            ? const EmptyState(icon: Icons.mic_none)
-            : ListView.separated(
-                padding: const EdgeInsets.all(16),
-                itemCount: topics.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, i) {
-                  final t = topics[i];
-                  return Card(
-                    child: ListTile(
-                      leading: Icon(_category.icon, color: _category.color),
-                      title: Text(t.text, textDirection: TextDirection.ltr),
-                      subtitle: Text(t.questionType.label(context)),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () async {
-                        final m = await showSessionDurationSheet(
-                          context,
-                          _category,
-                        );
-                        if (m != null && context.mounted) {
-                          context.push(Routes.speakingPractice(t.id, m));
-                        }
-                      },
-                    ),
-                  );
-                },
-              ),
+      body: ResponsiveBody(
+        child: AsyncValueView(
+          value: ref.watch(topicsProvider(TopicKind.speaking)),
+          data: (topics) => topics.isEmpty
+              ? const EmptyState(icon: Icons.mic_none)
+              : ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: topics.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  itemBuilder: (context, i) {
+                    final t = topics[i];
+                    return Card(
+                      child: ListTile(
+                        leading: Icon(_category.icon, color: _category.color),
+                        title: Text(t.text, textDirection: TextDirection.ltr),
+                        subtitle: Text(t.questionType.label(context)),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () async {
+                          final m = await showSessionDurationSheet(
+                            context,
+                            _category,
+                          );
+                          if (m != null && context.mounted) {
+                            context.push(Routes.speakingPractice(t.id, m));
+                          }
+                        },
+                      ),
+                    );
+                  },
+                ),
+        ),
       ),
     );
   }
@@ -79,15 +82,17 @@ class SpeakingPracticeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: const CategoryAppBar(category: _category),
-      body: AsyncValueView(
-        value: ref.watch(topicProvider(topicId)),
-        data: (topic) => topic == null
-            ? const EmptyState()
-            : StudySessionScope(
-                category: _category,
-                minutes: minutes,
-                child: _Recorder(topic: topic),
-              ),
+      body: ResponsiveBody(
+        child: AsyncValueView(
+          value: ref.watch(topicProvider(topicId)),
+          data: (topic) => topic == null
+              ? const EmptyState()
+              : StudySessionScope(
+                  category: _category,
+                  minutes: minutes,
+                  child: _Recorder(topic: topic),
+                ),
+        ),
       ),
     );
   }

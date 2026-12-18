@@ -15,6 +15,7 @@ import '../data/vocab_repository.dart';
 import '../domain/vocab_entry.dart';
 import 'level_words_tab.dart';
 import 'new_words_section.dart';
+import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.vocabulary;
 
@@ -43,12 +44,14 @@ class VocabularyScreen extends StatelessWidget {
             ],
           ),
         ),
-        body: const TabBarView(
-          children: [
-            LevelWordsTab(),
-            LessonListView(category: _category),
-            _MyWordsTab(),
-          ],
+        body: const ResponsiveBody(
+          child: TabBarView(
+            children: [
+              LevelWordsTab(),
+              LessonListView(category: _category),
+              _MyWordsTab(),
+            ],
+          ),
         ),
       ),
     );
@@ -143,14 +146,16 @@ class MyWordsReviewScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: CategoryAppBar(category: _category, title: context.l10n.myWords),
-      body: StudySessionScope(
-        category: _category,
-        minutes: minutes,
-        child: AsyncValueView(
-          value: ref.watch(myWordsProvider),
-          data: (words) => words.isEmpty
-              ? const EmptyState()
-              : _ReviewDeck(words: [...words]..shuffle()),
+      body: ResponsiveBody(
+        child: StudySessionScope(
+          category: _category,
+          minutes: minutes,
+          child: AsyncValueView(
+            value: ref.watch(myWordsProvider),
+            data: (words) => words.isEmpty
+                ? const EmptyState()
+                : _ReviewDeck(words: [...words]..shuffle()),
+          ),
         ),
       ),
     );

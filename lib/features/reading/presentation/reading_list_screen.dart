@@ -9,6 +9,7 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../data/reading_repository.dart';
+import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.reading;
 
@@ -30,39 +31,41 @@ class ReadingListScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: AsyncValueView(
-        value: ref.watch(readingTextsProvider),
-        data: (texts) => texts.isEmpty
-            ? const EmptyState(icon: Icons.menu_book_outlined)
-            : ListView.separated(
-                padding: const EdgeInsets.all(16),
-                itemCount: texts.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, i) {
-                  final t = texts[i];
-                  return Card(
-                    child: ListTile(
-                      leading: Icon(_category.icon, color: _category.color),
-                      title: Text(t.title),
-                      subtitle: Text(
-                        t.body,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+      body: ResponsiveBody(
+        child: AsyncValueView(
+          value: ref.watch(readingTextsProvider),
+          data: (texts) => texts.isEmpty
+              ? const EmptyState(icon: Icons.menu_book_outlined)
+              : ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: texts.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  itemBuilder: (context, i) {
+                    final t = texts[i];
+                    return Card(
+                      child: ListTile(
+                        leading: Icon(_category.icon, color: _category.color),
+                        title: Text(t.title),
+                        subtitle: Text(
+                          t.body,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        trailing: Text(l10n.wordsCount(t.wordCount)),
+                        onTap: () async {
+                          final m = await showSessionDurationSheet(
+                            context,
+                            _category,
+                          );
+                          if (m != null && context.mounted) {
+                            context.push(Routes.readingText(t.id, m));
+                          }
+                        },
                       ),
-                      trailing: Text(l10n.wordsCount(t.wordCount)),
-                      onTap: () async {
-                        final m = await showSessionDurationSheet(
-                          context,
-                          _category,
-                        );
-                        if (m != null && context.mounted) {
-                          context.push(Routes.readingText(t.id, m));
-                        }
-                      },
-                    ),
-                  );
-                },
-              ),
+                    );
+                  },
+                ),
+        ),
       ),
     );
   }

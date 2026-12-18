@@ -11,6 +11,7 @@ import '../../../core/services/notification_service.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../../auth/data/auth_repository.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// FR-3.1: choose daily study hours (onboarding step 2 and from settings).
 class DailyGoalScreen extends ConsumerStatefulWidget {
@@ -60,31 +61,33 @@ class _DailyGoalScreenState extends ConsumerState<DailyGoalScreen> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.dailyGoalTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Icon(Icons.schedule_rounded, size: 72, color: scheme.primary),
-          const SizedBox(height: 16),
-          Text(
-            l10n.dailyGoalSubtitle,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 24),
-          Wrap(
-            spacing: 10,
-            runSpacing: 10,
-            alignment: WrapAlignment.center,
-            children: [
-              for (final h in AppConstants.dailyGoalOptions)
-                ChoiceChip(
-                  label: Text(l10n.hoursPerDay(formatHours(h))),
-                  selected: _hours == h,
-                  onSelected: (_) => setState(() => _hours = h),
-                ),
-            ],
-          ),
-        ],
+      body: ResponsiveBody(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            Icon(Icons.schedule_rounded, size: 72, color: scheme.primary),
+            const SizedBox(height: 16),
+            Text(
+              l10n.dailyGoalSubtitle,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 24),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final h in AppConstants.dailyGoalOptions)
+                  ChoiceChip(
+                    label: Text(l10n.hoursPerDay(formatHours(h))),
+                    selected: _hours == h,
+                    onSelected: (_) => setState(() => _hours = h),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

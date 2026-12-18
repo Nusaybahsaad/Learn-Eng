@@ -14,6 +14,7 @@ import '../../study_timer/presentation/study_session_scope.dart';
 import '../data/lesson_repository.dart';
 import '../domain/lesson.dart';
 import 'exercise_player.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// Lesson → exercises → result (SRS §6 step 5, Grammar / Vocabulary).
 class LessonScreen extends ConsumerWidget {
@@ -35,15 +36,17 @@ class LessonScreen extends ConsumerWidget {
         category: category,
         title: lessonAsync.value?.title,
       ),
-      body: AsyncValueView(
-        value: lessonAsync,
-        data: (lesson) => lesson == null
-            ? const EmptyState()
-            : StudySessionScope(
-                category: lesson.category,
-                minutes: minutes,
-                child: _LessonBody(lesson: lesson),
-              ),
+      body: ResponsiveBody(
+        child: AsyncValueView(
+          value: lessonAsync,
+          data: (lesson) => lesson == null
+              ? const EmptyState()
+              : StudySessionScope(
+                  category: lesson.category,
+                  minutes: minutes,
+                  child: _LessonBody(lesson: lesson),
+                ),
+        ),
       ),
     );
   }

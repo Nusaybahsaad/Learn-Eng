@@ -14,6 +14,7 @@ import '../../../core/widgets/audio_play_button.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../data/admin_repository.dart';
 import '../domain/admin_entities.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// Generic add / edit form driven by [AdminEntity.fields].
 class AdminEditScreen extends ConsumerStatefulWidget {
@@ -161,24 +162,26 @@ class _AdminEditScreenState extends ConsumerState<AdminEditScreen> {
           ),
         ],
       ),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : Form(
-              key: _formKey,
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  for (final f in _entity.fields) ...[
-                    _buildField(context, f),
-                    const SizedBox(height: 14),
+      body: ResponsiveBody(
+        child: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : Form(
+                key: _formKey,
+                child: ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    for (final f in _entity.fields) ...[
+                      _buildField(context, f),
+                      const SizedBox(height: 14),
+                    ],
+                    FilledButton(
+                      onPressed: _saving ? null : _save,
+                      child: Text(l10n.save),
+                    ),
                   ],
-                  FilledButton(
-                    onPressed: _saving ? null : _save,
-                    child: Text(l10n.save),
-                  ),
-                ],
+                ),
               ),
-            ),
+      ),
     );
   }
 

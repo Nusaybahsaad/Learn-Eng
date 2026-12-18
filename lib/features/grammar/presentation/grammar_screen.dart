@@ -13,6 +13,7 @@ import '../../level/data/level_repository.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../data/grammar_rules.dart';
 import '../domain/grammar_rule.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// Grammar component (FR-10.1): the level's built-in rules + admin lessons.
 class GrammarScreen extends ConsumerWidget {
@@ -30,43 +31,45 @@ class GrammarScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: const CategoryAppBar(category: category),
-      body: rules.isEmpty && lessons.isEmpty
-          ? const EmptyState()
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _Header(l10n.grammarRules),
-                const SizedBox(height: 8),
-                for (final rule in rules) ...[
-                  _RuleTile(rule: rule, done: completed.contains(rule.id)),
+      body: ResponsiveBody(
+        child: rules.isEmpty && lessons.isEmpty
+            ? const EmptyState()
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  _Header(l10n.grammarRules),
                   const SizedBox(height: 8),
-                ],
-                if (lessons.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  _Header(l10n.grammarExtraLessons),
-                  const SizedBox(height: 8),
-                  for (final lesson in lessons) ...[
-                    Card(
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: category.color,
-                          foregroundColor: category.onColor,
-                          child: Icon(
-                            completed.contains(lesson.id)
-                                ? Icons.check
-                                : Icons.menu_book_outlined,
-                          ),
-                        ),
-                        title: Text(lesson.title),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => openLesson(context, lesson),
-                      ),
-                    ),
+                  for (final rule in rules) ...[
+                    _RuleTile(rule: rule, done: completed.contains(rule.id)),
                     const SizedBox(height: 8),
                   ],
+                  if (lessons.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    _Header(l10n.grammarExtraLessons),
+                    const SizedBox(height: 8),
+                    for (final lesson in lessons) ...[
+                      Card(
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: category.color,
+                            foregroundColor: category.onColor,
+                            child: Icon(
+                              completed.contains(lesson.id)
+                                  ? Icons.check
+                                  : Icons.menu_book_outlined,
+                            ),
+                          ),
+                          title: Text(lesson.title),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => openLesson(context, lesson),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  ],
                 ],
-              ],
-            ),
+              ),
+      ),
     );
   }
 }

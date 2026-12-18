@@ -10,6 +10,7 @@ import '../../vocabulary/domain/vocab_entry.dart';
 import '../../vocabulary/presentation/new_words_section.dart';
 import '../data/reading_repository.dart';
 import '../domain/reading.dart';
+import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.reading;
 
@@ -29,11 +30,13 @@ class ReadingScreen extends ConsumerWidget {
         category: _category,
         title: textAsync.value?.title,
       ),
-      body: AsyncValueView(
-        value: textAsync,
-        data: (text) => text == null
-            ? const EmptyState()
-            : _ReadingSession(text: text, minutes: minutes),
+      body: ResponsiveBody(
+        child: AsyncValueView(
+          value: textAsync,
+          data: (text) => text == null
+              ? const EmptyState()
+              : _ReadingSession(text: text, minutes: minutes),
+        ),
       ),
     );
   }

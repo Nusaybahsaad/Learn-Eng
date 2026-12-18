@@ -11,6 +11,7 @@ import '../../../core/widgets/common_widgets.dart';
 import '../data/admin_repository.dart';
 import '../data/seed_data.dart';
 import '../domain/admin_entities.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// Admin module entry (FR-11.2): only reachable with role == admin.
 class AdminHomeScreen extends ConsumerWidget {
@@ -39,41 +40,43 @@ class AdminHomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (user != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                '${user.name} · ${user.email}',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.insights),
-              title: Text(l10n.adminStats),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(Routes.adminStats),
-            ),
-          ),
-          const SizedBox(height: 8),
-          const _SeedDataCard(),
-          const SizedBox(height: 12),
-          for (final e in adminEntities.where((e) => e.parentKey == null))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Card(
-                child: ListTile(
-                  leading: CircleAvatar(child: Icon(e.icon)),
-                  title: Text(e.title(l10n)),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push(Routes.adminList(e.key)),
+      body: ResponsiveBody(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (user != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  '${user.name} · ${user.email}',
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.insights),
+                title: Text(l10n.adminStats),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(Routes.adminStats),
+              ),
             ),
-        ],
+            const SizedBox(height: 8),
+            const _SeedDataCard(),
+            const SizedBox(height: 12),
+            for (final e in adminEntities.where((e) => e.parentKey == null))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Card(
+                  child: ListTile(
+                    leading: CircleAvatar(child: Icon(e.icon)),
+                    title: Text(e.title(l10n)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(Routes.adminList(e.key)),
+                  ),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -186,48 +189,50 @@ class AdminStatsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.adminStats)),
-      body: AsyncValueView(
-        value: ref.watch(adminStatsProvider),
-        onRetry: () => ref.invalidate(adminStatsProvider),
-        data: (s) {
-          final total = s.sessions.values.fold<int>(0, (a, b) => a + b);
-          final sorted = s.sessions.entries.toList()
-            ..sort((a, b) => b.value.compareTo(a.value));
-          return ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              Card(
-                child: ListTile(
-                  leading: const Icon(Icons.people_alt_rounded, size: 36),
-                  title: Text(l10n.totalUsers),
-                  trailing: Text(
-                    '${s.users}',
-                    style: Theme.of(context).textTheme.headlineSmall,
+      body: ResponsiveBody(
+        child: AsyncValueView(
+          value: ref.watch(adminStatsProvider),
+          onRetry: () => ref.invalidate(adminStatsProvider),
+          data: (s) {
+            final total = s.sessions.values.fold<int>(0, (a, b) => a + b);
+            final sorted = s.sessions.entries.toList()
+              ..sort((a, b) => b.value.compareTo(a.value));
+            return ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.people_alt_rounded, size: 36),
+                    title: Text(l10n.totalUsers),
+                    trailing: Text(
+                      '${s.users}',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                l10n.sessionsByCategory,
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 8),
-              for (final e in sorted)
-                ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: e.key.color,
-                    child: Icon(e.key.icon, color: e.key.onColor),
-                  ),
-                  title: Text(e.key.label(context)),
-                  subtitle: LinearProgressIndicator(
-                    value: total == 0 ? 0 : e.value / total,
-                    color: e.key.color,
-                  ),
-                  trailing: Text('${e.value}'),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.sessionsByCategory,
+                  style: Theme.of(context).textTheme.titleMedium,
                 ),
-            ],
-          );
-        },
+                const SizedBox(height: 8),
+                for (final e in sorted)
+                  ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: e.key.color,
+                      child: Icon(e.key.icon, color: e.key.onColor),
+                    ),
+                    title: Text(e.key.label(context)),
+                    subtitle: LinearProgressIndicator(
+                      value: total == 0 ? 0 : e.value / total,
+                      color: e.key.color,
+                    ),
+                    trailing: Text('${e.value}'),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

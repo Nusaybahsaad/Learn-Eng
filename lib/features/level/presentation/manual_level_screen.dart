@@ -8,6 +8,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../data/level_repository.dart';
 import '../domain/placement_result.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// FR-2.7: manual level selection – the six levels, Beginner first.
 /// Also used to adjust a suggested level after the test (FR-2.6).
@@ -64,22 +65,24 @@ class _ManualLevelScreenState extends ConsumerState<ManualLevelScreen> {
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.manualLevelTitle)),
-      body: RadioGroup<Level>(
-        groupValue: _selected,
-        onChanged: (v) => setState(() => _selected = v),
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          children: [
-            for (final level in Level.values)
-              RadioListTile<Level>(
-                value: level,
-                title: Text(
-                  level.label(context),
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+      body: ResponsiveBody(
+        child: RadioGroup<Level>(
+          groupValue: _selected,
+          onChanged: (v) => setState(() => _selected = v),
+          child: ListView(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            children: [
+              for (final level in Level.values)
+                RadioListTile<Level>(
+                  value: level,
+                  title: Text(
+                    level.label(context),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(level.description(context)),
                 ),
-                subtitle: Text(level.description(context)),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: SafeArea(

@@ -10,6 +10,7 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../../templates/data/template_repository.dart';
+import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.writing;
 
@@ -31,35 +32,37 @@ class WritingTopicsScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: AsyncValueView(
-        value: ref.watch(topicsProvider(TopicKind.writing)),
-        data: (topics) => topics.isEmpty
-            ? const EmptyState(icon: Icons.edit_note)
-            : ListView.separated(
-                padding: const EdgeInsets.all(16),
-                itemCount: topics.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, i) {
-                  final t = topics[i];
-                  return Card(
-                    child: ListTile(
-                      leading: Icon(_category.icon, color: _category.color),
-                      title: Text(t.text, textDirection: TextDirection.ltr),
-                      subtitle: Text(t.questionType.label(context)),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () async {
-                        final m = await showSessionDurationSheet(
-                          context,
-                          _category,
-                        );
-                        if (m != null && context.mounted) {
-                          context.push(Routes.writingPractice(t.id, m));
-                        }
-                      },
-                    ),
-                  );
-                },
-              ),
+      body: ResponsiveBody(
+        child: AsyncValueView(
+          value: ref.watch(topicsProvider(TopicKind.writing)),
+          data: (topics) => topics.isEmpty
+              ? const EmptyState(icon: Icons.edit_note)
+              : ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: topics.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 8),
+                  itemBuilder: (context, i) {
+                    final t = topics[i];
+                    return Card(
+                      child: ListTile(
+                        leading: Icon(_category.icon, color: _category.color),
+                        title: Text(t.text, textDirection: TextDirection.ltr),
+                        subtitle: Text(t.questionType.label(context)),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () async {
+                          final m = await showSessionDurationSheet(
+                            context,
+                            _category,
+                          );
+                          if (m != null && context.mounted) {
+                            context.push(Routes.writingPractice(t.id, m));
+                          }
+                        },
+                      ),
+                    );
+                  },
+                ),
+        ),
       ),
     );
   }

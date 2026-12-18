@@ -12,6 +12,7 @@ import '../../level/domain/placement_result.dart';
 import '../data/progress_repository.dart';
 import '../domain/daily_progress.dart';
 import 'daily_goal_card.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// FR-3.8: weekly hours per day, category breakdown and placement history.
 class StatsScreen extends ConsumerWidget {
@@ -22,44 +23,46 @@ class StatsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.statsTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const DailyGoalCard(),
-          SectionTitle(l10n.thisWeek),
-          AsyncValueView(
-            value: ref.watch(weekProgressProvider),
-            data: (days) => _WeekSection(days: days),
-          ),
-          SectionTitle(l10n.placementHistory),
-          AsyncValueView(
-            value: ref.watch(placementHistoryProvider),
-            data: (history) => Column(
-              children: [
-                if (history.isEmpty) const EmptyState(),
-                for (final r in history)
-                  ListTile(
-                    leading: Icon(
-                      r.method == PlacementMethod.test
-                          ? Icons.quiz_outlined
-                          : Icons.touch_app_outlined,
-                    ),
-                    title: Text(
-                      l10n.resultLevel(
-                        r.outcome == null
-                            ? '-'
-                            : (r.outcome!.code == '<A1'
-                                  ? l10n.belowA1
-                                  : r.outcome!.code),
-                        r.approvedLevel.label(context),
-                      ),
-                    ),
-                    subtitle: Text(formatDate(context, r.date)),
-                  ),
-              ],
+      body: ResponsiveBody(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const DailyGoalCard(),
+            SectionTitle(l10n.thisWeek),
+            AsyncValueView(
+              value: ref.watch(weekProgressProvider),
+              data: (days) => _WeekSection(days: days),
             ),
-          ),
-        ],
+            SectionTitle(l10n.placementHistory),
+            AsyncValueView(
+              value: ref.watch(placementHistoryProvider),
+              data: (history) => Column(
+                children: [
+                  if (history.isEmpty) const EmptyState(),
+                  for (final r in history)
+                    ListTile(
+                      leading: Icon(
+                        r.method == PlacementMethod.test
+                            ? Icons.quiz_outlined
+                            : Icons.touch_app_outlined,
+                      ),
+                      title: Text(
+                        l10n.resultLevel(
+                          r.outcome == null
+                              ? '-'
+                              : (r.outcome!.code == '<A1'
+                                    ? l10n.belowA1
+                                    : r.outcome!.code),
+                          r.approvedLevel.label(context),
+                        ),
+                      ),
+                      subtitle: Text(formatDate(context, r.date)),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
