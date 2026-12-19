@@ -4,6 +4,19 @@ import '../../../core/data/data_repository.dart';
 import '../../../core/enums/level.dart';
 import '../../../core/utils/formatters.dart';
 
+/// Whether a reading text is a story or an article (shown as a badge).
+enum ReadingKind {
+  story,
+  article;
+
+  static ReadingKind? fromName(String? name) {
+    for (final k in values) {
+      if (k.name == name) return k;
+    }
+    return null;
+  }
+}
+
 /// `ReadingText` entity – added by the Admin (FR-11.9).
 class ReadingText {
   const ReadingText({
@@ -11,12 +24,16 @@ class ReadingText {
     required this.title,
     required this.body,
     required this.level,
+    this.kind,
   });
 
   final String id;
   final String title;
   final String body;
   final Level level;
+
+  /// `null` when the text is not labelled as a story or an article.
+  final ReadingKind? kind;
 
   int get wordCount =>
       body.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).length;
@@ -26,6 +43,7 @@ class ReadingText {
     title: m['title'] as String? ?? '',
     body: m['body'] as String? ?? '',
     level: Level.fromId(m['levelId'] as String?) ?? Level.a1,
+    kind: ReadingKind.fromName(m['kind'] as String?),
   );
 }
 

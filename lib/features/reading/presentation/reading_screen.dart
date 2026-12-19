@@ -10,6 +10,7 @@ import '../../vocabulary/domain/vocab_entry.dart';
 import '../../vocabulary/presentation/new_words_section.dart';
 import '../data/reading_repository.dart';
 import '../domain/reading.dart';
+import 'reading_kind_badge.dart';
 import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.reading;
@@ -74,6 +75,10 @@ class _ReadingSessionState extends ConsumerState<_ReadingSession> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (widget.text.kind case final kind?) ...[
+                    ReadingKindBadge(kind: kind),
+                    const SizedBox(height: 8),
+                  ],
                   Text(widget.text.title, style: theme.textTheme.headlineSmall),
                   const SizedBox(height: 12),
                   SelectableText(

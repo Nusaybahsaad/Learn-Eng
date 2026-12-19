@@ -340,6 +340,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tapWordHint => 'تلميح: اضغط مطولًا على كلمة في النص لإضافتها.';
 
   @override
+  String get readingKindStory => 'قصة';
+
+  @override
+  String get readingKindArticle => 'مقال';
+
+  @override
   String wordsCount(int count) {
     return '$count كلمة';
   }

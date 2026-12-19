@@ -111,6 +111,8 @@
   "shortDescription": "وصف قصير (جملة مثال أو ملاحظة)",
   "noWordsYet": "لم تسجل كلمات بعد",
   "tapWordHint": "تلميح: اضغط مطولًا على كلمة في النص لإضافتها.",
+  "readingKindStory": "قصة",
+  "readingKindArticle": "مقال",
   "wordsCount": "{count} كلمة",
 
   "listeningOptionA": "مشاهدة فيديو من التطبيق",

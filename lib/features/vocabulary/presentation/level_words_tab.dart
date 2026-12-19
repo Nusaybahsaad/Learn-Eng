@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/enums/category.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/async_value_view.dart';
+import '../../../core/widgets/speak_button.dart';
 import '../../level/data/level_repository.dart';
 import '../data/level_words_repository.dart';
 import '../data/vocab_repository.dart';
@@ -96,15 +97,20 @@ class _WordTile extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
-      trailing: word.partsOfSpeech.isEmpty
-          ? null
-          : Text(
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (word.partsOfSpeech.isNotEmpty)
+            Text(
               word.partsOfSpeech.join(' · '),
               style: theme.textTheme.labelSmall?.copyWith(
                 color: _category.color,
                 fontWeight: FontWeight.bold,
               ),
             ),
+          SpeakButton(text: word.word, color: _category.color),
+        ],
+      ),
     );
   }
 }
@@ -162,12 +168,20 @@ class _WordDetails extends ConsumerWidget {
       controller: controller,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
       children: [
-        Text(
-          word.word,
+        Row(
           textDirection: TextDirection.ltr,
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          children: [
+            Expanded(
+              child: Text(
+                word.word,
+                textDirection: TextDirection.ltr,
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            SpeakButton(text: word.word, color: _category.color, size: 32),
+          ],
         ),
         const SizedBox(height: 4),
         Text(
@@ -218,10 +232,18 @@ class _WordDetails extends ConsumerWidget {
         if (word.example.isNotEmpty)
           section(
             l10n.wordExample,
-            Text(
-              '“${word.example}”',
+            Row(
               textDirection: TextDirection.ltr,
-              style: const TextStyle(fontStyle: FontStyle.italic),
+              children: [
+                Expanded(
+                  child: Text(
+                    '“${word.example}”',
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(fontStyle: FontStyle.italic),
+                  ),
+                ),
+                SpeakButton(text: word.example, color: _category.color),
+              ],
             ),
           ),
         const SizedBox(height: 24),

@@ -121,6 +121,8 @@
   "shortDescription": "Short description (example or note)",
   "noWordsYet": "No words recorded yet",
   "tapWordHint": "Tip: long-press a word in the text to add it.",
+  "readingKindStory": "Story",
+  "readingKindArticle": "Article",
   "wordsCount": "{count} words",
   "@wordsCount": { "placeholders": { "count": { "type": "int" } } },
 

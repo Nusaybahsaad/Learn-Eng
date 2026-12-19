@@ -149,7 +149,10 @@ class _StarterRow extends ConsumerWidget {
       textDirection: TextDirection.ltr,
       child: ListTile(
         dense: true,
-        leading: Checkbox(value: used, onChanged: (_) => toggle()),
+        // When picking, the trailing circle already shows the choice.
+        leading: onPick != null
+            ? null
+            : Checkbox(value: used, onChanged: (_) => toggle()),
         title: Text(text, style: Theme.of(context).textTheme.bodyLarge),
         trailing: onPick == null
             ? null

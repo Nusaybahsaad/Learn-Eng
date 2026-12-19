@@ -7,6 +7,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/common_widgets.dart';
+import '../../../core/widgets/speak_button.dart';
 import '../../lessons/presentation/exercise_player.dart';
 import '../../lessons/presentation/lesson_screen.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
@@ -202,7 +203,11 @@ class _ReviewDeckState extends State<_ReviewDeck> {
             flipped: _flipped,
             onTap: () => setState(() => _flipped = !_flipped),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 8),
+          Center(
+            child: SpeakButton(text: w.word, color: _category.color, size: 36),
+          ),
+          const SizedBox(height: 16),
           if (_flipped)
             Row(
               children: [

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/widgets/common_widgets.dart';
+import '../../../core/widgets/speak_button.dart';
 import '../data/vocab_repository.dart';
 import '../domain/vocab_entry.dart';
 
@@ -72,24 +73,30 @@ class VocabTile extends ConsumerWidget {
         ].join('\n'),
       ),
       isThreeLine: entry.description.isNotEmpty,
-      trailing: PopupMenuButton<String>(
-        onSelected: (v) async {
-          final repo = ref.read(vocabRepositoryProvider);
-          if (v == 'edit') {
-            final updated = await showWordDialog(context, initial: entry);
-            if (updated != null) await repo.update(updated);
-          } else if (v == 'delete') {
-            final ok = await showConfirmDialog(
-              context,
-              message: l10n.deleteConfirm,
-              destructive: true,
-            );
-            if (ok) await repo.delete(entry.id);
-          }
-        },
-        itemBuilder: (_) => [
-          PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
-          PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SpeakButton(text: entry.word, color: color),
+          PopupMenuButton<String>(
+            onSelected: (v) async {
+              final repo = ref.read(vocabRepositoryProvider);
+              if (v == 'edit') {
+                final updated = await showWordDialog(context, initial: entry);
+                if (updated != null) await repo.update(updated);
+              } else if (v == 'delete') {
+                final ok = await showConfirmDialog(
+                  context,
+                  message: l10n.deleteConfirm,
+                  destructive: true,
+                );
+                if (ok) await repo.delete(entry.id);
+              }
+            },
+            itemBuilder: (_) => [
+              PopupMenuItem(value: 'edit', child: Text(l10n.edit)),
+              PopupMenuItem(value: 'delete', child: Text(l10n.delete)),
+            ],
+          ),
         ],
       ),
     );

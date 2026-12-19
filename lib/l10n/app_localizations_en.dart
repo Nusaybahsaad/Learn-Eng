@@ -343,6 +343,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapWordHint => 'Tip: long-press a word in the text to add it.';
 
   @override
+  String get readingKindStory => 'Story';
+
+  @override
+  String get readingKindArticle => 'Article';
+
+  @override
   String wordsCount(int count) {
     return '$count words';
   }

@@ -9,6 +9,7 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../../study_timer/presentation/session_duration_sheet.dart';
 import '../data/reading_repository.dart';
+import 'reading_kind_badge.dart';
 import '../../../core/widgets/responsive.dart';
 
 const _category = LearningCategory.reading;
@@ -46,10 +47,22 @@ class ReadingListScreen extends ConsumerWidget {
                       child: ListTile(
                         leading: Icon(_category.icon, color: _category.color),
                         title: Text(t.title),
-                        subtitle: Text(
-                          t.body,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (t.kind case final kind?)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 4,
+                                ),
+                                child: ReadingKindBadge(kind: kind),
+                              ),
+                            Text(
+                              t.body,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
                         ),
                         trailing: Text(l10n.wordsCount(t.wordCount)),
                         onTap: () async {

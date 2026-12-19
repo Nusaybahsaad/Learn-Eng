@@ -710,6 +710,18 @@ abstract class AppLocalizations {
   /// **'Tip: long-press a word in the text to add it.'**
   String get tapWordHint;
 
+  /// No description provided for @readingKindStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get readingKindStory;
+
+  /// No description provided for @readingKindArticle.
+  ///
+  /// In en, this message translates to:
+  /// **'Article'**
+  String get readingKindArticle;
+
   /// No description provided for @wordsCount.
   ///
   /// In en, this message translates to:

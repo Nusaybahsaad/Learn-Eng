@@ -1,5 +1,6 @@
 import '../../../core/enums/level.dart';
 import '../domain/reading.dart';
+import 'builtin_story_texts.dart';
 
 /// Reading texts that ship with the app, so every level has texts without
 /// seeding and offline. Texts the Admin adds in Firestore are listed after
@@ -310,6 +311,9 @@ final List<ReadingText> builtinReadingTexts = [
         'process, and seek out real conversations rather than relying '
         'solely on textbooks.',
   ),
+
+  // Stories and articles from the A1–B2 book, after the texts above.
+  ...builtinStoryTexts,
 ];
 
 /// Built-in texts of [level], in order.
