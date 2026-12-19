@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_tts/flutter_tts.dart';
+import 'package:flutter_tts_heyteacher/flutter_tts_heyteacher.dart';
 
 /// TtsService component – reads English words / sentences aloud with the
 /// device text-to-speech engine (works offline, no API key).

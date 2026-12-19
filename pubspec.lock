@@ -424,14 +424,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.1.1"
-  flutter_tts:
+  flutter_tts_heyteacher:
     dependency: "direct main"
     description:
-      name: flutter_tts
-      sha256: ce5eb209b40e95f2f4a1397116c87ab2fcdff32257d04ed7a764e75894c03775
+      name: flutter_tts_heyteacher
+      sha256: "7c0d0437bcb4361a3c0ea780cf66632d5bd9285eb71b6dbead53c68867171032"
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.5"
+    version: "4.2.8"
   flutter_web_plugins:
     dependency: transitive
     description: flutter

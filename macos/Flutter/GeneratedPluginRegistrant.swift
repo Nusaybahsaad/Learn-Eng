@@ -15,7 +15,7 @@ import firebase_core
 import firebase_storage
 import flutter_local_notifications
 import flutter_timezone
-import flutter_tts
+import flutter_tts_heyteacher
 import google_sign_in_ios
 import just_audio
 import record_darwin
