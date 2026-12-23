@@ -55,8 +55,6 @@ abstract final class Routes {
   static const myWordsReview = '/vocabulary/review';
   static String lesson(String id, int minutes) => '/lesson/$id?m=$minutes';
 
-  static const beginner = '/beginner';
-
   /// "How do I learn?" guide.
   static const howToLearn = '/how-to-learn';
 

@@ -21,9 +21,9 @@ const allGrammarRules = <GrammarRule>[
   ...grammarRulesC1,
 ];
 
-/// Rules of a single level. Beginners study the A1 set.
+/// Rules of a single level.
 List<GrammarRule> grammarRulesFor(Level level) => switch (level) {
-  Level.beginner || Level.a1 => grammarRulesA1,
+  Level.a1 => grammarRulesA1,
   Level.a2 => grammarRulesA2,
   Level.b1 => grammarRulesB1,
   Level.b2 => grammarRulesB2,

@@ -27,9 +27,7 @@ class _LevelWordsTabState extends ConsumerState<LevelWordsTab> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final level = LevelWordsRepository.listLevelFor(
-      ref.watch(currentLevelProvider),
-    );
+    final level = ref.watch(currentLevelProvider);
     return AsyncValueView(
       value: ref.watch(levelWordsProvider),
       data: (all) {

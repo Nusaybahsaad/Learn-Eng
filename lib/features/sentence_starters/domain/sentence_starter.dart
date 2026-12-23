@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/enums/level.dart';
 
 /// The four sections of the "Sentence Starters" guide. A1 and A2 share one
-/// section, and beginners study it as well.
+/// section.
 enum StarterLevel {
   a1a2('a1a2', 'A1–A2', 'مبتدئ وأساسي', Color(0xFF3F9AE8)),
   b1('b1', 'B1', 'متوسط', Color(0xFFF28C38)),
@@ -18,7 +18,7 @@ enum StarterLevel {
   final Color color;
 
   static StarterLevel forLevel(Level level) => switch (level) {
-    Level.beginner || Level.a1 || Level.a2 => a1a2,
+    Level.a1 || Level.a2 => a1a2,
     Level.b1 => b1,
     Level.b2 => b2,
     Level.c1 => c1,

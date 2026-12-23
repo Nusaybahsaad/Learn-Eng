@@ -269,7 +269,7 @@ abstract class AppLocalizations {
   /// No description provided for @chooseManuallyDesc.
   ///
   /// In en, this message translates to:
-  /// **'Pick the level that suits you from Beginner to C1.'**
+  /// **'Pick the level that suits you from A1 to C1.'**
   String get chooseManuallyDesc;
 
   /// No description provided for @placementTestTitle.
@@ -331,18 +331,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose your level'**
   String get manualLevelTitle;
-
-  /// No description provided for @levelBeginner.
-  ///
-  /// In en, this message translates to:
-  /// **'Beginner'**
-  String get levelBeginner;
-
-  /// No description provided for @levelBeginnerDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Letters, numbers and basic words (before A1)'**
-  String get levelBeginnerDesc;
 
   /// No description provided for @levelA1Desc.
   ///
@@ -463,18 +451,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What do you want to practice?'**
   String get categoriesTitle;
-
-  /// No description provided for @beginnerPath.
-  ///
-  /// In en, this message translates to:
-  /// **'Beginner path'**
-  String get beginnerPath;
-
-  /// No description provided for @beginnerPathDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Letters → Numbers → Basic words'**
-  String get beginnerPathDesc;
 
   /// No description provided for @navHome.
   ///
@@ -811,6 +787,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open video on YouTube'**
   String get openVideoOnYoutube;
+
+  /// No description provided for @listeningAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get listeningAll;
+
+  /// No description provided for @accentAmerican.
+  ///
+  /// In en, this message translates to:
+  /// **'American channel'**
+  String get accentAmerican;
+
+  /// No description provided for @accentBritish.
+  ///
+  /// In en, this message translates to:
+  /// **'British channel'**
+  String get accentBritish;
+
+  /// No description provided for @openPlaylistOnYoutube.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the full playlist on YouTube'**
+  String get openPlaylistOnYoutube;
+
+  /// No description provided for @playlistVideosCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} videos'**
+  String playlistVideosCount(int count);
 
   /// No description provided for @externalPlayerHint.
   ///
@@ -1172,24 +1178,6 @@ abstract class AppLocalizations {
   /// **'Play pronunciation'**
   String get playAudio;
 
-  /// No description provided for @stageLetters.
-  ///
-  /// In en, this message translates to:
-  /// **'Letters'**
-  String get stageLetters;
-
-  /// No description provided for @stageNumbers.
-  ///
-  /// In en, this message translates to:
-  /// **'Numbers'**
-  String get stageNumbers;
-
-  /// No description provided for @stageWords.
-  ///
-  /// In en, this message translates to:
-  /// **'Basic words'**
-  String get stageWords;
-
   /// No description provided for @stageLocked.
   ///
   /// In en, this message translates to:
@@ -1207,12 +1195,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed'**
   String get completed;
-
-  /// No description provided for @beginnerFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'You finished the beginner level! Retake the test or move to A1.'**
-  String get beginnerFinished;
 
   /// No description provided for @moveToA1.
   ///
@@ -1433,7 +1415,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminLessons.
   ///
   /// In en, this message translates to:
-  /// **'Lessons (Grammar, Vocabulary, Beginner…)'**
+  /// **'Lessons (Grammar, Vocabulary…)'**
   String get adminLessons;
 
   /// No description provided for @adminExercises.
@@ -1567,12 +1549,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sentence starters / helper phrases (one per line)'**
   String get fieldStarters;
-
-  /// No description provided for @fieldStage.
-  ///
-  /// In en, this message translates to:
-  /// **'Beginner stage'**
-  String get fieldStage;
 
   /// No description provided for @fieldContent.
   ///

@@ -13,7 +13,7 @@ class SeedData {
 
   final DataRepository _data;
 
-  static const _levels = ['beginner', 'a1', 'a2', 'b1', 'b2', 'c1'];
+  static const _levels = ['a1', 'a2', 'b1', 'b2', 'c1'];
 
   /// Writes all test documents in one batch (well under the 500-write cap).
   Future<int> seed() async {
@@ -53,11 +53,6 @@ class SeedData {
 
   Map<String, Json> _readingTexts() {
     const texts = {
-      'beginner': (
-        'My Cat',
-        'I have a cat. Her name is Lulu. She is small and white. '
-            'She likes milk. She sleeps on my bed. I love my cat.',
-      ),
       'a1': (
         'My Family',
         'My name is Sara. I live in a small house with my family. '
@@ -122,17 +117,10 @@ class SeedData {
 
   // -------------------------------------------------------------- Listening
 
-  /// Public BBC Learning English clips (beginner levels) and TED talks
+  /// Public BBC Learning English clips (lower levels) and TED talks
   /// (upper levels). All are public and embeddable on YouTube.
   Map<String, Json> _videos() {
     const videos = [
-      (
-        'beginner',
-        'https://www.youtube.com/watch?v=EbE5Yk0IGW8',
-        'Fun vs Funny - English In A Minute',
-        'A one-minute BBC lesson on the difference between "fun" and '
-            '"funny", with clear and slow pronunciation.',
-      ),
       (
         'a1',
         'https://www.youtube.com/watch?v=tFirN40-6mY',
@@ -185,18 +173,6 @@ class SeedData {
   Map<String, Json> _topics() {
     // level -> (writing topic, speaking topic)
     const topics = {
-      'beginner': (
-        (
-          'description',
-          'Write about your favourite colour.',
-          ['My favourite colour is ...', 'I like it because ...'],
-        ),
-        (
-          'description',
-          'Say your name and your age.',
-          ['My name is ...', 'I am ... years old.'],
-        ),
-      ),
       'a1': (
         (
           'description',
@@ -321,7 +297,6 @@ class SeedData {
       required String category,
       required String title,
       required String content,
-      String? stage,
       int order = 0,
       List<Json> exercises = const [],
     }) {
@@ -329,7 +304,6 @@ class SeedData {
       result['${FirestorePaths.lessons}/$lessonId'] = {
         'categoryId': category,
         'levelId': level,
-        'stage': stage,
         'title': title,
         'content': content,
         'audioUrl': null,
@@ -373,70 +347,6 @@ class SeedData {
       'definition': definition,
       'example': example,
     };
-
-    // ---- Beginner stages ----
-    lesson(
-      'beginner_letters',
-      level: 'beginner',
-      category: 'vocabulary',
-      stage: 'letters',
-      title: 'الحروف الإنجليزية (A–Z)',
-      content:
-          'A a  B b  C c  D d  E e  F f  G g  H h  I i  J j  K k  L l  M m\n'
-          'N n  O o  P p  Q q  R r  S s  T t  U u  V v  W w  X x  Y y  Z z\n\n'
-          'Vowels: A, E, I, O, U',
-      exercises: [
-        mc('Which letter comes after "C"?', ['B', 'D', 'E'], 'D'),
-        mc('Which one is a vowel?', ['B', 'K', 'E'], 'E'),
-        card('a', 'A'),
-      ],
-    );
-    lesson(
-      'beginner_numbers',
-      level: 'beginner',
-      category: 'vocabulary',
-      stage: 'numbers',
-      order: 1,
-      title: 'الأرقام من 1 إلى 10',
-      content:
-          '1 one   2 two   3 three   4 four   5 five\n'
-          '6 six   7 seven   8 eight   9 nine   10 ten',
-      exercises: [
-        card('3', 'three'),
-        card('7', 'seven'),
-        mc('What is "5" in English?', ['four', 'five', 'six'], 'five'),
-      ],
-    );
-    lesson(
-      'beginner_words',
-      level: 'beginner',
-      category: 'vocabulary',
-      stage: 'words',
-      order: 2,
-      title: 'كلمات يومية',
-      content:
-          'apple – تفاحة\nbook – كتاب\nhouse – بيت\nwater – ماء\n'
-          'cat – قطة\nsun – شمس',
-      exercises: [
-        card(
-          'book',
-          'كتاب',
-          partOfSpeech: 'Noun',
-          definition: 'a set of printed pages that you read',
-          collocations: ['read a book', 'a good book'],
-          example: 'This is my English book.',
-        ),
-        card(
-          'water',
-          'ماء',
-          partOfSpeech: 'Noun',
-          definition: 'the clear liquid that we drink',
-          collocations: ['a glass of water', 'drink water'],
-          example: 'Can I have some water, please?',
-        ),
-        mc('"قطة" in English is:', ['dog', 'cat', 'cow'], 'cat'),
-      ],
-    );
 
     // ---- Vocabulary ----
     lesson(

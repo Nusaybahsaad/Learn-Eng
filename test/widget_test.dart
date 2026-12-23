@@ -21,8 +21,8 @@ void main() {
   });
 
   group('Placement', () {
-    test('below A1 suggests Beginner (FR-2.5)', () {
-      expect(PlacementOutcome.belowA1.suggestedLevel, Level.beginner);
+    test('below A1 suggests A1 (FR-2.5)', () {
+      expect(PlacementOutcome.belowA1.suggestedLevel, Level.a1);
       expect(PlacementOutcome.c2.suggestedLevel, Level.c1);
     });
   });

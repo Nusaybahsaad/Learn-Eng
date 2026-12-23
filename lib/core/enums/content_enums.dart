@@ -46,24 +46,6 @@ enum QuestionType {
   }
 }
 
-/// Beginner level stages (FR-12.2).
-enum BeginnerStage {
-  letters,
-  numbers,
-  words;
-
-  static BeginnerStage? fromName(String? n) => _byName(values, n);
-
-  String label(BuildContext context) {
-    final l = context.l10n;
-    return switch (this) {
-      letters => l.stageLetters,
-      numbers => l.stageNumbers,
-      words => l.stageWords,
-    };
-  }
-}
-
 /// Exercise types (FR-10.1 / FR-10.2).
 enum ExerciseType {
   multipleChoice,

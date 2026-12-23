@@ -7,7 +7,6 @@ import '../../features/admin/presentation/admin_home_screen.dart';
 import '../../features/admin/presentation/admin_list_screen.dart';
 import '../../features/auth/data/auth_repository.dart';
 import '../../features/auth/presentation/login_screen.dart';
-import '../../features/beginner/presentation/beginner_screen.dart';
 import '../../features/grammar/presentation/grammar_rule_screen.dart';
 import '../../features/grammar/presentation/grammar_screen.dart';
 import '../../features/guide_articles/presentation/articles_screen.dart';
@@ -216,7 +215,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
 
-      // ---- Grammar / Vocabulary / Lessons / Beginner ----
+      // ---- Grammar / Vocabulary / Lessons ----
       GoRoute(path: Routes.grammar, builder: (_, _) => const GrammarScreen()),
       GoRoute(
         path: '/grammar/rule/:id',
@@ -240,7 +239,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           minutes: _minutes(s),
         ),
       ),
-      GoRoute(path: Routes.beginner, builder: (_, _) => const BeginnerScreen()),
       GoRoute(
         path: Routes.howToLearn,
         builder: (_, _) => const HowToLearnScreen(),

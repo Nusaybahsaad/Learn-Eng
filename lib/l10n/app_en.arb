@@ -1,7 +1,6 @@
 {
   "@@locale": "en",
   "appTitle": "Learn English",
-
   "save": "Save",
   "cancel": "Cancel",
   "delete": "Delete",
@@ -19,21 +18,34 @@
   "emptyList": "Nothing here yet",
   "deleteConfirm": "Are you sure you want to delete this?",
   "minutesShort": "{count} min",
-  "@minutesShort": { "placeholders": { "count": { "type": "int" } } },
+  "@minutesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hoursMinutes": "{hours}h {minutes}m",
-  "@hoursMinutes": { "placeholders": { "hours": { "type": "int" }, "minutes": { "type": "int" } } },
-
+  "@hoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "loginSubtitle": "Learn English step by step, at your own level.",
   "signInWithGoogle": "Sign in with Google",
   "signInWithApple": "Sign in with Apple",
   "signInFailed": "Sign-in failed. Please try again.",
-
   "levelSetupTitle": "Determine your level",
   "levelSetupSubtitle": "Choose how you want to set your English level.",
   "takePlacementTest": "Take the placement test (EF SET)",
   "takePlacementTestDesc": "A free CEFR test for reading and listening. The result appears instantly.",
   "chooseManually": "Choose my level manually",
-  "chooseManuallyDesc": "Pick the level that suits you from Beginner to C1.",
+  "chooseManuallyDesc": "Pick the level that suits you from A1 to C1.",
   "placementTestTitle": "Placement test",
   "placementTestInstructions": "Tap \"Start the test\" to open efset.org in your browser. When you finish, come back here and select the CEFR level you got.",
   "startTest": "Start the test",
@@ -41,12 +53,16 @@
   "belowA1": "Below A1",
   "suggestedLevel": "Suggested level",
   "suggestedLevelMsg": "Based on your result we suggest: {level}. You can confirm it or change it.",
-  "@suggestedLevelMsg": { "placeholders": { "level": { "type": "String" } } },
+  "@suggestedLevelMsg": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "confirmLevel": "Confirm level",
   "changeLevel": "Change level",
   "manualLevelTitle": "Choose your level",
-  "levelBeginner": "Beginner",
-  "levelBeginnerDesc": "Letters, numbers and basic words (before A1)",
   "levelA1Desc": "Basic everyday phrases",
   "levelA2Desc": "Simple routine conversations",
   "levelB1Desc": "Handle most daily situations",
@@ -57,45 +73,77 @@
   "retakeTest": "Retake the placement test",
   "retakeHint": "Does your level feel easy? Retake the test to move up.",
   "resultLevel": "Result: {result} → Approved: {approved}",
-  "@resultLevel": { "placeholders": { "result": { "type": "String" }, "approved": { "type": "String" } } },
+  "@resultLevel": {
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "approved": {
+        "type": "String"
+      }
+    }
+  },
   "levelUpdated": "Your level was updated",
-
   "dailyGoalTitle": "Daily study goal",
   "dailyGoalSubtitle": "How many hours do you want to study every day?",
   "hoursPerDay": "{value} h / day",
-  "@hoursPerDay": { "placeholders": { "value": { "type": "String" } } },
-
+  "@hoursPerDay": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "homeGreeting": "Hello, {name} 👋",
-  "@homeGreeting": { "placeholders": { "name": { "type": "String" } } },
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "todayGoal": "Today's goal",
   "doneToday": "Done: {value}",
-  "@doneToday": { "placeholders": { "value": { "type": "String" } } },
+  "@doneToday": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "remaining": "Left: {value}",
-  "@remaining": { "placeholders": { "value": { "type": "String" } } },
+  "@remaining": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "goalReached": "Daily goal reached 🎉",
   "categoriesTitle": "What do you want to practice?",
-  "beginnerPath": "Beginner path",
-  "beginnerPathDesc": "Letters → Numbers → Basic words",
-
   "navHome": "Home",
   "navGuide": "Guide",
   "navArticles": "Articles",
   "navStats": "Statistics",
   "navSettings": "Settings",
-
   "catReading": "Reading",
   "catWriting": "Writing",
   "catListening": "Listening",
   "catSpeaking": "Speaking",
   "catGrammar": "Grammar",
   "catVocabulary": "Vocabulary",
-
   "sessionDurationTitle": "Session duration",
   "sessionDurationSubtitle": "How long do you want to practice?",
   "customMinutes": "Custom (minutes)",
   "startSession": "Start",
   "timeRemaining": "Remaining {time}",
-  "@timeRemaining": { "placeholders": { "time": { "type": "String" } } },
+  "@timeRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "pause": "Pause",
   "resume": "Resume",
   "endSession": "End session",
@@ -106,11 +154,16 @@
   "notifBody": "Great job! Your study session is over.",
   "notifChannelName": "Study sessions",
   "sessionSaved": "Session saved: {minutes} min",
-  "@sessionSaved": { "placeholders": { "minutes": { "type": "int" } } },
+  "@sessionSaved": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "leaveSessionTitle": "Leave the session?",
   "leaveSessionBody": "The time you studied so far will be saved.",
   "leave": "Leave",
-
   "readingTexts": "Reading texts",
   "readingHistory": "Reading history",
   "newWords": "New words",
@@ -124,8 +177,13 @@
   "readingKindStory": "Story",
   "readingKindArticle": "Article",
   "wordsCount": "{count} words",
-  "@wordsCount": { "placeholders": { "count": { "type": "int" } } },
-
+  "@wordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "listeningOptionA": "Watch an in-app video",
   "listeningOptionADesc": "Videos chosen for your level",
   "listeningOptionB": "Log an external video",
@@ -139,10 +197,27 @@
   "externalVideo": "External video",
   "listenTimeHint": "Listening time is counted only while the video is playing.",
   "noVideosForLevel": "No videos for your level ({level}) yet.",
-  "@noVideosForLevel": { "placeholders": { "level": { "type": "String" } } },
+  "@noVideosForLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "openVideoOnYoutube": "Open video on YouTube",
+  "listeningAll": "All",
+  "accentAmerican": "American channel",
+  "accentBritish": "British channel",
+  "openPlaylistOnYoutube": "Open the full playlist on YouTube",
+  "playlistVideosCount": "{count} videos",
+  "@playlistVideosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "externalPlayerHint": "The in-app player is not supported on this device. The video opens in YouTube and the timer starts — pause it when you stop watching.",
-
   "writingTopics": "Writing topics",
   "writingHistory": "Writing history",
   "writeYourAnswer": "Write your answer here...",
@@ -151,19 +226,40 @@
   "showTemplates": "Show templates",
   "challengeTitle": "\"Use the template\" challenge",
   "challengeBody": "Try to use {count} templates in your answer today!",
-  "@challengeBody": { "placeholders": { "count": { "type": "int" } } },
+  "@challengeBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "acceptChallenge": "Accept",
   "submitAnswer": "Submit for correction",
   "correcting": "Correcting...",
   "correctionResult": "Correction result",
   "errorsCount": "{count} errors",
-  "@errorsCount": { "placeholders": { "count": { "type": "int" } } },
+  "@errorsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "spelling": "Spelling",
   "grammar": "Grammar",
   "style": "Style",
   "score": "Score",
   "templatesUsed": "Templates used: {used} / {target}",
-  "@templatesUsed": { "placeholders": { "used": { "type": "int" }, "target": { "type": "int" } } },
+  "@templatesUsed": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "pendingCorrection": "No connection. Your answer was saved and will be corrected automatically when you are back online.",
   "noErrors": "No errors found 👏",
   "suggestion": "Suggestion",
@@ -171,7 +267,6 @@
   "statusPending": "Waiting for correction",
   "statusCorrected": "Corrected",
   "writeSomethingFirst": "Write your answer first",
-
   "speakingTopics": "Speaking topics",
   "startRecording": "Start recording",
   "stopRecording": "Stop",
@@ -181,23 +276,46 @@
   "recordingSaved": "Recording saved",
   "selfAssessHint": "Listen to your recording and evaluate yourself.",
   "recording": "Recording...",
-
   "lessons": "Lessons",
   "startExercises": "Start exercises",
   "check": "Check",
   "correctAnswer": "Correct! ✅",
   "wrongAnswer": "Correct answer: {answer}",
-  "@wrongAnswer": { "placeholders": { "answer": { "type": "String" } } },
+  "@wrongAnswer": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
   "resultTitle": "Result",
   "resultScore": "{correct} of {total} correct",
-  "@resultScore": { "placeholders": { "correct": { "type": "int" }, "total": { "type": "int" } } },
+  "@resultScore": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "noExercises": "This lesson has no exercises yet",
   "flashcards": "Flashcards",
   "myWords": "My words",
   "reviewMyWords": "Review as flashcards",
   "levelWordList": "Word list",
   "levelWordsHeader": "Oxford {level} words · {count}",
-  "@levelWordsHeader": { "placeholders": { "level": { "type": "String" }, "count": { "type": "int" } } },
+  "@levelWordsHeader": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "wordDefinition": "Definition",
   "wordCollocations": "Collocations",
   "wordExample": "Example",
@@ -210,30 +328,27 @@
   "typeAnswer": "Type your answer",
   "tapWordsToBuild": "Tap the words in the right order",
   "playAudio": "Play pronunciation",
-
-  "stageLetters": "Letters",
-  "stageNumbers": "Numbers",
-  "stageWords": "Basic words",
   "stageLocked": "Finish the previous stage first",
   "markComplete": "Mark as completed",
   "completed": "Completed",
-  "beginnerFinished": "You finished the beginner level! Retake the test or move to A1.",
   "moveToA1": "Move to A1",
-
   "guideTitle": "Learning guide",
   "allFilter": "All",
   "guideTips": "Tips",
   "guideMethods": "Learning methods",
-
   "articlesTitle": "Articles",
   "myLevelOnly": "My level only",
-
   "statsTitle": "Statistics",
   "thisWeek": "This week",
   "totalThisWeek": "Total this week: {value}",
-  "@totalThisWeek": { "placeholders": { "value": { "type": "String" } } },
+  "@totalThisWeek": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "byCategory": "By category (this week)",
-
   "settingsTitle": "Settings",
   "language": "Language",
   "appearance": "Appearance",
@@ -244,7 +359,6 @@
   "logout": "Log out",
   "deleteAccount": "Delete account",
   "deleteAccountConfirm": "All your data (logs, answers, recordings) will be permanently deleted. Continue?",
-
   "adminTitle": "Content management",
   "adminStats": "Usage statistics",
   "seedDataTitle": "Test data",
@@ -252,7 +366,13 @@
   "seedDataAdd": "Add data",
   "seedDataDelete": "Delete data",
   "seedDataAdded": "Added {count} test items",
-  "@seedDataAdded": { "placeholders": { "count": { "type": "int" } } },
+  "@seedDataAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "seedDataDeleted": "Test data deleted",
   "seedDataDeleteConfirm": "Only the test content will be deleted; content you added yourself is not affected. Continue?",
   "totalUsers": "Total users",
@@ -261,7 +381,7 @@
   "adminVideos": "Listening videos",
   "adminTopics": "Writing & speaking topics",
   "adminTemplates": "General templates",
-  "adminLessons": "Lessons (Grammar, Vocabulary, Beginner…)",
+  "adminLessons": "Lessons (Grammar, Vocabulary…)",
   "adminExercises": "Exercises",
   "adminGuideTips": "Guide tips",
   "adminArticles": "Articles",
@@ -274,7 +394,6 @@
   "newItem": "New item",
   "filterByLevel": "Level",
   "any": "Any",
-
   "fieldTitle": "Title",
   "fieldBody": "Text",
   "fieldLevel": "Level",
@@ -285,7 +404,6 @@
   "fieldTopicText": "Topic / question",
   "fieldTemplateText": "Template text",
   "fieldStarters": "Sentence starters / helper phrases (one per line)",
-  "fieldStage": "Beginner stage",
   "fieldContent": "Content",
   "fieldAudio": "Pronunciation audio",
   "fieldType": "Type",
@@ -300,7 +418,6 @@
   "fieldOrder": "Order",
   "fieldTipCategory": "Classification",
   "fieldLesson": "Lesson",
-
   "kindWriting": "Writing",
   "kindSpeaking": "Speaking",
   "qtOpinion": "Opinion",
@@ -313,7 +430,6 @@
   "exFillBlank": "Fill in the blank",
   "exReorder": "Reorder the sentence",
   "exFlashcard": "Flashcard",
-
   "howToLearnButton": "How do I learn?",
   "howToLearnTitle": "How to learn",
   "howToLearnGotIt": "Got it, let's start",
@@ -353,8 +469,12 @@
   "grammarRuleOf": "Rule {number} of {total}",
   "@grammarRuleOf": {
     "placeholders": {
-      "number": { "type": "int" },
-      "total": { "type": "int" }
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "loadingTooLong": "This is taking longer than usual.",
@@ -370,11 +490,25 @@
   "startersSearch": "Search a starter or topic",
   "startersLevelSummary": "{topics} topics · {count} starters",
   "@startersLevelSummary": {
-    "placeholders": {"topics": {"type": "int"}, "count": {"type": "int"}}
+    "placeholders": {
+      "topics": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "startersUsedCount": "Used {used} of {total} ✓",
   "@startersUsedCount": {
-    "placeholders": {"used": {"type": "int"}, "total": {"type": "int"}}
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "starterTemplatesIntro": "10 ready templates that chain starters into one structure for speaking and writing. Each step suggests starters by level. Speaking templates work for writing too, and vice versa.",
   "startersModelsIntro": "Read the model aloud, then write one like it with your own ideas. Coloured words are sentence starters; try to use at least 5 in a text on another topic.",
@@ -389,14 +523,19 @@
   "startersHowToApply": "How to apply it?",
   "startersMeaning": "Meaning",
   "startersAllForLevel": "All sentence starters",
-
   "startersChooseTitle": "Choose your helper sentences",
   "startersChooseHint": "Pick the categories that fit your topic, then two sentences from each.",
   "startersChosen": "My helper sentences",
   "startersChoose": "Choose sentences",
   "startersEdit": "Edit",
   "startersDone": "Done ({count})",
-  "@startersDone": { "placeholders": { "count": { "type": "int" } } },
+  "@startersDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "startersTapToInsert": "Tap a sentence to insert it into your text.",
   "startersMarkUsedHint": "After listening, tap the sentences you used to mark them ✓.",
   "practiceSteps": "How to practise"

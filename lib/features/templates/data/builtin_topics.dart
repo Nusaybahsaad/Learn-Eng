@@ -4,7 +4,7 @@ import '../domain/template_models.dart';
 
 /// Writing & speaking topics that ship with the app ("مواضيع الكتابة والتحدث"
 /// – A1: 50, A2: 50, B1: 70, B2: 90, C1: 100). The same list is used for
-/// writing and for speaking; Beginner learners get the A1 topics. The learner
+/// writing and for speaking. The learner
 /// picks a topic, then picks the sentence starters that suit it.
 /// Topics the Admin adds in Firestore are listed after them.
 const builtinTopicIdPrefix = 'builtin_';
@@ -390,7 +390,7 @@ const _c1 = [
 ];
 
 List<String> _titlesFor(Level level) => switch (level) {
-  Level.beginner || Level.a1 => _a1,
+  Level.a1 => _a1,
   Level.a2 => _a2,
   Level.b1 => _b1,
   Level.b2 => _b2,

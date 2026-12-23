@@ -69,8 +69,10 @@ class DefaultFirebaseOptions {
     messagingSenderId: '1084939946927',
     projectId: 'learn-en-ed0c6',
     storageBucket: 'learn-en-ed0c6.firebasestorage.app',
-    androidClientId: '1084939946927-24sf6c9vhv17cm0lgkggl37h5pqv8qsk.apps.googleusercontent.com',
-    iosClientId: '1084939946927-ipnufllv3155th6oumhv36t647csgtdn.apps.googleusercontent.com',
+    androidClientId:
+        '1084939946927-24sf6c9vhv17cm0lgkggl37h5pqv8qsk.apps.googleusercontent.com',
+    iosClientId:
+        '1084939946927-ipnufllv3155th6oumhv36t647csgtdn.apps.googleusercontent.com',
     iosBundleId: 'com.nusaybah.learnen',
   );
 }

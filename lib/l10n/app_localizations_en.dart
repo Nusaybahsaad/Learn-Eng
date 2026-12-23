@@ -100,7 +100,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseManuallyDesc =>
-      'Pick the level that suits you from Beginner to C1.';
+      'Pick the level that suits you from A1 to C1.';
 
   @override
   String get placementTestTitle => 'Placement test';
@@ -134,13 +134,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manualLevelTitle => 'Choose your level';
-
-  @override
-  String get levelBeginner => 'Beginner';
-
-  @override
-  String get levelBeginnerDesc =>
-      'Letters, numbers and basic words (before A1)';
 
   @override
   String get levelA1Desc => 'Basic everyday phrases';
@@ -213,12 +206,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoriesTitle => 'What do you want to practice?';
-
-  @override
-  String get beginnerPath => 'Beginner path';
-
-  @override
-  String get beginnerPathDesc => 'Letters → Numbers → Basic words';
 
   @override
   String get navHome => 'Home';
@@ -398,6 +385,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openVideoOnYoutube => 'Open video on YouTube';
+
+  @override
+  String get listeningAll => 'All';
+
+  @override
+  String get accentAmerican => 'American channel';
+
+  @override
+  String get accentBritish => 'British channel';
+
+  @override
+  String get openPlaylistOnYoutube => 'Open the full playlist on YouTube';
+
+  @override
+  String playlistVideosCount(int count) {
+    return '$count videos';
+  }
 
   @override
   String get externalPlayerHint =>
@@ -596,15 +600,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get playAudio => 'Play pronunciation';
 
   @override
-  String get stageLetters => 'Letters';
-
-  @override
-  String get stageNumbers => 'Numbers';
-
-  @override
-  String get stageWords => 'Basic words';
-
-  @override
   String get stageLocked => 'Finish the previous stage first';
 
   @override
@@ -612,10 +607,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get completed => 'Completed';
-
-  @override
-  String get beginnerFinished =>
-      'You finished the beginner level! Retake the test or move to A1.';
 
   @override
   String get moveToA1 => 'Move to A1';
@@ -733,7 +724,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminTemplates => 'General templates';
 
   @override
-  String get adminLessons => 'Lessons (Grammar, Vocabulary, Beginner…)';
+  String get adminLessons => 'Lessons (Grammar, Vocabulary…)';
 
   @override
   String get adminExercises => 'Exercises';
@@ -801,9 +792,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get fieldStarters =>
       'Sentence starters / helper phrases (one per line)';
-
-  @override
-  String get fieldStage => 'Beginner stage';
 
   @override
   String get fieldContent => 'Content';

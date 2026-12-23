@@ -9,18 +9,13 @@ import '../../level/data/level_repository.dart';
 import '../domain/level_word.dart';
 
 /// Loads the bundled Oxford word list of one level (A1–C1).
-///
-/// The Beginner (pre-A1) level has no list of its own, so it uses A1.
 class LevelWordsRepository {
   const LevelWordsRepository(this._bundle);
 
   final AssetBundle _bundle;
 
-  static Level listLevelFor(Level level) =>
-      level == Level.beginner ? Level.a1 : level;
-
   Future<List<LevelWord>> load(Level level) async {
-    final file = 'assets/vocabulary/${listLevelFor(level).id}.json';
+    final file = 'assets/vocabulary/${level.id}.json';
     final raw = await _bundle.loadString(file);
     final list = await compute(_decode, raw);
     return list;

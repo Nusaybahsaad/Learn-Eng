@@ -2,9 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
 
-/// Learning levels (FR-2.1): Beginner (pre-A1) then CEFR A1..C1.
+/// Learning levels (FR-2.1): CEFR A1..C1.
 enum Level {
-  beginner('beginner', 'Beginner'),
   a1('a1', 'A1'),
   a2('a2', 'A2'),
   b1('b1', 'B1'),
@@ -26,13 +25,11 @@ enum Level {
     return null;
   }
 
-  String label(BuildContext context) =>
-      this == beginner ? context.l10n.levelBeginner : code;
+  String label(BuildContext context) => code;
 
   String description(BuildContext context) {
     final l10n = context.l10n;
     return switch (this) {
-      beginner => l10n.levelBeginnerDesc,
       a1 => l10n.levelA1Desc,
       a2 => l10n.levelA2Desc,
       b1 => l10n.levelB1Desc,
@@ -59,8 +56,7 @@ enum PlacementOutcome {
   };
 
   Level get suggestedLevel => switch (this) {
-    belowA1 => Level.beginner,
-    a1 => Level.a1,
+    belowA1 || a1 => Level.a1,
     a2 => Level.a2,
     b1 => Level.b1,
     b2 => Level.b2,

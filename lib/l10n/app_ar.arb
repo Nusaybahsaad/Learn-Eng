@@ -1,7 +1,6 @@
 {
   "@@locale": "ar",
   "appTitle": "تعلّم الإنجليزية",
-
   "save": "حفظ",
   "cancel": "إلغاء",
   "delete": "حذف",
@@ -20,18 +19,16 @@
   "deleteConfirm": "هل أنت متأكد من الحذف؟",
   "minutesShort": "{count} د",
   "hoursMinutes": "{hours}س {minutes}د",
-
   "loginSubtitle": "تعلّم الإنجليزية خطوة بخطوة، وبحسب مستواك.",
   "signInWithGoogle": "تسجيل الدخول بحساب Google",
   "signInWithApple": "تسجيل الدخول باستخدام Apple",
   "signInFailed": "تعذر تسجيل الدخول، حاول مرة أخرى.",
-
   "levelSetupTitle": "حدد مستواك",
   "levelSetupSubtitle": "اختر الطريقة التي تناسبك لتحديد مستواك في الإنجليزية.",
   "takePlacementTest": "إجراء اختبار تحديد المستوى (EF SET)",
   "takePlacementTestDesc": "اختبار مجاني وفق إطار CEFR يقيس القراءة والاستماع، وتظهر نتيجته فورًا.",
   "chooseManually": "اختيار مستواي يدويًا",
-  "chooseManuallyDesc": "اختر المستوى المناسب لك من المبتدئ إلى C1.",
+  "chooseManuallyDesc": "اختر المستوى المناسب لك من A1 إلى C1.",
   "placementTestTitle": "اختبار تحديد المستوى",
   "placementTestInstructions": "اضغط \"ابدأ الاختبار\" لفتح موقع efset.org في المتصفح. وبعد الانتهاء ارجع إلى التطبيق واختر المستوى (CEFR) الذي حصلت عليه.",
   "startTest": "ابدأ الاختبار",
@@ -42,8 +39,6 @@
   "confirmLevel": "تأكيد المستوى",
   "changeLevel": "تغيير المستوى",
   "manualLevelTitle": "اختر مستواك",
-  "levelBeginner": "مبتدئ",
-  "levelBeginnerDesc": "الحروف والأرقام والكلمات الأساسية (قبل A1)",
   "levelA1Desc": "عبارات يومية أساسية",
   "levelA2Desc": "محادثات بسيطة ومألوفة",
   "levelB1Desc": "التعامل مع أغلب المواقف اليومية",
@@ -55,33 +50,26 @@
   "retakeHint": "صار مستواك سهلًا؟ أعد الاختبار لتنتقل إلى مستوى أعلى.",
   "resultLevel": "النتيجة: {result} ← المعتمد: {approved}",
   "levelUpdated": "تم تحديث مستواك",
-
   "dailyGoalTitle": "هدف التعلّم اليومي",
   "dailyGoalSubtitle": "كم ساعة تريد أن تتعلّم يوميًا؟",
   "hoursPerDay": "{value} ساعة / يوميًا",
-
   "homeGreeting": "مرحبًا {name} 👋",
   "todayGoal": "هدف اليوم",
   "doneToday": "المنجز: {value}",
   "remaining": "المتبقي: {value}",
   "goalReached": "حققت هدف اليوم 🎉",
   "categoriesTitle": "ماذا تريد أن تتدرب عليه؟",
-  "beginnerPath": "مسار المبتدئ",
-  "beginnerPathDesc": "الحروف ← الأرقام ← الكلمات الأساسية",
-
   "navHome": "الرئيسية",
   "navGuide": "الدليل",
   "navArticles": "المقالات",
   "navStats": "الإحصائيات",
   "navSettings": "الإعدادات",
-
   "catReading": "القراءة",
   "catWriting": "الكتابة",
   "catListening": "الاستماع",
   "catSpeaking": "التحدث",
   "catGrammar": "القواعد",
   "catVocabulary": "المفردات",
-
   "sessionDurationTitle": "مدة الجلسة",
   "sessionDurationSubtitle": "كم دقيقة تريد أن تتدرب؟",
   "customMinutes": "مدة مخصصة (بالدقائق)",
@@ -100,7 +88,6 @@
   "leaveSessionTitle": "الخروج من الجلسة؟",
   "leaveSessionBody": "سيُحفظ الوقت الذي تعلّمته حتى الآن.",
   "leave": "خروج",
-
   "readingTexts": "نصوص القراءة",
   "readingHistory": "سجل القراءة",
   "newWords": "الكلمات الجديدة",
@@ -114,7 +101,6 @@
   "readingKindStory": "قصة",
   "readingKindArticle": "مقال",
   "wordsCount": "{count} كلمة",
-
   "listeningOptionA": "مشاهدة فيديو من التطبيق",
   "listeningOptionADesc": "فيديوهات مختارة لمستواك",
   "listeningOptionB": "تسجيل فيديو خارجي",
@@ -129,8 +115,12 @@
   "listenTimeHint": "يُحتسب وقت الاستماع أثناء تشغيل الفيديو فقط.",
   "noVideosForLevel": "لا توجد فيديوهات لمستواك ({level}) بعد.",
   "openVideoOnYoutube": "فتح الفيديو في يوتيوب",
+  "listeningAll": "الكل",
+  "accentAmerican": "القناة الأمريكية",
+  "accentBritish": "القناة البريطانية",
+  "openPlaylistOnYoutube": "فتح قائمة التشغيل كاملة في يوتيوب",
+  "playlistVideosCount": "{count} فيديو",
   "externalPlayerHint": "المشغّل داخل التطبيق غير مدعوم على هذا الجهاز. سيُفتح الفيديو في يوتيوب ويبدأ المؤقت — أوقفه مؤقتًا عند توقفك عن المشاهدة.",
-
   "writingTopics": "مواضيع الكتابة",
   "writingHistory": "سجل الكتابة",
   "writeYourAnswer": "اكتب إجابتك هنا...",
@@ -156,7 +146,6 @@
   "statusPending": "بانتظار التصحيح",
   "statusCorrected": "مصححة",
   "writeSomethingFirst": "اكتب إجابتك أولًا",
-
   "speakingTopics": "مواضيع التحدث",
   "startRecording": "ابدأ التسجيل",
   "stopRecording": "إيقاف",
@@ -166,7 +155,6 @@
   "recordingSaved": "تم حفظ التسجيل",
   "selfAssessHint": "استمع إلى تسجيلك وقيّم نفسك.",
   "recording": "جارٍ التسجيل...",
-
   "lessons": "الدروس",
   "startExercises": "ابدأ التمارين",
   "check": "تحقق",
@@ -192,29 +180,20 @@
   "typeAnswer": "اكتب إجابتك",
   "tapWordsToBuild": "اضغط على الكلمات بالترتيب الصحيح",
   "playAudio": "تشغيل النطق",
-
-  "stageLetters": "الحروف",
-  "stageNumbers": "الأرقام",
-  "stageWords": "الكلمات الأساسية",
   "stageLocked": "أنهِ المرحلة السابقة أولًا",
   "markComplete": "تحديد كمكتمل",
   "completed": "مكتمل",
-  "beginnerFinished": "أنهيت المستوى المبتدئ! أعد الاختبار أو انتقل إلى A1.",
   "moveToA1": "الانتقال إلى A1",
-
   "guideTitle": "الدليل التعليمي",
   "allFilter": "الكل",
   "guideTips": "نصائح",
   "guideMethods": "طرق التعلم",
-
   "articlesTitle": "المقالات",
   "myLevelOnly": "مستواي فقط",
-
   "statsTitle": "الإحصائيات",
   "thisWeek": "هذا الأسبوع",
   "totalThisWeek": "مجموع الأسبوع: {value}",
   "byCategory": "حسب الفئة (هذا الأسبوع)",
-
   "settingsTitle": "الإعدادات",
   "language": "اللغة",
   "appearance": "المظهر",
@@ -225,7 +204,6 @@
   "logout": "تسجيل الخروج",
   "deleteAccount": "حذف الحساب",
   "deleteAccountConfirm": "ستُحذف كل بياناتك (السجلات والإجابات والتسجيلات) نهائيًا. هل تريد المتابعة؟",
-
   "adminTitle": "إدارة المحتوى",
   "adminStats": "إحصائيات الاستخدام",
   "seedDataTitle": "بيانات تجريبية",
@@ -233,7 +211,13 @@
   "seedDataAdd": "إضافة البيانات",
   "seedDataDelete": "حذف البيانات",
   "seedDataAdded": "تمت إضافة {count} عنصرًا تجريبيًا",
-  "@seedDataAdded": { "placeholders": { "count": { "type": "int" } } },
+  "@seedDataAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "seedDataDeleted": "تم حذف البيانات التجريبية",
   "seedDataDeleteConfirm": "سيتم حذف المحتوى التجريبي فقط، ولن يتأثر المحتوى الذي أضفته بنفسك. هل تريد المتابعة؟",
   "totalUsers": "عدد المستخدمين",
@@ -242,7 +226,7 @@
   "adminVideos": "فيديوهات الاستماع",
   "adminTopics": "مواضيع الكتابة والتحدث",
   "adminTemplates": "القوالب العامة",
-  "adminLessons": "الدروس (القواعد، المفردات، المبتدئ…)",
+  "adminLessons": "الدروس (القواعد، المفردات…)",
   "adminExercises": "التمارين",
   "adminGuideTips": "نصائح الدليل",
   "adminArticles": "المقالات",
@@ -255,7 +239,6 @@
   "newItem": "عنصر جديد",
   "filterByLevel": "المستوى",
   "any": "الكل",
-
   "fieldTitle": "العنوان",
   "fieldBody": "النص",
   "fieldLevel": "المستوى",
@@ -266,7 +249,6 @@
   "fieldTopicText": "الموضوع / السؤال",
   "fieldTemplateText": "نص القالب",
   "fieldStarters": "بادئات الجمل / العبارات المساعدة (كل عبارة في سطر)",
-  "fieldStage": "مرحلة المبتدئ",
   "fieldContent": "المحتوى",
   "fieldAudio": "ملف النطق",
   "fieldType": "النوع",
@@ -281,7 +263,6 @@
   "fieldOrder": "الترتيب",
   "fieldTipCategory": "التصنيف",
   "fieldLesson": "الدرس",
-
   "kindWriting": "كتابة",
   "kindSpeaking": "تحدث",
   "qtOpinion": "رأي",
@@ -294,7 +275,6 @@
   "exFillBlank": "ملء الفراغ",
   "exReorder": "ترتيب الجملة",
   "exFlashcard": "بطاقة",
-
   "howToLearnButton": "كيف أتعلم؟",
   "howToLearnTitle": "كيف أتعلم؟",
   "howToLearnGotIt": "فهمت، لنبدأ",
@@ -334,8 +314,12 @@
   "grammarRuleOf": "القاعدة {number} من {total}",
   "@grammarRuleOf": {
     "placeholders": {
-      "number": { "type": "int" },
-      "total": { "type": "int" }
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "loadingTooLong": "التحميل يستغرق وقتًا أطول من المعتاد.",
@@ -364,7 +348,6 @@
   "startersHowToApply": "كيف تطبقه؟",
   "startersMeaning": "المعنى",
   "startersAllForLevel": "كل جمل البداية",
-
   "startersChooseTitle": "اختر جملك المساعدة",
   "startersChooseHint": "اختر التصنيفات المناسبة لموضوعك، ثم جملتين من كل تصنيف.",
   "startersChosen": "جملي المساعدة",

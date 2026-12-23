@@ -57,8 +57,9 @@ class AuthRepository {
       (defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.macOS);
 
-  static AppleAuthProvider get _appleProvider =>
-      AppleAuthProvider()..addScope('email')..addScope('name');
+  static AppleAuthProvider get _appleProvider => AppleAuthProvider()
+    ..addScope('email')
+    ..addScope('name');
 
   Future<void> signInWithApple() async {
     final cred = await _auth.signInWithProvider(_appleProvider);

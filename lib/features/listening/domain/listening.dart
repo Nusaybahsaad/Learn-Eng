@@ -5,6 +5,9 @@ import '../../../core/enums/level.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/youtube.dart';
 
+/// Accent of a built-in playlist (American / British channel).
+enum ListeningAccent { american, british }
+
 /// `ListeningVideo` entity – YouTube video added by the Admin (FR-11.5).
 class ListeningVideo {
   const ListeningVideo({
@@ -13,6 +16,8 @@ class ListeningVideo {
     required this.description,
     required this.youtubeUrl,
     required this.level,
+    this.accent,
+    this.duration = '',
   });
 
   final String id;
@@ -20,6 +25,12 @@ class ListeningVideo {
   final String description;
   final String youtubeUrl;
   final Level level;
+
+  /// Set for the videos of the built-in playlists, null for Admin videos.
+  final ListeningAccent? accent;
+
+  /// e.g. `5:27`; empty when unknown.
+  final String duration;
 
   String? get videoId => extractYoutubeId(youtubeUrl);
   String? get thumbnail => videoId == null

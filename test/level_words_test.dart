@@ -9,7 +9,9 @@ void main() {
 
   for (final entry in expected.entries) {
     test('${entry.key} word list parses completely', () {
-      final raw = File('assets/vocabulary/${entry.key}.json').readAsStringSync();
+      final raw = File(
+        'assets/vocabulary/${entry.key}.json',
+      ).readAsStringSync();
       final words = (jsonDecode(raw) as List)
           .map((e) => LevelWord.fromJson(e as Map<String, dynamic>))
           .toList();

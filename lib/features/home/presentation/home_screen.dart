@@ -38,22 +38,6 @@ class HomeScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             const DailyGoalCard(),
-            if (level == Level.beginner) ...[
-              const SizedBox(height: 16),
-              Card(
-                child: ListTile(
-                  contentPadding: const EdgeInsets.all(12),
-                  leading: const CircleAvatar(child: Icon(Icons.abc_rounded)),
-                  title: Text(
-                    l10n.beginnerPath,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  subtitle: Text(l10n.beginnerPathDesc),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push(Routes.beginner),
-                ),
-              ),
-            ],
             const SizedBox(height: 24),
             FilledButton.tonalIcon(
               onPressed: () => context.push(Routes.howToLearn),

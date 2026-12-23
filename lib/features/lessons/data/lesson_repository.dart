@@ -44,7 +44,7 @@ class LessonRepository {
       )
       .map((l) => l..sort((a, b) => a.order.compareTo(b.order)));
 
-  // ---- Per-user lesson progress (Beginner stages – FR-12.8) ----
+  // ---- Per-user lesson progress ----
 
   Stream<Set<String>> watchCompleted(String uid) => _data
       .watchCollection(FirestorePaths.lessonProgress(uid), (id, _) => id)
@@ -68,7 +68,6 @@ class LessonRepository {
       _data.set('${FirestorePaths.lessonProgress(uid)}/${lesson.id}', {
         'levelId': lesson.level.id,
         'categoryId': lesson.category.id,
-        'stage': lesson.stage?.name,
         'score': score,
         'completedAt': FieldValue.serverTimestamp(),
       });
@@ -86,11 +85,6 @@ final categoryLessonsProvider =
           .watch(lessonRepositoryProvider)
           .watchLessons(level, category: category);
     });
-
-/// All Beginner lessons (every category) – for the Beginner path.
-final beginnerLessonsProvider = StreamProvider<List<Lesson>>(
-  (ref) => ref.watch(lessonRepositoryProvider).watchLessons(Level.beginner),
-);
 
 final lessonProvider = StreamProvider.family<Lesson?, String>(
   (ref, id) => ref.watch(lessonRepositoryProvider).watchLesson(id),

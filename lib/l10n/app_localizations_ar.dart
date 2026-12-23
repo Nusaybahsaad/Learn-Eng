@@ -99,7 +99,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chooseManually => 'اختيار مستواي يدويًا';
 
   @override
-  String get chooseManuallyDesc => 'اختر المستوى المناسب لك من المبتدئ إلى C1.';
+  String get chooseManuallyDesc => 'اختر المستوى المناسب لك من A1 إلى C1.';
 
   @override
   String get placementTestTitle => 'اختبار تحديد المستوى';
@@ -133,12 +133,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get manualLevelTitle => 'اختر مستواك';
-
-  @override
-  String get levelBeginner => 'مبتدئ';
-
-  @override
-  String get levelBeginnerDesc => 'الحروف والأرقام والكلمات الأساسية (قبل A1)';
 
   @override
   String get levelA1Desc => 'عبارات يومية أساسية';
@@ -210,12 +204,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get categoriesTitle => 'ماذا تريد أن تتدرب عليه؟';
-
-  @override
-  String get beginnerPath => 'مسار المبتدئ';
-
-  @override
-  String get beginnerPathDesc => 'الحروف ← الأرقام ← الكلمات الأساسية';
 
   @override
   String get navHome => 'الرئيسية';
@@ -393,6 +381,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get openVideoOnYoutube => 'فتح الفيديو في يوتيوب';
+
+  @override
+  String get listeningAll => 'الكل';
+
+  @override
+  String get accentAmerican => 'القناة الأمريكية';
+
+  @override
+  String get accentBritish => 'القناة البريطانية';
+
+  @override
+  String get openPlaylistOnYoutube => 'فتح قائمة التشغيل كاملة في يوتيوب';
+
+  @override
+  String playlistVideosCount(int count) {
+    return '$count فيديو';
+  }
 
   @override
   String get externalPlayerHint =>
@@ -589,15 +594,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get playAudio => 'تشغيل النطق';
 
   @override
-  String get stageLetters => 'الحروف';
-
-  @override
-  String get stageNumbers => 'الأرقام';
-
-  @override
-  String get stageWords => 'الكلمات الأساسية';
-
-  @override
   String get stageLocked => 'أنهِ المرحلة السابقة أولًا';
 
   @override
@@ -605,10 +601,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get completed => 'مكتمل';
-
-  @override
-  String get beginnerFinished =>
-      'أنهيت المستوى المبتدئ! أعد الاختبار أو انتقل إلى A1.';
 
   @override
   String get moveToA1 => 'الانتقال إلى A1';
@@ -726,7 +718,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminTemplates => 'القوالب العامة';
 
   @override
-  String get adminLessons => 'الدروس (القواعد، المفردات، المبتدئ…)';
+  String get adminLessons => 'الدروس (القواعد، المفردات…)';
 
   @override
   String get adminExercises => 'التمارين';
@@ -794,9 +786,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get fieldStarters =>
       'بادئات الجمل / العبارات المساعدة (كل عبارة في سطر)';
-
-  @override
-  String get fieldStage => 'مرحلة المبتدئ';
 
   @override
   String get fieldContent => 'المحتوى';

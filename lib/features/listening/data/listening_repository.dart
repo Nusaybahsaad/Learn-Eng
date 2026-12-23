@@ -11,6 +11,38 @@ import '../../auth/data/auth_repository.dart';
 import '../../level/data/level_repository.dart';
 import '../../vocabulary/data/vocab_repository.dart';
 import '../domain/listening.dart';
+import 'builtin_playlists.dart';
+
+/// Ids of built-in videos start with this, so they never clash with
+/// Firestore ids: `builtin_listening_<level>_<accent>_<youtubeId>`.
+const builtinListeningIdPrefix = 'builtin_listening_';
+
+final Map<String, ListeningVideo> _builtinVideos = {
+  for (final p in builtinPlaylists)
+    for (final (yt, title, duration) in p.videos)
+      '$builtinListeningIdPrefix${p.level.id}_${p.accent.name}_$yt':
+          ListeningVideo(
+            id: '$builtinListeningIdPrefix${p.level.id}_${p.accent.name}_$yt',
+            title: title,
+            description: p.channel,
+            youtubeUrl: 'https://www.youtube.com/watch?v=$yt',
+            level: p.level,
+            accent: p.accent,
+            duration: duration,
+          ),
+};
+
+/// Built-in videos of [level], in playlist order (American then British).
+List<ListeningVideo> builtinListeningVideosFor(Level level) => [
+  for (final v in _builtinVideos.values)
+    if (v.level == level) v,
+];
+
+/// Built-in playlists of [level].
+List<BuiltinPlaylist> builtinPlaylistsFor(Level level) => [
+  for (final p in builtinPlaylists)
+    if (p.level == level) p,
+];
 
 class ListeningRepository {
   ListeningRepository(this._data, this._uid, this._vocab);
@@ -21,17 +53,32 @@ class ListeningRepository {
 
   String get _logs => FirestorePaths.listeningLogs(_uid);
 
-  Stream<List<ListeningVideo>> watchVideos(Level level) =>
-      _data.watchCollection(
+  /// Built-in playlist videos of [level] first, then the Admin's videos.
+  /// The built-in ones are shown at once, even offline or if Firestore fails.
+  Stream<List<ListeningVideo>> watchVideos(Level level) async* {
+    final builtin = builtinListeningVideosFor(level);
+    yield builtin;
+    try {
+      await for (final remote in _data.watchCollection(
         FirestorePaths.listeningVideos,
         ListeningVideo.fromMap,
         query: (q) => q.where('levelId', isEqualTo: level.id),
-      );
+      )) {
+        yield [...builtin, ...remote];
+      }
+    } catch (_) {
+      // Keep showing the built-in videos.
+    }
+  }
 
-  Stream<ListeningVideo?> watchVideo(String id) => _data.watchDoc(
-    '${FirestorePaths.listeningVideos}/$id',
-    ListeningVideo.fromMap,
-  );
+  Stream<ListeningVideo?> watchVideo(String id) {
+    final builtin = _builtinVideos[id];
+    if (builtin != null) return Stream.value(builtin);
+    return _data.watchDoc(
+      '${FirestorePaths.listeningVideos}/$id',
+      ListeningVideo.fromMap,
+    );
+  }
 
   Stream<List<ListeningLog>> watchLogs() => _data.watchCollection(
     _logs,

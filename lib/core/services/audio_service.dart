@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 /// AudioService component – voice recording (Speaking) and playback
-/// (Speaking recordings + Beginner pronunciation files).
+/// (Speaking recordings + lesson pronunciation files).
 class AudioService {
   final AudioRecorder _recorder = AudioRecorder();
   final AudioPlayer _player = AudioPlayer();

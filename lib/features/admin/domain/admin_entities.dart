@@ -254,8 +254,6 @@ final adminEntities = <AdminEntity>[
     subtitle: (c, d) => [
       LearningCategory.fromId(d['categoryId'] as String?)?.label(c) ?? '-',
       _levelLabel(c, d['levelId']),
-      if (BeginnerStage.fromName(d['stage'] as String?) case final s?)
-        s.label(c),
     ].join(' · '),
     fields: [
       AdminField(
@@ -269,12 +267,6 @@ final adminEntities = <AdminEntity>[
         AdminFieldType.level,
         (l) => l.fieldLevel,
         required: true,
-      ),
-      AdminField(
-        'stage',
-        AdminFieldType.choice,
-        (l) => l.fieldStage,
-        choices: _enumChoices(BeginnerStage.values, (v, c) => v.label(c)),
       ),
       AdminField(
         'title',

@@ -17,32 +17,6 @@ ReadingText _t(Level level, int n, String title, String body) => ReadingText(
 );
 
 final List<ReadingText> builtinReadingTexts = [
-  // ------------------------------------------------------------- Beginner
-  _t(
-    Level.beginner,
-    1,
-    'My Family',
-    'This is my family. My father is Ali. My mother is Sara. I have one '
-        'brother and one sister. My brother is ten. My sister is six. We '
-        'have a small cat. The cat is white. I love my family.',
-  ),
-  _t(
-    Level.beginner,
-    2,
-    'My Day',
-    'I wake up at seven. I eat bread and eggs. I drink milk. I go to '
-        'school by bus. I read and write at school. I come home at two. I '
-        'play with my friends. I sleep at nine.',
-  ),
-  _t(
-    Level.beginner,
-    3,
-    'At the Market',
-    'This is a big market. There are red apples and yellow bananas. The '
-        'apples are one dollar. I buy three apples and two bananas. The man '
-        'is happy. I say "Thank you!" and go home.',
-  ),
-
   // -------------------------------------------------------------------- A1
   _t(
     Level.a1,

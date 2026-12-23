@@ -3,7 +3,7 @@ import '../../../core/enums/category.dart';
 import '../../../core/enums/content_enums.dart';
 import '../../../core/enums/level.dart';
 
-/// `Lesson` entity (SRS §5) – used by Grammar, Vocabulary and Beginner.
+/// `Lesson` entity (SRS §5) – used by Grammar and Vocabulary.
 class Lesson {
   const Lesson({
     required this.id,
@@ -11,7 +11,6 @@ class Lesson {
     required this.category,
     required this.title,
     this.content = '',
-    this.stage,
     this.audioUrl,
     this.order = 0,
   });
@@ -21,9 +20,6 @@ class Lesson {
   final LearningCategory category;
   final String title;
   final String content;
-
-  /// Beginner stage (letters / numbers / words) – only for the Beginner level.
-  final BeginnerStage? stage;
 
   /// Pronunciation audio uploaded by the Admin (FR-11.10).
   final String? audioUrl;
@@ -37,7 +33,6 @@ class Lesson {
         LearningCategory.grammar,
     title: m['title'] as String? ?? '',
     content: m['content'] as String? ?? '',
-    stage: BeginnerStage.fromName(m['stage'] as String?),
     audioUrl: (m['audioUrl'] as String?)?.isEmpty ?? true
         ? null
         : m['audioUrl'] as String,

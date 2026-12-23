@@ -10,7 +10,7 @@ import '../data/level_repository.dart';
 import '../domain/placement_result.dart';
 import '../../../core/widgets/responsive.dart';
 
-/// FR-2.7: manual level selection – the six levels, Beginner first.
+/// FR-2.7: manual level selection – the five levels, A1 to C1.
 /// Also used to adjust a suggested level after the test (FR-2.6).
 class ManualLevelScreen extends ConsumerStatefulWidget {
   const ManualLevelScreen({
