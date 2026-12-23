@@ -28,6 +28,12 @@ class VocabEntry {
   final String description;
   final DateTime? createdAt;
 
+  /// Pre-generated pronunciation of a word saved from the Oxford list
+  /// (`tools/generate_vocab_audio.py`); null for words typed by the learner.
+  String? get audioAsset => source == VocabSource.wordList && logId.isNotEmpty
+      ? 'assets/audio/vocabulary/${logId.split('_').first}/$logId.mp3'
+      : null;
+
   VocabEntry copyWith({String? word, String? meaning, String? description}) =>
       VocabEntry(
         id: id,

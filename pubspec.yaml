@@ -59,3 +59,8 @@ flutter:
 
   assets:
     - assets/vocabulary/
+    - assets/audio/vocabulary/a1/
+    - assets/audio/vocabulary/a2/
+    - assets/audio/vocabulary/b1/
+    - assets/audio/vocabulary/b2/
+    - assets/audio/vocabulary/c1/

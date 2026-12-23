@@ -32,6 +32,16 @@ class LevelWord {
     example: m['ex'] as String? ?? '',
   );
 
+  /// Folder of the pre-generated audio (`tools/generate_vocab_audio.py`);
+  /// the level is the id prefix, e.g. `a1_0001` -> `a1`.
+  String get _audioDir => 'assets/audio/vocabulary/${id.split('_').first}';
+
+  /// Pronunciation of [word].
+  String get audioAsset => '$_audioDir/$id.mp3';
+
+  /// Recording of [example].
+  String get exampleAudioAsset => '$_audioDir/${id}_ex.mp3';
+
   /// First letter used for A–Z grouping.
   String get initial => word.isEmpty ? '#' : word[0].toUpperCase();
 

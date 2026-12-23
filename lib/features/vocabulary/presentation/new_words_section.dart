@@ -76,7 +76,7 @@ class VocabTile extends ConsumerWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SpeakButton(text: entry.word, color: color),
+          SpeakButton(text: entry.word, asset: entry.audioAsset, color: color),
           PopupMenuButton<String>(
             onSelected: (v) async {
               final repo = ref.read(vocabRepositoryProvider);

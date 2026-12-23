@@ -5,16 +5,19 @@ import '../l10n/l10n.dart';
 import '../services/tts_service.dart';
 
 /// Reads [text] aloud through the shared [TtsService]; shows a stop icon
-/// while that text is being spoken.
+/// while that text is being spoken. When [asset] (a bundled audio file) is
+/// given it is played instead of the device text-to-speech engine.
 class SpeakButton extends ConsumerWidget {
   const SpeakButton({
     super.key,
     required this.text,
+    this.asset,
     this.color,
     this.size = 24,
   });
 
   final String text;
+  final String? asset;
   final Color? color;
   final double size;
 
@@ -29,7 +32,7 @@ class SpeakButton extends ConsumerWidget {
           tooltip: context.l10n.playAudio,
           iconSize: size,
           color: color,
-          onPressed: () => tts.toggle(text),
+          onPressed: () => tts.toggle(text, asset: asset),
           icon: Icon(
             active ? Icons.stop_circle_rounded : Icons.volume_up_rounded,
           ),

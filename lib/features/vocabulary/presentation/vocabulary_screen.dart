@@ -205,7 +205,12 @@ class _ReviewDeckState extends State<_ReviewDeck> {
           ),
           const SizedBox(height: 8),
           Center(
-            child: SpeakButton(text: w.word, color: _category.color, size: 36),
+            child: SpeakButton(
+              text: w.word,
+              asset: w.audioAsset,
+              color: _category.color,
+              size: 36,
+            ),
           ),
           const SizedBox(height: 16),
           if (_flipped)
