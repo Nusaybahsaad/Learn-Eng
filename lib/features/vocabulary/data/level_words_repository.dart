@@ -35,3 +35,21 @@ final levelWordsProvider = FutureProvider<List<LevelWord>>((ref) {
   final level = ref.watch(currentLevelProvider);
   return ref.watch(levelWordsRepositoryProvider).load(level);
 });
+
+/// Word list of any level, indexed by word id (kept in memory once loaded).
+final levelWordsByIdProvider =
+    FutureProvider.family<Map<String, LevelWord>, Level>((ref, level) async {
+      final list = await ref.watch(levelWordsRepositoryProvider).load(level);
+      return {for (final w in list) w.id: w};
+    });
+
+/// Full Oxford entry of a saved word id such as `a1_0001`; null if unknown.
+final levelWordByIdProvider = FutureProvider.family<LevelWord?, String>((
+  ref,
+  id,
+) async {
+  final level = Level.fromId(id.split('_').first);
+  if (level == null) return null;
+  final words = await ref.watch(levelWordsByIdProvider(level).future);
+  return words[id];
+});

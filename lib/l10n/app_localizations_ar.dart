@@ -547,9 +547,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get myWords => 'كلماتي';
 
   @override
-  String get reviewMyWords => 'مراجعة كبطاقات';
-
-  @override
   String get levelWordList => 'قائمة الكلمات';
 
   @override
@@ -1105,4 +1102,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get practiceSteps => 'كيف تتدرب؟';
+
+  @override
+  String get flashcardsEmpty =>
+      'لا توجد بطاقات بعد. أضف كلمات إلى \"كلماتي\" من قائمة الكلمات أو القراءة أو الاستماع وستظهر هنا.';
+
+  @override
+  String flashcardsDone(int count) {
+    return 'أحسنت! عرفت كل الكلمات ($count).';
+  }
+
+  @override
+  String get flashcardsRestart => 'ابدأ من جديد';
+
+  @override
+  String flashcardsCount(int count) {
+    return '$count كلمة في بطاقاتك';
+  }
+
+  @override
+  String get flashcardsIntro =>
+      'اختر مدة المذاكرة، ثم اقلب كل بطاقة لترى المعنى والتعريف والمثال.';
 }

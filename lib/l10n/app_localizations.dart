@@ -1088,12 +1088,6 @@ abstract class AppLocalizations {
   /// **'My words'**
   String get myWords;
 
-  /// No description provided for @reviewMyWords.
-  ///
-  /// In en, this message translates to:
-  /// **'Review as flashcards'**
-  String get reviewMyWords;
-
   /// No description provided for @levelWordList.
   ///
   /// In en, this message translates to:
@@ -2137,6 +2131,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How to practise'**
   String get practiceSteps;
+
+  /// No description provided for @flashcardsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No flashcards yet. Add words to \"My words\" from the word list, reading or listening and they will show up here.'**
+  String get flashcardsEmpty;
+
+  /// No description provided for @flashcardsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! You know all {count} words.'**
+  String flashcardsDone(int count);
+
+  /// No description provided for @flashcardsRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get flashcardsRestart;
+
+  /// No description provided for @flashcardsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} words in your cards'**
+  String flashcardsCount(int count);
+
+  /// No description provided for @flashcardsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how long to study, then flip each card to check the meaning, definition and example.'**
+  String get flashcardsIntro;
 }
 
 class _AppLocalizationsDelegate

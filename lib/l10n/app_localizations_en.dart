@@ -553,9 +553,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myWords => 'My words';
 
   @override
-  String get reviewMyWords => 'Review as flashcards';
-
-  @override
   String get levelWordList => 'Word list';
 
   @override
@@ -1114,4 +1111,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get practiceSteps => 'How to practise';
+
+  @override
+  String get flashcardsEmpty =>
+      'No flashcards yet. Add words to \"My words\" from the word list, reading or listening and they will show up here.';
+
+  @override
+  String flashcardsDone(int count) {
+    return 'Well done! You know all $count words.';
+  }
+
+  @override
+  String get flashcardsRestart => 'Start again';
+
+  @override
+  String flashcardsCount(int count) {
+    return '$count words in your cards';
+  }
+
+  @override
+  String get flashcardsIntro =>
+      'Choose how long to study, then flip each card to check the meaning, definition and example.';
 }

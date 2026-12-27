@@ -43,5 +43,5 @@ abstract final class AppConstants {
       'https://learn-en-ed0c6.web.app/privacy/';
 
   /// Support page or contact address, e.g. 'mailto:support@example.com'.
-  static const String supportUrl = 'mailto:nusaybahapps@gmail.com';
+  static const String supportUrl = 'mailto:gopract.app@gmail.com';
 }

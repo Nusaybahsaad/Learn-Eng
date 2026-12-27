@@ -165,7 +165,6 @@
   "noExercises": "لا توجد تمارين لهذا الدرس بعد",
   "flashcards": "البطاقات",
   "myWords": "كلماتي",
-  "reviewMyWords": "مراجعة كبطاقات",
   "levelWordList": "قائمة الكلمات",
   "levelWordsHeader": "كلمات أكسفورد لمستوى {level} · {count}",
   "wordDefinition": "التعريف",
@@ -356,5 +355,10 @@
   "startersDone": "تم ({count})",
   "startersTapToInsert": "اضغط على الجملة لإدراجها في نصك.",
   "startersMarkUsedHint": "بعد الاستماع، اضغط على الجمل التي استخدمتها لتضع عليها ✓.",
-  "practiceSteps": "كيف تتدرب؟"
+  "practiceSteps": "كيف تتدرب؟",
+  "flashcardsEmpty": "لا توجد بطاقات بعد. أضف كلمات إلى \"كلماتي\" من قائمة الكلمات أو القراءة أو الاستماع وستظهر هنا.",
+  "flashcardsDone": "أحسنت! عرفت كل الكلمات ({count}).",
+  "flashcardsRestart": "ابدأ من جديد",
+  "flashcardsCount": "{count} كلمة في بطاقاتك",
+  "flashcardsIntro": "اختر مدة المذاكرة، ثم اقلب كل بطاقة لترى المعنى والتعريف والمثال."
 }

@@ -30,6 +30,7 @@ import '../../features/reading/presentation/reading_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/sentence_starters/presentation/sentence_starters_screen.dart';
 import '../../features/speaking/presentation/speaking_screens.dart';
+import '../../features/vocabulary/presentation/flashcards_tab.dart';
 import '../../features/vocabulary/presentation/vocabulary_screen.dart';
 import '../../features/writing/presentation/writing_answer_screen.dart';
 import '../../features/writing/presentation/writing_practice_screen.dart';
@@ -230,7 +231,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.myWordsReview,
-        builder: (_, s) => MyWordsReviewScreen(minutes: _minutes(s)),
+        builder: (_, s) => FlashcardsSessionScreen(minutes: _minutes(s)),
       ),
       GoRoute(
         path: '/lesson/:id',

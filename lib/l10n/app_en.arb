@@ -303,7 +303,6 @@
   "noExercises": "This lesson has no exercises yet",
   "flashcards": "Flashcards",
   "myWords": "My words",
-  "reviewMyWords": "Review as flashcards",
   "levelWordList": "Word list",
   "levelWordsHeader": "Oxford {level} words · {count}",
   "@levelWordsHeader": {
@@ -538,5 +537,20 @@
   },
   "startersTapToInsert": "Tap a sentence to insert it into your text.",
   "startersMarkUsedHint": "After listening, tap the sentences you used to mark them ✓.",
-  "practiceSteps": "How to practise"
+  "practiceSteps": "How to practise",
+  "flashcardsEmpty": "No flashcards yet. Add words to \"My words\" from the word list, reading or listening and they will show up here.",
+  "flashcardsDone": "Well done! You know all {count} words.",
+  "@flashcardsDone": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "flashcardsRestart": "Start again",
+  "flashcardsCount": "{count} words in your cards",
+  "@flashcardsCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "flashcardsIntro": "Choose how long to study, then flip each card to check the meaning, definition and example."
 }

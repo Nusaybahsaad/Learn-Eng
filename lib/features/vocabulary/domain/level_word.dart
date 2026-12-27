@@ -1,3 +1,5 @@
+import 'package:material_ui/material_ui.dart';
+
 /// One entry of the built-in Oxford word list (A1–C1), bundled as JSON in
 /// `assets/vocabulary/<level>.json`.
 class LevelWord {
@@ -51,6 +53,77 @@ class LevelWord {
     return word.toLowerCase().contains(q) || arabic.contains(q);
   }
 }
+
+/// Display order of the part-of-speech groups in the word list.
+const partOfSpeechOrder = [
+  'n',
+  'v',
+  'adj',
+  'adv',
+  'prep',
+  'pron',
+  'det',
+  'art',
+  'conj',
+  'modal',
+  'num',
+  'interj',
+];
+
+/// Sort key of a part-of-speech code; unknown codes go last.
+int partOfSpeechRank(String code) {
+  final i = partOfSpeechOrder.indexOf(code);
+  return i < 0 ? partOfSpeechOrder.length : i;
+}
+
+/// Plural English heading of a part-of-speech group.
+String partOfSpeechGroupLabel(String code) => switch (code) {
+  'n' => 'Nouns',
+  'v' => 'Verbs',
+  'adj' => 'Adjectives',
+  'adv' => 'Adverbs',
+  'prep' => 'Prepositions',
+  'conj' => 'Conjunctions',
+  'pron' => 'Pronouns',
+  'det' => 'Determiners',
+  'art' => 'Articles',
+  'interj' => 'Interjections',
+  'num' => 'Numbers',
+  'modal' => 'Modal verbs',
+  _ => code,
+};
+
+/// Arabic name of a part-of-speech group.
+String partOfSpeechArabic(String code) => switch (code) {
+  'n' => 'الأسماء',
+  'v' => 'الأفعال',
+  'adj' => 'الصفات',
+  'adv' => 'الظروف',
+  'prep' => 'حروف الجر',
+  'conj' => 'أدوات الربط',
+  'pron' => 'الضمائر',
+  'det' => 'المحدِّدات',
+  'art' => 'أدوات التعريف والتنكير',
+  'interj' => 'أدوات التعجب',
+  'num' => 'الأعداد',
+  'modal' => 'الأفعال المساعدة',
+  _ => code,
+};
+
+/// Icon of a part-of-speech group.
+IconData partOfSpeechIcon(String code) => switch (code) {
+  'n' => Icons.category_rounded,
+  'v' => Icons.directions_run_rounded,
+  'adj' => Icons.palette_rounded,
+  'adv' => Icons.speed_rounded,
+  'prep' => Icons.place_rounded,
+  'pron' => Icons.person_rounded,
+  'conj' => Icons.link_rounded,
+  'num' => Icons.tag_rounded,
+  'interj' => Icons.campaign_rounded,
+  'modal' => Icons.extension_rounded,
+  _ => Icons.label_rounded,
+};
 
 /// English label of a part-of-speech code.
 String partOfSpeechLabel(String code) => switch (code) {
